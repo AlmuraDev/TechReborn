@@ -1,0 +1,30 @@
+{
+  "parent": "techreborn:electricfurnace",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:rolling_machine"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.rollingmachine.desc"
+    },
+    "icon": {
+      "id": "techreborn:rolling_machine"
+    },
+    "title": {
+      "translate": "advancements.techreborn.rollingmachine"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

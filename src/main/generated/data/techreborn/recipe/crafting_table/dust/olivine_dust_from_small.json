@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:olivine_small_dust",
+    "techreborn:olivine_small_dust",
+    "techreborn:olivine_small_dust",
+    "techreborn:olivine_small_dust"
+  ],
+  "result": {
+    "id": "techreborn:olivine_dust"
+  }
+}

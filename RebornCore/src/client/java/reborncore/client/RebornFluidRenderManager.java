@@ -24,26 +24,49 @@
 
 package reborncore.client;
 
-import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.world.level.material.Fluid;
+import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
+import net.neoforged.neoforge.client.fluid.FluidTintSource;
 import reborncore.common.fluid.FluidSettings;
 import reborncore.common.fluid.RebornFluid;
 import reborncore.common.fluid.RebornFluidManager;
 
+import java.util.Collections;
+import java.util.IdentityHashMap;
+import java.util.Map;
+
+/**
+ * Fluid models of Reborn Core fluids (Fabric's FluidRenderingRegistry upstream). The unbaked models are kept, as
+ * Tech Reborn's cell item model draws them (NeoForge only keeps baked ones).
+ */
 public class RebornFluidRenderManager {
-	public static void setupClient() {
-		RebornFluidManager.getFluidStream().forEach(RebornFluidRenderManager::setupFluidRenderer);
+	private static Map<Fluid, FluidModel.Unbaked> unbakedModels;
+
+	public static void setupClient(RegisterFluidModelsEvent event) {
+		getUnbakedModels().forEach((fluid, model) -> event.register(model, fluid));
 	}
 
-	private static void setupFluidRenderer(RebornFluid fluid) {
+	/**
+	 * @return The unbaked fluid model of every Reborn Core fluid. Only call after registration.
+	 */
+	public static synchronized Map<Fluid, FluidModel.Unbaked> getUnbakedModels() {
+		if (unbakedModels == null) {
+			Map<Fluid, FluidModel.Unbaked> models = new IdentityHashMap<>();
+			RebornFluidManager.getFluidStream().forEach(fluid -> models.put(fluid, createModel(fluid)));
+			unbakedModels = Collections.unmodifiableMap(models);
+		}
+		return unbakedModels;
+	}
+
+	private static FluidModel.Unbaked createModel(RebornFluid fluid) {
 		FluidSettings fluidSettings = fluid.getFluidSettings();
-		FluidModel.Unbaked model = new FluidModel.Unbaked(
+		return new FluidModel.Unbaked(
 			new Material(fluidSettings.getStillTexture(), false),
 			new Material(fluidSettings.getFlowingTexture(), false),
 			null,
-			null
+			(FluidTintSource) null
 		);
-		FluidRenderingRegistry.register(fluid, model);
 	}
 }

@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_silver_boots": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:silver_boots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:blast_furnace/silver_ingot_from_boots"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_silver_boots",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:blast_furnace/silver_ingot_from_boots"
+    ]
+  },
+  "sends_telemetry_event": true
+}

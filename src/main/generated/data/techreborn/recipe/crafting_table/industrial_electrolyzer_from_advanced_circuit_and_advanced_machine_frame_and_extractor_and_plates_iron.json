@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:advanced_circuit",
+    "E": "techreborn:extractor",
+    "F": "techreborn:advanced_machine_frame",
+    "R": "#c:plates/iron"
+  },
+  "pattern": [
+    "RER",
+    "CFC",
+    "RER"
+  ],
+  "result": {
+    "id": "techreborn:industrial_electrolyzer"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:nickel_ingot",
+    "techreborn:nickel_ingot",
+    "techreborn:nickel_ingot",
+    "techreborn:nickel_ingot",
+    "techreborn:nickel_ingot",
+    "techreborn:nickel_ingot",
+    "techreborn:nickel_ingot",
+    "techreborn:nickel_ingot",
+    "techreborn:nickel_ingot"
+  ],
+  "result": {
+    "id": "techreborn:nickel_storage_block"
+  }
+}

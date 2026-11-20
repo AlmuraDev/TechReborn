@@ -24,7 +24,6 @@
 
 package techreborn.init;
 
-import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -77,6 +76,7 @@ import techreborn.blockentity.transformers.HVTransformerBlockEntity;
 import techreborn.blockentity.transformers.LVTransformerBlockEntity;
 import techreborn.blockentity.transformers.MVTransformerBlockEntity;
 
+import java.util.Set;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -160,11 +160,10 @@ public class TRBlockEntities {
 
 	public static <T extends BlockEntity> BlockEntityType<T> register(BiFunction<BlockPos, BlockState, T> supplier, String name, Block... blocks) {
 		Validate.isTrue(blocks.length > 0, "no blocks for blockEntity entity type!");
-		return register(Identifier.fromNamespaceAndPath(TechReborn.MOD_ID, name).toString(), FabricBlockEntityTypeBuilder.create(supplier::apply, blocks));
+		return register(Identifier.fromNamespaceAndPath(TechReborn.MOD_ID, name).toString(), new BlockEntityType<>(supplier::apply, Set.of(blocks)));
 	}
 
-	public static <T extends BlockEntity> BlockEntityType<T> register(String id, FabricBlockEntityTypeBuilder<T> builder) {
-		BlockEntityType<T> blockEntityType = builder.build(null);
+	public static <T extends BlockEntity> BlockEntityType<T> register(String id, BlockEntityType<T> blockEntityType) {
 		Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.parse(id), blockEntityType);
 		TRBlockEntities.TYPES.add(blockEntityType);
 		return blockEntityType;

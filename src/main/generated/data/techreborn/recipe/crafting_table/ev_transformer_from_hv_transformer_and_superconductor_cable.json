@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:superconductor_cable",
+    "H": "techreborn:hv_transformer"
+  },
+  "pattern": [
+    "C",
+    "H",
+    "C"
+  ],
+  "result": {
+    "id": "techreborn:ev_transformer"
+  }
+}

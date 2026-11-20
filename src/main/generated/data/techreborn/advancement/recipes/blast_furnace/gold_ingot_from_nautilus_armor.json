@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_golden_nautilus_armor": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:golden_nautilus_armor"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:blast_furnace/gold_ingot_from_nautilus_armor"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_golden_nautilus_armor",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:blast_furnace/gold_ingot_from_nautilus_armor"
+    ]
+  },
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tag_c_ingots_chromium": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/chromium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/industrial_alloy_ingot_from_ingots_chromium_and_ingots_invar_and_plates_steel_and_small_dusts_manganese"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tag_c_ingots_chromium"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/industrial_alloy_ingot_from_ingots_chromium_and_ingots_invar_and_plates_steel_and_small_dusts_manganese"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:uranium_238_small_dust",
+    "techreborn:uranium_238_small_dust",
+    "techreborn:uranium_238_small_dust",
+    "techreborn:uranium_238_small_dust"
+  ],
+  "result": {
+    "id": "techreborn:uranium_238_dust"
+  }
+}

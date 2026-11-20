@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:nickel_nugget",
+    "techreborn:nickel_nugget",
+    "techreborn:nickel_nugget",
+    "techreborn:nickel_nugget",
+    "techreborn:nickel_nugget",
+    "techreborn:nickel_nugget",
+    "techreborn:nickel_nugget",
+    "techreborn:nickel_nugget",
+    "techreborn:nickel_nugget"
+  ],
+  "result": {
+    "id": "techreborn:nickel_ingot"
+  }
+}

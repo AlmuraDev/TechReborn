@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/iridium_neutron_reflector_from_ingots_iridium_and_thick_neutron_reflector"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_thick_neutron_reflector": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:thick_neutron_reflector"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_thick_neutron_reflector"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/iridium_neutron_reflector_from_ingots_iridium_and_thick_neutron_reflector"
+    ]
+  }
+}

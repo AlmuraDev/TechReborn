@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:yellow_garnet_gem",
+    "techreborn:yellow_garnet_gem",
+    "techreborn:yellow_garnet_gem",
+    "techreborn:yellow_garnet_gem",
+    "techreborn:yellow_garnet_gem",
+    "techreborn:yellow_garnet_gem",
+    "techreborn:yellow_garnet_gem",
+    "techreborn:yellow_garnet_gem",
+    "techreborn:yellow_garnet_gem"
+  ],
+  "result": {
+    "id": "techreborn:yellow_garnet_storage_block"
+  }
+}

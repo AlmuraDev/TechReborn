@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:carbon_plate",
+    "E": "techreborn:energy_crystal"
+  },
+  "pattern": [
+    "CEC",
+    "C C"
+  ],
+  "result": {
+    "id": "techreborn:nano_helmet"
+  }
+}

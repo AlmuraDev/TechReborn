@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tag_c_ingots_zinc": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/zinc"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/mixed_metal_ingot_from_ingots_brass_and_ingots_refined_iron_and_ingots_zinc"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tag_c_ingots_zinc"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/mixed_metal_ingot_from_ingots_brass_and_ingots_refined_iron_and_ingots_zinc"
+    ]
+  }
+}

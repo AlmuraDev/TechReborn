@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tag_c_ingots_refined_iron": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/refined_iron"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/basic_machine_frame_from_ingots_refined_iron"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tag_c_ingots_refined_iron"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/basic_machine_frame_from_ingots_refined_iron"
+    ]
+  }
+}

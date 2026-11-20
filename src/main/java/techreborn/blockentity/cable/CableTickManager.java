@@ -24,8 +24,9 @@
 
 package techreborn.blockentity.cable;
 
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import team.reborn.energy.api.EnergyStorage;
@@ -40,7 +41,7 @@ class CableTickManager {
 	private static long tickCounter = 0;
 
 	static {
-		ServerTickEvents.START_SERVER_TICK.register(server -> tickCounter++);
+		NeoForge.EVENT_BUS.addListener((ServerTickEvent.Pre event) -> tickCounter++);
 	}
 
 	static void handleCableTick(CableBlockEntity startingCable) {
@@ -138,7 +139,7 @@ class CableTickManager {
 		// Sort by lowest simulation target.
 		sortedTargets.sort(Comparator.comparingLong(sortableStorage -> sortableStorage.simulationResult));
 		// Actually perform the transfer.
-		try (Transaction transaction = Transaction.openOuter()) {
+		try (Transaction transaction = Transaction.openRoot()) {
 			long transferredAmount = 0;
 			for (int i = 0; i < sortedTargets.size(); ++i) {
 				SortableStorage target = sortedTargets.get(i);
@@ -169,7 +170,7 @@ class CableTickManager {
 
 		SortableStorage(TransferOperation operation, OfferedEnergyStorage storage) {
 			this.storage = storage;
-			try (Transaction tx = Transaction.openOuter()) {
+			try (Transaction tx = Transaction.openRoot()) {
 				this.simulationResult = operation.transfer(storage.storage(), Long.MAX_VALUE, tx);
 			}
 		}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "gas_turbine",
+  "key": {
+    "A": "techreborn:advanced_circuit",
+    "G": "techreborn:reinforced_glass",
+    "I": "#c:plates/aluminum",
+    "W": "techreborn:wind_mill"
+  },
+  "pattern": [
+    "IAI",
+    "WGW",
+    "IAI"
+  ],
+  "result": {
+    "id": "techreborn:gas_turbine"
+  }
+}

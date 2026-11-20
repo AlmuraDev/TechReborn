@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:granite_small_dust",
+    "techreborn:granite_small_dust",
+    "techreborn:granite_small_dust",
+    "techreborn:granite_small_dust"
+  ],
+  "result": {
+    "id": "techreborn:granite_dust"
+  }
+}

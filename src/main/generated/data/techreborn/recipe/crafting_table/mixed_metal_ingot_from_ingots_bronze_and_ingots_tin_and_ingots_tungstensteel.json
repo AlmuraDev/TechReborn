@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "mixed_metal_ingot",
+  "key": {
+    "B": "#c:ingots/tin",
+    "M": "#c:ingots/bronze",
+    "T": "#c:ingots/tungstensteel"
+  },
+  "pattern": [
+    "TTT",
+    "MMM",
+    "BBB"
+  ],
+  "result": {
+    "count": 8,
+    "id": "techreborn:mixed_metal_ingot"
+  }
+}

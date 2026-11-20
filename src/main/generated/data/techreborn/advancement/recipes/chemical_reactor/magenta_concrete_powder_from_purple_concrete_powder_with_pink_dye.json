@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_pink_dye": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:pink_dye"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:chemical_reactor/magenta_concrete_powder_from_purple_concrete_powder_with_pink_dye"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_pink_dye",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:chemical_reactor/magenta_concrete_powder_from_purple_concrete_powder_with_pink_dye"
+    ]
+  },
+  "sends_telemetry_event": true
+}

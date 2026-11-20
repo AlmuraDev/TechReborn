@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "techreborn:basic_display",
+    "C": "minecraft:compass"
+  },
+  "pattern": [
+    "B",
+    "C"
+  ],
+  "result": {
+    "id": "techreborn:gps"
+  }
+}

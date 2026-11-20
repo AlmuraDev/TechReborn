@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_nitrogen_dioxide_cell": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:nitrogen_dioxide_cell"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:extractor/cell_from_nitrogen_dioxide_cell"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_nitrogen_dioxide_cell",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:extractor/cell_from_nitrogen_dioxide_cell"
+    ]
+  },
+  "sends_telemetry_event": true
+}

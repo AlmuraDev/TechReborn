@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "techreborn:advanced_circuit",
+    "C": "techreborn:advanced_machine_frame",
+    "H": "minecraft:iron_hoe",
+    "P": "techreborn:refined_iron_ingot",
+    "S": "techreborn:diamond_saw_blade"
+  },
+  "pattern": [
+    "PAP",
+    "HSH",
+    "ACA"
+  ],
+  "result": {
+    "id": "techreborn:greenhouse_controller"
+  }
+}

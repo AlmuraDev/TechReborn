@@ -24,37 +24,38 @@
 
 package reborncore.common.network;
 
-import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.Collection;
-import java.util.Collections;
 
 public class NetworkManager {
 	public static void sendToAll(CustomPacketPayload payload, MinecraftServer server) {
-		send(payload, PlayerLookup.all(server));
+		PacketDistributor.sendToAllPlayers(payload);
 	}
 
 	public static void sendToPlayer(CustomPacketPayload payload, ServerPlayer serverPlayerEntity) {
-		send(payload, Collections.singletonList(serverPlayerEntity));
+		PacketDistributor.sendToPlayer(serverPlayerEntity, payload);
 	}
 
 	public static void sendToWorld(CustomPacketPayload payload, ServerLevel world) {
-		send(payload, PlayerLookup.level(world));
+		PacketDistributor.sendToPlayersInDimension(world, payload);
 	}
 
 
 	public static void sendToTracking(CustomPacketPayload payload, BlockEntity blockEntity) {
-		send(payload, PlayerLookup.tracking(blockEntity));
+		if (blockEntity.getLevel() instanceof ServerLevel level) {
+			PacketDistributor.sendToPlayersTrackingChunk(level, ChunkPos.containing(blockEntity.getBlockPos()), payload);
+		}
 	}
 
 	public static void send(CustomPacketPayload payload, Collection<ServerPlayer> players) {
 		for (ServerPlayer player : players) {
-			ServerPlayNetworking.send(player, payload);
+			PacketDistributor.sendToPlayer(player, payload);
 		}
 	}
 }

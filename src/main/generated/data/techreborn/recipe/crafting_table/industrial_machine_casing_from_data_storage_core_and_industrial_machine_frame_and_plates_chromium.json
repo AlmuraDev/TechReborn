@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "industrial_machine_casing",
+  "key": {
+    "A": "techreborn:industrial_machine_frame",
+    "C": "techreborn:data_storage_core",
+    "R": "#c:plates/chromium"
+  },
+  "pattern": [
+    "RRR",
+    "CAC",
+    "RRR"
+  ],
+  "result": {
+    "count": 4,
+    "id": "techreborn:industrial_machine_casing"
+  }
+}

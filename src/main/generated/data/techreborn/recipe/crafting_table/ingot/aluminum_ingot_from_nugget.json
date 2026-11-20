@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:aluminum_nugget",
+    "techreborn:aluminum_nugget",
+    "techreborn:aluminum_nugget",
+    "techreborn:aluminum_nugget",
+    "techreborn:aluminum_nugget",
+    "techreborn:aluminum_nugget",
+    "techreborn:aluminum_nugget",
+    "techreborn:aluminum_nugget",
+    "techreborn:aluminum_nugget"
+  ],
+  "result": {
+    "id": "techreborn:aluminum_ingot"
+  }
+}

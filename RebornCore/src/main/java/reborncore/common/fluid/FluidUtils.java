@@ -24,16 +24,6 @@
 
 package reborncore.common.fluid;
 
-import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
-import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
-import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
-import net.fabricmc.fabric.api.transfer.v1.item.ContainerStorage;
-import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
-import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
-import net.fabricmc.fabric.api.transfer.v1.storage.StorageUtil;
-import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage;
-import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
-import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
@@ -43,7 +33,18 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.transfer.EmptyResourceHandler;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 import reborncore.common.fluid.container.FluidInstance;
 import reborncore.common.util.Tank;
 
@@ -71,63 +72,76 @@ public class FluidUtils {
 	}
 
 	public static boolean drainContainers(Tank tank, Container inventory, int inputSlot, int outputSlot, boolean voidFluid) {
-		Storage<FluidVariant> itemStorage = getItemFluidStorage(inventory, inputSlot, outputSlot);
+		ResourceHandler<FluidResource> itemStorage = getItemFluidStorage(inventory, inputSlot, outputSlot);
 
 		if (voidFluid) {
 			// Just extract as much as we can
-			try (Transaction tx = Transaction.openOuter()) {
+			try (Transaction tx = Transaction.openRoot()) {
 				boolean didSomething = false;
-				for (var view : itemStorage) {
-					if (view.isResourceBlank()) continue;
+				for (int index = 0; index < itemStorage.size(); index++) {
+					FluidResource resource = itemStorage.getResource(index);
+					if (resource.isEmpty()) continue;
 
-					didSomething = didSomething | view.extract(view.getResource(), Long.MAX_VALUE, tx) > 0;
+					didSomething = didSomething | itemStorage.extract(index, resource, Integer.MAX_VALUE, tx) > 0;
 				}
 				tx.commit();
 				return didSomething;
 			}
 		} else {
-			return StorageUtil.move(itemStorage, tank, fv -> true, Long.MAX_VALUE, null) > 0;
+			return ResourceHandlerUtil.move(itemStorage, tank, fv -> true, Integer.MAX_VALUE, null) > 0;
 		}
 	}
 
 	public static boolean fillContainers(Tank source, Container inventory, int inputSlot, int outputSlot) {
-		return StorageUtil.move(
+		return ResourceHandlerUtil.move(
 				source,
 				getItemFluidStorage(inventory, inputSlot, outputSlot),
 				fv -> true,
-				Long.MAX_VALUE,
+				Integer.MAX_VALUE,
 				null
 		) > 0;
 	}
 
-	private static Storage<FluidVariant> getItemFluidStorage(Container inventory, int inputSlot, int outputSlot) {
-		var invWrapper = ContainerStorage.of(inventory, null);
-		var input = invWrapper.getSlot(inputSlot);
-		var output = invWrapper.getSlot(outputSlot);
-		var context = new ContainerItemContext() {
+	private static ResourceHandler<FluidResource> getItemFluidStorage(Container inventory, int inputSlot, int outputSlot) {
+		ResourceHandler<ItemResource> invWrapper = VanillaContainerWrapper.of(inventory);
+		// The container is the input slot; whatever it turns into goes to the output slot
+		ItemAccess access = new ItemAccess() {
 			@Override
-			public SingleSlotStorage<ItemVariant> getMainSlot() {
-				return input;
+			public ItemResource getResource() {
+				return invWrapper.getResource(inputSlot);
 			}
 
 			@Override
-			public long insertOverflow(ItemVariant itemVariant, long maxAmount, TransactionContext transactionContext) {
-				return output.insert(itemVariant, maxAmount, transactionContext);
+			public int getAmount() {
+				return invWrapper.getAmountAsInt(inputSlot);
 			}
 
 			@Override
-			public long insert(ItemVariant itemVariant, long maxAmount, TransactionContext transaction) {
+			public int insert(ItemResource resource, int amount, TransactionContext transaction) {
 				// Don't allow insertion in the input slot
-				return insertOverflow(itemVariant, maxAmount, transaction);
+				return invWrapper.insert(outputSlot, resource, amount, transaction);
 			}
 
 			@Override
-			public List<SingleSlotStorage<ItemVariant>> getAdditionalSlots() {
-				return List.of();
+			public int extract(ItemResource resource, int amount, TransactionContext transaction) {
+				return invWrapper.extract(inputSlot, resource, amount, transaction);
 			}
 		};
-		var storage = context.find(FluidStorage.ITEM);
-		return storage != null ? storage : Storage.empty();
+		if (access.getResource().isEmpty()) {
+			return EmptyResourceHandler.instance();
+		}
+		ResourceHandler<FluidResource> storage = access.getCapability(Capabilities.Fluid.ITEM);
+		return storage != null ? storage : EmptyResourceHandler.instance();
+	}
+
+	/**
+	 * @return The fluid handler of a copy of the stack, to look at what it holds, or null if it isn't a fluid container.
+	 */
+	public static @Nullable ResourceHandler<FluidResource> getConstantItemFluidStorage(ItemStack stack) {
+		if (stack.isEmpty()) {
+			return null;
+		}
+		return ItemAccess.forStack(stack.copy()).getCapability(Capabilities.Fluid.ITEM);
 	}
 
 	public static boolean fluidEquals(Fluid fluid, Fluid fluid1) {
@@ -135,19 +149,16 @@ public class FluidUtils {
 	}
 
 	public static boolean isContainer(ItemStack stack) {
-		return ContainerItemContext.withConstant(stack).find(FluidStorage.ITEM) != null;
+		return getConstantItemFluidStorage(stack) != null;
 	}
 
 	public static boolean isContainerEmpty(ItemStack stack) {
-		var fluidStorage = ContainerItemContext.withConstant(stack).find(FluidStorage.ITEM);
+		var fluidStorage = getConstantItemFluidStorage(stack);
 		if (fluidStorage == null) return false;
 
-		// Use current transaction in case this check is nested in a transfer operation.
-		try (var tx = Transaction.openNested(Transaction.getCurrentUnsafe())) {
-			for (var view : fluidStorage) {
-				if (!view.isResourceBlank() && view.getAmount() > 0) {
-					return false;
-				}
+		for (int index = 0; index < fluidStorage.size(); index++) {
+			if (!fluidStorage.getResource(index).isEmpty() && fluidStorage.getAmountAsLong(index) > 0) {
+				return false;
 			}
 		}
 
@@ -155,15 +166,13 @@ public class FluidUtils {
 	}
 
 	public static boolean containsMatchingFluid(ItemStack stack, Predicate<Fluid> predicate) {
-		var fluidStorage = ContainerItemContext.withConstant(stack).find(FluidStorage.ITEM);
+		var fluidStorage = getConstantItemFluidStorage(stack);
 		if (fluidStorage == null) return false;
 
-		// Use current transaction in case this check is nested in a transfer operation.
-		try (var tx = Transaction.openNested(Transaction.getCurrentUnsafe())) {
-			for (var view : fluidStorage) {
-				if (!view.isResourceBlank() && view.getAmount() > 0 && predicate.test(view.getResource().getFluid())) {
-					return true;
-				}
+		for (int index = 0; index < fluidStorage.size(); index++) {
+			FluidResource resource = fluidStorage.getResource(index);
+			if (!resource.isEmpty() && fluidStorage.getAmountAsLong(index) > 0 && predicate.test(resource.getFluid())) {
+				return true;
 			}
 		}
 
@@ -177,7 +186,6 @@ public class FluidUtils {
 	}
 
 	public static String getFluidName(FluidInstance fluidInstance) {
-		// TODO: use FluidVariantRendering
 		return getFluidName(fluidInstance.fluid());
 	}
 

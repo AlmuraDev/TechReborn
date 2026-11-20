@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:tungsten_ingot",
+    "techreborn:tungsten_ingot",
+    "techreborn:tungsten_ingot",
+    "techreborn:tungsten_ingot",
+    "techreborn:tungsten_ingot",
+    "techreborn:tungsten_ingot",
+    "techreborn:tungsten_ingot",
+    "techreborn:tungsten_ingot",
+    "techreborn:tungsten_ingot"
+  ],
+  "result": {
+    "id": "techreborn:tungsten_storage_block"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "techreborn:rolling_machine",
+  "key": {
+    "A": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "A A",
+    "A A",
+    " A "
+  ],
+  "power": 5,
+  "result": {
+    "count": 2,
+    "id": "minecraft:bucket"
+  },
+  "time": 250
+}

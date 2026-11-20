@@ -1,0 +1,27 @@
+{
+  "type": "techreborn:industrial_grinder",
+  "fluid": {
+    "amount": {
+      "value": 81000
+    },
+    "fluid": {
+      "fluid": "minecraft:water"
+    }
+  },
+  "ingredients": [
+    {
+      "ingredient": "#c:raw_materials/uranium"
+    }
+  ],
+  "outputs": [
+    {
+      "count": 3,
+      "id": "techreborn:uranium_dust"
+    },
+    {
+      "id": "techreborn:lead_nugget"
+    }
+  ],
+  "power": 64,
+  "time": 100
+}

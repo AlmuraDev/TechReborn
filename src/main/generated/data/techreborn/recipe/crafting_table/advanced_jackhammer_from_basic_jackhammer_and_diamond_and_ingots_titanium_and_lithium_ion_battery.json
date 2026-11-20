@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "techreborn:lithium_ion_battery",
+    "D": "minecraft:diamond",
+    "S": "techreborn:basic_jackhammer",
+    "T": "#c:ingots/titanium"
+  },
+  "pattern": [
+    "DSD",
+    "TBT",
+    " D "
+  ],
+  "result": {
+    "id": "techreborn:advanced_jackhammer"
+  }
+}

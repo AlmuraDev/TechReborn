@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "techreborn:industrial_machine_frame",
+    "C": "techreborn:industrial_circuit",
+    "D": "techreborn:digital_display",
+    "P": "#c:plates/steel",
+    "X": "techreborn:advanced_storage_unit"
+  },
+  "pattern": [
+    "PPP",
+    "XB ",
+    "CDC"
+  ],
+  "result": {
+    "id": "techreborn:advanced_unit_upgrader"
+  }
+}

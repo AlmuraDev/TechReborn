@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:spessartine_dust"
+  ],
+  "result": {
+    "count": 4,
+    "id": "techreborn:spessartine_small_dust"
+  }
+}

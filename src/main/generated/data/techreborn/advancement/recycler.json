@@ -1,0 +1,30 @@
+{
+  "parent": "techreborn:compressor",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:recycler"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.recycler.desc"
+    },
+    "icon": {
+      "id": "techreborn:recycler"
+    },
+    "title": {
+      "translate": "advancements.techreborn.recycler"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

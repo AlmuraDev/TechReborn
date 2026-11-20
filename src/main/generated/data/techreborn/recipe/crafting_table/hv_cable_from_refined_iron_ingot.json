@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "I": "techreborn:refined_iron_ingot"
+  },
+  "pattern": [
+    "III"
+  ],
+  "result": {
+    "count": 12,
+    "id": "techreborn:hv_cable"
+  }
+}

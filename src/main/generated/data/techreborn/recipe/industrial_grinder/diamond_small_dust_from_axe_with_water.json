@@ -1,0 +1,27 @@
+{
+  "type": "techreborn:industrial_grinder",
+  "fluid": {
+    "amount": {
+      "value": 40500
+    },
+    "fluid": {
+      "fluid": "minecraft:water"
+    }
+  },
+  "ingredients": [
+    {
+      "ingredient": "minecraft:diamond_axe"
+    }
+  ],
+  "outputs": [
+    {
+      "count": 3,
+      "id": "techreborn:diamond_small_dust"
+    },
+    {
+      "id": "techreborn:saw_small_dust"
+    }
+  ],
+  "power": 128,
+  "time": 140
+}

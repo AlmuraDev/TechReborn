@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_skeleton_skull": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:skeleton_skull"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:blast_furnace/skull_pottery_sherd_2"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_skeleton_skull",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:blast_furnace/skull_pottery_sherd_2"
+    ]
+  },
+  "sends_telemetry_event": true
+}

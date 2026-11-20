@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:ruby_gem",
+    "techreborn:ruby_gem",
+    "techreborn:ruby_gem",
+    "techreborn:ruby_gem",
+    "techreborn:ruby_gem",
+    "techreborn:ruby_gem",
+    "techreborn:ruby_gem",
+    "techreborn:ruby_gem",
+    "techreborn:ruby_gem"
+  ],
+  "result": {
+    "id": "techreborn:ruby_storage_block"
+  }
+}

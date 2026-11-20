@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "U": "techreborn:uu_matter"
+  },
+  "pattern": [
+    "UUU",
+    "UU ",
+    " U "
+  ],
+  "result": {
+    "id": "techreborn:chrome_dust"
+  }
+}

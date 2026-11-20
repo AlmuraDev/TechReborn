@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tag_minecraft_planks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#minecraft:planks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/energy_storage_upgrade_from_electronic_circuit_and_insulated_copper_cable_and_planks_and_plates_red_garnet_and_red_cell_battery"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tag_minecraft_planks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/energy_storage_upgrade_from_electronic_circuit_and_insulated_copper_cable_and_planks_and_plates_red_garnet_and_red_cell_battery"
+    ]
+  }
+}

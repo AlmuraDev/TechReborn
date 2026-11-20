@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:industrial_circuit",
+    "E": "techreborn:energy_crystal",
+    "L": "#c:plates/lazurite"
+  },
+  "pattern": [
+    "LCL",
+    "LEL",
+    "LCL"
+  ],
+  "result": {
+    "id": "techreborn:lapotron_crystal"
+  }
+}

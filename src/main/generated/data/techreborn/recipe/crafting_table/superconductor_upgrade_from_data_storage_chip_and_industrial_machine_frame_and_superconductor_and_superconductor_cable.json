@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:superconductor_cable",
+    "M": "techreborn:industrial_machine_frame",
+    "O": "techreborn:data_storage_chip",
+    "S": "techreborn:superconductor"
+  },
+  "pattern": [
+    "SOS",
+    "CMC",
+    "SOS"
+  ],
+  "result": {
+    "id": "techreborn:superconductor_upgrade"
+  }
+}

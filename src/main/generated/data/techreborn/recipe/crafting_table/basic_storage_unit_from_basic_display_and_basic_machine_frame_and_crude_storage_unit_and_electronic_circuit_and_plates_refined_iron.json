@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "techreborn:basic_machine_frame",
+    "C": "techreborn:electronic_circuit",
+    "D": "techreborn:basic_display",
+    "P": "#c:plates/refined_iron",
+    "X": "techreborn:crude_storage_unit"
+  },
+  "pattern": [
+    "PPP",
+    "XBX",
+    "CDC"
+  ],
+  "result": {
+    "id": "techreborn:basic_storage_unit"
+  }
+}

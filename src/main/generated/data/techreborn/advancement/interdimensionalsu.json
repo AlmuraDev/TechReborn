@@ -1,0 +1,31 @@
+{
+  "parent": "techreborn:mfsu",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:interdimensional_su"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.interdimensionalsu.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "techreborn:interdimensional_su"
+    },
+    "title": {
+      "translate": "advancements.techreborn.interdimensionalsu"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

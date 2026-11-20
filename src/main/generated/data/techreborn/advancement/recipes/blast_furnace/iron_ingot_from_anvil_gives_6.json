@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_damaged_anvil": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:damaged_anvil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:blast_furnace/iron_ingot_from_anvil_gives_6"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_damaged_anvil",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:blast_furnace/iron_ingot_from_anvil_gives_6"
+    ]
+  },
+  "sends_telemetry_event": true
+}

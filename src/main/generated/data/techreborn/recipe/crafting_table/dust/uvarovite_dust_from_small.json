@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:uvarovite_small_dust",
+    "techreborn:uvarovite_small_dust",
+    "techreborn:uvarovite_small_dust",
+    "techreborn:uvarovite_small_dust"
+  ],
+  "result": {
+    "id": "techreborn:uvarovite_dust"
+  }
+}

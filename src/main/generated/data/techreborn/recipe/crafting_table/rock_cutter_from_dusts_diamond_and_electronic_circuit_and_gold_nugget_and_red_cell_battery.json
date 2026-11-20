@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "techreborn:red_cell_battery",
+    "C": "techreborn:electronic_circuit",
+    "D": "#c:dusts/diamond",
+    "N": "minecraft:gold_nugget"
+  },
+  "pattern": [
+    "DN ",
+    "DN ",
+    "DCB"
+  ],
+  "result": {
+    "id": "techreborn:rock_cutter"
+  }
+}

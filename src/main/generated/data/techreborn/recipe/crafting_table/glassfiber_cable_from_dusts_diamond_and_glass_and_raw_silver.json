@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "glassfiber_cable",
+  "key": {
+    "D": "#c:dusts/diamond",
+    "G": "minecraft:glass",
+    "S": "techreborn:raw_silver"
+  },
+  "pattern": [
+    "GGG",
+    "SDS",
+    "GGG"
+  ],
+  "result": {
+    "count": 6,
+    "id": "techreborn:glassfiber_cable"
+  }
+}

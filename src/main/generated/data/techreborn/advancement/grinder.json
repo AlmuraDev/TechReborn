@@ -1,0 +1,30 @@
+{
+  "parent": "techreborn:electricfurnace",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:grinder"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.grinder.desc"
+    },
+    "icon": {
+      "id": "techreborn:grinder"
+    },
+    "title": {
+      "translate": "advancements.techreborn.grinder"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

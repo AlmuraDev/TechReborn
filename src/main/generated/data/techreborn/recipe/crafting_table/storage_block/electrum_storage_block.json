@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:electrum_ingot",
+    "techreborn:electrum_ingot",
+    "techreborn:electrum_ingot",
+    "techreborn:electrum_ingot",
+    "techreborn:electrum_ingot",
+    "techreborn:electrum_ingot",
+    "techreborn:electrum_ingot",
+    "techreborn:electrum_ingot",
+    "techreborn:electrum_ingot"
+  ],
+  "result": {
+    "id": "techreborn:electrum_storage_block"
+  }
+}

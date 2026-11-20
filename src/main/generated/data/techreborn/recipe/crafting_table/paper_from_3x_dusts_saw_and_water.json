@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#c:dusts/saw",
+    "#c:dusts/saw",
+    "#c:dusts/saw",
+    {
+      "neoforge:ingredient_type": "reborncore:fluid_container",
+      "fluid": "minecraft:water"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "minecraft:paper"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 1500,
+  "experience": 4.5,
+  "ingredient": "techreborn:raw_tin_storage_block",
+  "result": {
+    "id": "techreborn:tin_storage_block"
+  }
+}

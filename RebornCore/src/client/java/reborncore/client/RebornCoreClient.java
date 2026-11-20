@@ -24,63 +24,72 @@
 
 package reborncore.client;
 
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientBlockEntityEvents;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.PictureInPictureRendererRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
-import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
-import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
-import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.ExtractBlockOutlineRenderStateEvent;
+import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent;
+import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import reborncore.RebornCore;
-import reborncore.api.blockentity.UnloadHandler;
 import reborncore.client.gui.ThemeManager;
 import reborncore.client.gui.element.MachineFaceElementRenderer;
+import reborncore.client.gui.element.MachineFaceState;
 
 import java.util.Locale;
 
-public class RebornCoreClient implements ClientModInitializer {
+@Mod(value = RebornCore.MOD_ID, dist = Dist.CLIENT)
+public class RebornCoreClient {
 
-	@Override
-	public void onInitializeClient() {
-		RebornFluidRenderManager.setupClient();
-		ClientBoundPacketHandlers.init();
-		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("reborncore", "item_stack_renderer"), new ItemStackRenderer());
-		ItemTooltipCallback.EVENT.register(new StackToolTipHandler());
-		BlockOutlineRenderer outline = new BlockOutlineRenderer();
-		LevelExtractionEvents.AFTER_BLOCK_OUTLINE_EXTRACTION.register(outline);
-		LevelRenderEvents.BEFORE_BLOCK_OUTLINE.register(outline);
-		PictureInPictureRendererRegistry.register(MachineFaceElementRenderer::new);
+	public RebornCoreClient(IEventBus modBus) {
+		modBus.addListener((RegisterFluidModelsEvent event) -> RebornFluidRenderManager.setupClient(event));
+		modBus.addListener((RegisterClientPayloadHandlersEvent event) -> ClientBoundPacketHandlers.init(event));
+		modBus.addListener((RegisterGuiLayersEvent event) ->
+			event.registerAboveAll(Identifier.fromNamespaceAndPath("reborncore", "item_stack_renderer"), new ItemStackRenderer()));
+		StackToolTipHandler tooltipHandler = new StackToolTipHandler();
+		NeoForge.EVENT_BUS.addListener((ItemTooltipEvent event) ->
+			tooltipHandler.getTooltip(event.getItemStack(), event.getContext(), event.getFlags(), event.getToolTip()));
+		NeoForge.EVENT_BUS.addListener((ExtractBlockOutlineRenderStateEvent event) -> BlockOutlineRenderer.extract(event));
+		modBus.addListener((RegisterPictureInPictureRenderersEvent event) ->
+			event.register(MachineFaceState.class, MachineFaceElementRenderer::new));
 
-		/* register UnloadHandler */
-		ClientBlockEntityEvents.BLOCK_ENTITY_UNLOAD.register((blockEntity, world) -> {
-			if (blockEntity instanceof UnloadHandler) ((UnloadHandler) blockEntity).onUnload();
-		});
+		// UnloadHandler (multiblock parts) is called from MultiblockBlockEntityBase.onChunkUnloaded
 
-		ClientLifecycleEvents.CLIENT_STARTED.register(client -> {
-			String strangeMcLang = client.getLanguageManager().getSelected();
+		modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() -> {
+			String strangeMcLang = Minecraft.getInstance().getLanguageManager().getSelected();
 			RebornCore.locale = Locale.forLanguageTag(strangeMcLang.substring(0, 2));
-		});
+		}));
 
-		ClientTickEvents.END_CLIENT_TICK.register(client -> {
-			if (client.options.keyJump.isDown()) {
+		NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> {
+			if (Minecraft.getInstance().options.keyJump.isDown()) {
 				ClientJumpEvent.EVENT.invoker().jump();
 			}
 		});
 
-		ResourceManagerHelper.get(PackType.CLIENT_RESOURCES)
-			.registerReloadListener(new ThemeManager());
+		modBus.addListener((AddClientReloadListenersEvent event) ->
+			event.addListener(Identifier.fromNamespaceAndPath("reborncore", "theme_manager"), new ThemeManager()));
 
-		ResourceManagerHelper.registerBuiltinResourcePack(
-			Identifier.fromNamespaceAndPath("reborncore", "reborncore_darkmode"),
-			FabricLoader.getInstance().getModContainer("reborncore").get(),
-			ResourcePackActivationType.NORMAL
-		);
+		// Built in, off by default (resourcepacks/reborncore_darkmode in the jar)
+		modBus.addListener((AddPackFindersEvent event) -> event.addPackFinders(
+			Identifier.fromNamespaceAndPath("reborncore", "resourcepacks/reborncore_darkmode"),
+			PackType.CLIENT_RESOURCES,
+			Component.literal("TechReborn Dark Mode"),
+			PackSource.BUILT_IN,
+			false,
+			Pack.Position.TOP
+		));
 	}
 }

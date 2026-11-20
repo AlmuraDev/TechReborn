@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_chiseled_polished_blackstone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:chiseled_polished_blackstone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:assembling_machine/snout_armor_trim_smithing_template"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_chiseled_polished_blackstone",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:assembling_machine/snout_armor_trim_smithing_template"
+    ]
+  },
+  "sends_telemetry_event": true
+}

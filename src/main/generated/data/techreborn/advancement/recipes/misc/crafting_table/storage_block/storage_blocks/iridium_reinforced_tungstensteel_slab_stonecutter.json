@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tag_c_storage_blocks_iridium_reinforced_tungstensteel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:storage_blocks/iridium_reinforced_tungstensteel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/storage_block/storage_blocks/iridium_reinforced_tungstensteel_slab_stonecutter"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tag_c_storage_blocks_iridium_reinforced_tungstensteel"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/storage_block/storage_blocks/iridium_reinforced_tungstensteel_slab_stonecutter"
+    ]
+  }
+}

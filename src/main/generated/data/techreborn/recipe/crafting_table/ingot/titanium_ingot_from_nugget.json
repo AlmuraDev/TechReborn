@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:titanium_nugget",
+    "techreborn:titanium_nugget",
+    "techreborn:titanium_nugget",
+    "techreborn:titanium_nugget",
+    "techreborn:titanium_nugget",
+    "techreborn:titanium_nugget",
+    "techreborn:titanium_nugget",
+    "techreborn:titanium_nugget",
+    "techreborn:titanium_nugget"
+  ],
+  "result": {
+    "id": "techreborn:titanium_ingot"
+  }
+}

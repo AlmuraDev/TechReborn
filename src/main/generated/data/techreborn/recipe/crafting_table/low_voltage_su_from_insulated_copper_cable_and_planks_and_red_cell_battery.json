@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "techreborn:red_cell_battery",
+    "C": "techreborn:insulated_copper_cable",
+    "W": "#minecraft:planks"
+  },
+  "pattern": [
+    "WCW",
+    "BBB",
+    "WWW"
+  ],
+  "result": {
+    "id": "techreborn:low_voltage_su"
+  }
+}

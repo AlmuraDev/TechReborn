@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "techreborn:advanced_machine_casing",
+    "C": "techreborn:energy_flow_chip",
+    "N": "techreborn:nichrome_heating_coil",
+    "R": "techreborn:iridium_neutron_reflector",
+    "S": "techreborn:superconductor"
+  },
+  "pattern": [
+    "CSC",
+    "NAN",
+    "CRC"
+  ],
+  "result": {
+    "id": "techreborn:fusion_coil"
+  }
+}

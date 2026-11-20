@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "carbon_fiber",
+  "key": {
+    "C": {
+      "neoforge:ingredient_type": "reborncore:fluid_container",
+      "fluid": "techreborn:carbon"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "C C",
+    "CCC"
+  ],
+  "result": {
+    "id": "techreborn:carbon_fiber"
+  }
+}

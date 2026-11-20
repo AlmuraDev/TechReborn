@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tag_c_ingots_chromium": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/chromium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/cloaking_device_from_ingots_chromium_and_iridium_alloy_plate_and_lapotronic_orb"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tag_c_ingots_chromium"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/cloaking_device_from_ingots_chromium_and_iridium_alloy_plate_and_lapotronic_orb"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:advanced_circuit",
+    "G": "techreborn:reinforced_glass",
+    "P": "techreborn:extractor",
+    "S": "#c:plates/steel"
+  },
+  "pattern": [
+    "SPS",
+    "CGC",
+    "SPS"
+  ],
+  "result": {
+    "id": "techreborn:vacuum_freezer"
+  }
+}

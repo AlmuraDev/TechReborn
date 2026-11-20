@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.5,
+  "ingredient": "#c:dusts/zinc",
+  "result": {
+    "id": "techreborn:zinc_ingot"
+  }
+}

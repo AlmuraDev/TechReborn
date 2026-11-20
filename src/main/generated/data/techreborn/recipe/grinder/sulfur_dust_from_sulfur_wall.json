@@ -1,0 +1,15 @@
+{
+  "type": "techreborn:grinder",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:sulfur_wall"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "techreborn:sulfur_dust"
+    }
+  ],
+  "power": 1,
+  "time": 200
+}

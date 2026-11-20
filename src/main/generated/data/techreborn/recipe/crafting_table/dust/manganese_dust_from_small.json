@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:manganese_small_dust",
+    "techreborn:manganese_small_dust",
+    "techreborn:manganese_small_dust",
+    "techreborn:manganese_small_dust"
+  ],
+  "result": {
+    "id": "techreborn:manganese_dust"
+  }
+}

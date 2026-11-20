@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:brass_ingot",
+    "techreborn:brass_ingot",
+    "techreborn:brass_ingot",
+    "techreborn:brass_ingot",
+    "techreborn:brass_ingot",
+    "techreborn:brass_ingot",
+    "techreborn:brass_ingot",
+    "techreborn:brass_ingot",
+    "techreborn:brass_ingot"
+  ],
+  "result": {
+    "id": "techreborn:brass_storage_block"
+  }
+}

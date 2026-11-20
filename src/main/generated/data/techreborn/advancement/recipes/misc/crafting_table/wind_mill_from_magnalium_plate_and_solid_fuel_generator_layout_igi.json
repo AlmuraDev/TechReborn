@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_solid_fuel_generator": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:solid_fuel_generator"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/wind_mill_from_magnalium_plate_and_solid_fuel_generator_layout_igi"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_solid_fuel_generator"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/wind_mill_from_magnalium_plate_and_solid_fuel_generator_layout_igi"
+    ]
+  }
+}

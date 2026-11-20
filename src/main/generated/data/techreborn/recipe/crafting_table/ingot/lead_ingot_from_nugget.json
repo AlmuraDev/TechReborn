@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:lead_nugget",
+    "techreborn:lead_nugget",
+    "techreborn:lead_nugget",
+    "techreborn:lead_nugget",
+    "techreborn:lead_nugget",
+    "techreborn:lead_nugget",
+    "techreborn:lead_nugget",
+    "techreborn:lead_nugget",
+    "techreborn:lead_nugget"
+  ],
+  "result": {
+    "id": "techreborn:lead_ingot"
+  }
+}

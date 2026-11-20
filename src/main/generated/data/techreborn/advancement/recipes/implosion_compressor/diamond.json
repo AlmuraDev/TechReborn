@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_tag_c_dusts_diamond": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:dusts/diamond"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:implosion_compressor/diamond"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_tag_c_dusts_diamond",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:implosion_compressor/diamond"
+    ]
+  },
+  "sends_telemetry_event": true
+}

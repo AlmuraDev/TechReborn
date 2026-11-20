@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "#c:plates/refined_iron",
+    "C": "techreborn:electronic_circuit",
+    "D": "minecraft:black_dye",
+    "G": "minecraft:glass_pane"
+  },
+  "pattern": [
+    "ADA",
+    "DCD",
+    "AGA"
+  ],
+  "result": {
+    "id": "techreborn:basic_display"
+  }
+}

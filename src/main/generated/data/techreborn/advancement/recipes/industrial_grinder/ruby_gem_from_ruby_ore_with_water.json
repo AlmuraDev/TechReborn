@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_tag_c_ores_ruby": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ores/ruby"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:industrial_grinder/ruby_gem_from_ruby_ore_with_water"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_tag_c_ores_ruby",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:industrial_grinder/ruby_gem_from_ruby_ore_with_water"
+    ]
+  },
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,18 @@
+{
+  "type": "techreborn:blast_furnace",
+  "heat": 1000,
+  "ingredients": [
+    {
+      "count": 10,
+      "ingredient": "minecraft:light_gray_stained_glass_pane"
+    }
+  ],
+  "outputs": [
+    {
+      "count": 3,
+      "id": "minecraft:light_gray_stained_glass"
+    }
+  ],
+  "power": 128,
+  "time": 150
+}

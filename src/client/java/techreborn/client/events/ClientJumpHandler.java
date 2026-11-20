@@ -24,7 +24,7 @@
 
 package techreborn.client.events;
 
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -44,7 +44,7 @@ public class ClientJumpHandler implements ClientJumpEvent {
 		BlockEntity blockEntity = player.level().getBlockEntity(player.blockPosition().below());
 
 		if (blockEntity instanceof ElevatorBlockEntity) {
-			ClientPlayNetworking.send(new JumpPayload(player.blockPosition()));
+			ClientPacketDistributor.sendToServer(new JumpPayload(player.blockPosition()));
 		}
 	}
 }

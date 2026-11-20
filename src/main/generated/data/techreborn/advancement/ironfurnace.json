@@ -1,0 +1,30 @@
+{
+  "parent": "techreborn:machineblock",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:iron_furnace"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.ironfurnace.desc"
+    },
+    "icon": {
+      "id": "techreborn:iron_furnace"
+    },
+    "title": {
+      "translate": "advancements.techreborn.ironfurnace"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "techreborn:grinder",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:compressor"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.compressor.desc"
+    },
+    "icon": {
+      "id": "techreborn:compressor"
+    },
+    "title": {
+      "translate": "advancements.techreborn.compressor"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

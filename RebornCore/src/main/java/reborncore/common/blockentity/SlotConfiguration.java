@@ -26,9 +26,10 @@ package reborncore.common.blockentity;
 
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import io.netty.buffer.ByteBuf;
-import net.fabricmc.fabric.api.transfer.v1.item.ContainerStorage;
-import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
-import net.fabricmc.fabric.api.transfer.v1.storage.StorageUtil;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.transfer.RangedResourceHandler;
+import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
+import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -358,9 +359,9 @@ public class SlotConfiguration implements NBTSerializable {
 				return;
 			}
 
-			StorageUtil.move(
-					ItemStorage.SIDED.find(machineBase.getLevel(), machineBase.getBlockPos().relative(side), side.getOpposite()),
-					ContainerStorage.of(machineBase, null).getSlot(slotID),
+			ResourceHandlerUtil.move(
+					machineBase.getLevel().getCapability(Capabilities.Item.BLOCK, machineBase.getBlockPos().relative(side), side.getOpposite()),
+					RangedResourceHandler.ofSingleIndex(VanillaContainerWrapper.of(machineBase), slotID),
 					iv -> true,
 					4, // Move up to 4 per tick.
 					null
@@ -374,11 +375,11 @@ public class SlotConfiguration implements NBTSerializable {
 				return;
 			}
 
-			StorageUtil.move(
-					ContainerStorage.of(machineBase, null).getSlot(slotID),
-					ItemStorage.SIDED.find(machineBase.getLevel(), machineBase.getBlockPos().relative(side), side.getOpposite()),
+			ResourceHandlerUtil.move(
+					RangedResourceHandler.ofSingleIndex(VanillaContainerWrapper.of(machineBase), slotID),
+					machineBase.getLevel().getCapability(Capabilities.Item.BLOCK, machineBase.getBlockPos().relative(side), side.getOpposite()),
 					iv -> true,
-					Long.MAX_VALUE,
+					Integer.MAX_VALUE,
 					null
 			);
 		}

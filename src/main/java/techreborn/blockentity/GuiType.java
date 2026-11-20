@@ -24,9 +24,9 @@
 
 package techreborn.blockentity;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
-import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.network.IContainerFactory;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -35,6 +35,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -157,12 +158,13 @@ public record GuiType<T extends BlockEntity>(Identifier identifier, MenuType<Bui
 
 	private static <T extends BlockEntity> GuiType<T> register(String path) {
 		var id = Identifier.fromNamespaceAndPath("techreborn", path);
-		var screenHandlerType = Registry.register(BuiltInRegistries.MENU, id, new ExtendedMenuType<>(getScreenHandlerFactory(id), ScreenHandlerData.PACKET_CODEC));
+		var screenHandlerType = Registry.register(BuiltInRegistries.MENU, id, IMenuTypeExtension.create(getScreenHandlerFactory(id)));
 		return new GuiType<>(id, screenHandlerType);
 	}
 
-	private static ExtendedMenuType.ExtendedFactory<BuiltScreenHandler, ScreenHandlerData> getScreenHandlerFactory(Identifier identifier) {
-		return (syncId, playerInventory, payload) -> {
+	private static IContainerFactory<BuiltScreenHandler> getScreenHandlerFactory(Identifier identifier) {
+		return (syncId, playerInventory, buf) -> {
+			ScreenHandlerData payload = ScreenHandlerData.PACKET_CODEC.decode(buf);
 			if (!payload.isWithinDistance(playerInventory.player, 16)) {
 				throw new IllegalStateException("Player cannot use this block entity as its too far away");
 			}
@@ -176,8 +178,8 @@ public record GuiType<T extends BlockEntity>(Identifier identifier, MenuType<Bui
 		};
 	}
 
-	public T getBlockEntity(ServerPlayNetworking.Context context, BlockPosPayload posPayload, BlockEntityType<T> blockEntityType) {
-		if (!posPayload.canUse(context.player(), screenHandler -> screenHandler.getType() == screenHandlerType)) {
+	public T getBlockEntity(IPayloadContext context, BlockPosPayload posPayload, BlockEntityType<T> blockEntityType) {
+		if (!posPayload.canUse((ServerPlayer) context.player(), screenHandler -> screenHandler.getType() == screenHandlerType)) {
 			throw new IllegalStateException("Player cannot use this block entity");
 		}
 
@@ -188,12 +190,7 @@ public record GuiType<T extends BlockEntity>(Identifier identifier, MenuType<Bui
 	public void open(Player player, BlockPos pos, Level world) {
 		if (!world.isClientSide()) {
 			//This is awful
-			player.openMenu(new ExtendedMenuProvider<ScreenHandlerData>() {
-				@Override
-				public ScreenHandlerData getScreenOpeningData(ServerPlayer player) {
-					return new ScreenHandlerData(pos);
-				}
-
+			player.openMenu(new MenuProvider() {
 				@Override
 				public Component getDisplayName() {
 					return Component.literal("What is this for?");
@@ -206,7 +203,7 @@ public record GuiType<T extends BlockEntity>(Identifier identifier, MenuType<Bui
 					screenHandler.setType(screenHandlerType);
 					return screenHandler;
 				}
-			});
+			}, buf -> ScreenHandlerData.PACKET_CODEC.encode(buf, new ScreenHandlerData(pos)));
 		}
 	}
 

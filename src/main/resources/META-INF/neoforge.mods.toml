@@ -1,0 +1,35 @@
+modLoader = "javafml"
+loaderVersion = "${neoforge_loader_version_range}"
+license = "MIT"
+issueTrackerURL = "https://github.com/TechReborn/TechReborn/issues"
+
+[[mods]]
+modId = "techreborn"
+version = "${version}"
+displayName = "Tech Reborn"
+iconFile = "assets/techreborn/icon.png"
+displayURL = "https://www.curseforge.com/minecraft/mc-mods/techreborn"
+authors = "Team Reborn, modmuss50, drcrazy"
+credits = "Gigabit101, TheMattaBase, Mj11jM, Mazdallier, tntrololol, joflashstudios, lclc98, Lordmau5, mezz, Prospector, Rushmead, Yulife, Dragon2488, MrBretze, Ourten, Dimmerworld, coderbot, estebes; NeoForge port by AlmuraDev"
+description = '''A completely standalone tech mod including tools and machines to gather resources, process materials, and progress through the mod.'''
+
+[[dependencies.techreborn]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neoforge_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.techreborn]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.techreborn]]
+modId = "reborncore"
+type = "required"
+versionRange = "[${version},)"
+ordering = "AFTER"
+side = "BOTH"

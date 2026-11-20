@@ -26,7 +26,8 @@ package techreborn.client.events;
 
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.I18n;
@@ -57,13 +58,15 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-public class StackToolTipHandler implements ItemTooltipCallback {
+public class StackToolTipHandler {
 
 	public static final Map<Item, Boolean> ITEM_ID = Maps.newHashMap();
 	private static final List<Block> UNOBTAINABLE_ORES = Lists.newLinkedList();
 
 	public static void setup() {
-		ItemTooltipCallback.EVENT.register(new StackToolTipHandler());
+		StackToolTipHandler handler = new StackToolTipHandler();
+		NeoForge.EVENT_BUS.addListener((ItemTooltipEvent event) ->
+			handler.getTooltip(event.getItemStack(), event.getContext(), event.getFlags(), event.getToolTip()));
 
 		for (TRContent.Ores ore : TRContent.Ores.values()) {
 			if (ore.isDeepslate()) {
@@ -74,7 +77,7 @@ public class StackToolTipHandler implements ItemTooltipCallback {
 		}
 	}
 
-	@Override
+	// NeoForge ItemTooltipEvent (setup)
 	public void getTooltip(ItemStack stack, Item.TooltipContext tooltipContext, TooltipFlag tooltipType, List<Component> lines) {
 		Item item = stack.getItem();
 

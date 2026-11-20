@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:advanced_chainsaw",
+    "D": "techreborn:advanced_drill",
+    "S": "minecraft:diamond_sword",
+    "W": "techreborn:wrench"
+  },
+  "pattern": [
+    " WD",
+    " C ",
+    "S  "
+  ],
+  "result": {
+    "id": "techreborn:omni_tool"
+  }
+}

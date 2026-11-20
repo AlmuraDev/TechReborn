@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "minecraft:crafter",
+    "M": "techreborn:advanced_circuit",
+    "P": "#c:plates/iron"
+  },
+  "pattern": [
+    "MPM",
+    "PCP",
+    "MPM"
+  ],
+  "result": {
+    "id": "techreborn:auto_crafting_table"
+  }
+}

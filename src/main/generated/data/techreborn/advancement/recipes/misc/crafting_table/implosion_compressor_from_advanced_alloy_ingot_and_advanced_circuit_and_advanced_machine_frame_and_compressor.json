@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_compressor": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:compressor"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/implosion_compressor_from_advanced_alloy_ingot_and_advanced_circuit_and_advanced_machine_frame_and_compressor"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_compressor"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/implosion_compressor_from_advanced_alloy_ingot_and_advanced_circuit_and_advanced_machine_frame_and_compressor"
+    ]
+  }
+}

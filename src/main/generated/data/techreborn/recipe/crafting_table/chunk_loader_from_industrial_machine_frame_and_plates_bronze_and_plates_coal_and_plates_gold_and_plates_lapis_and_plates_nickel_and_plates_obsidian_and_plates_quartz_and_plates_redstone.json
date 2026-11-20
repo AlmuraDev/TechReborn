@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "#c:plates/bronze",
+    "C": "#c:plates/coal",
+    "F": "techreborn:industrial_machine_frame",
+    "G": "#c:plates/gold",
+    "L": "#c:plates/lapis",
+    "N": "#c:plates/nickel",
+    "O": "#c:plates/obsidian",
+    "Q": "#c:plates/quartz",
+    "R": "#c:plates/redstone"
+  },
+  "pattern": [
+    "BCG",
+    "LFN",
+    "OQR"
+  ],
+  "result": {
+    "id": "techreborn:chunk_loader"
+  }
+}

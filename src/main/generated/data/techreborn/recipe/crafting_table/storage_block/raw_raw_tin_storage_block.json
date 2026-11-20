@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:raw_tin",
+    "techreborn:raw_tin",
+    "techreborn:raw_tin",
+    "techreborn:raw_tin",
+    "techreborn:raw_tin",
+    "techreborn:raw_tin",
+    "techreborn:raw_tin",
+    "techreborn:raw_tin",
+    "techreborn:raw_tin"
+  ],
+  "result": {
+    "id": "techreborn:raw_tin_storage_block"
+  }
+}

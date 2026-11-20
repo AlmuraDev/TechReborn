@@ -1,0 +1,38 @@
+modLoader = "javafml"
+loaderVersion = "${neoforge_loader_version_range}"
+license = "MIT"
+issueTrackerURL = "https://github.com/TechReborn/RebornCore/issues"
+
+[[mods]]
+modId = "reborncore"
+version = "${version}"
+displayName = "Reborn Core"
+iconFile = "assets/reborncore/icon.png"
+displayURL = "https://www.curseforge.com/minecraft/mc-mods/reborncore"
+authors = "Team Reborn, modmuss50, drcrazy"
+credits = "Gigabit101, Prospector, Rushmead, Dragon2488, Ourten, coderbot, estebes; NeoForge port by AlmuraDev"
+description = '''Reborn Core is a library used for many of the Tech Reborn team's mods, including Tech Reborn, Quantum Storage, Fluxed Redstone, Hardcore Map Reset, and many more.'''
+
+[[mixins]]
+config = "reborncore.common.mixins.json"
+
+# Only has client mixins, so it does nothing on a server
+[[mixins]]
+config = "reborncore.client.mixins.json"
+
+[[accessTransformers]]
+file = "META-INF/accesstransformer.cfg"
+
+[[dependencies.reborncore]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neoforge_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.reborncore]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"

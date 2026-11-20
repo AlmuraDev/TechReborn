@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "techreborn:red_cell_battery",
+    "C": "techreborn:electronic_circuit",
+    "P": "#minecraft:planks",
+    "R": "#c:plates/red_garnet",
+    "W": "techreborn:insulated_copper_cable"
+  },
+  "pattern": [
+    "PRP",
+    "WBW",
+    "PCP"
+  ],
+  "result": {
+    "id": "techreborn:energy_storage_upgrade"
+  }
+}

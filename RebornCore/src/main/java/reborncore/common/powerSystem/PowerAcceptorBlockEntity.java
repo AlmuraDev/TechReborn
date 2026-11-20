@@ -24,8 +24,8 @@
 
 package reborncore.common.powerSystem;
 
-import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
-import net.fabricmc.fabric.api.transfer.v1.item.ContainerStorage;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -169,7 +169,7 @@ public abstract class PowerAcceptorBlockEntity extends MachineBaseBlockEntity im
 		Container inventory = getOptionalInventory().get();
 
 		EnergyStorageUtil.move(
-				ContainerItemContext.ofSingleSlot(ContainerStorage.of(inventory, null).getSlots().get(slot)).find(EnergyStorage.ITEM),
+				EnergyStorage.ITEM.find(ItemAccess.forHandlerIndexStrict(VanillaContainerWrapper.of(inventory), slot)),
 				getSideEnergyStorage(null),
 				Long.MAX_VALUE,
 				null
@@ -198,7 +198,7 @@ public abstract class PowerAcceptorBlockEntity extends MachineBaseBlockEntity im
 
 		EnergyStorageUtil.move(
 				getSideEnergyStorage(null),
-				ContainerItemContext.ofSingleSlot(ContainerStorage.of(inventory, null).getSlots().get(slot)).find(EnergyStorage.ITEM),
+				EnergyStorage.ITEM.find(ItemAccess.forHandlerIndexStrict(VanillaContainerWrapper.of(inventory), slot)),
 				Long.MAX_VALUE,
 				null
 		);

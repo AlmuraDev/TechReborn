@@ -24,7 +24,8 @@
 
 package techreborn.events;
 
-import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.BlockTransformer;
@@ -44,13 +45,19 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import techreborn.init.TRContent;
 
-public class UseBlockHandler implements UseBlockCallback{
+public class UseBlockHandler {
 
 	public static void init() {
-		UseBlockCallback.EVENT.register(new UseBlockHandler());
+		UseBlockHandler handler = new UseBlockHandler();
+		NeoForge.EVENT_BUS.addListener((PlayerInteractEvent.RightClickBlock event) -> {
+			InteractionResult result = handler.interact(event.getEntity(), event.getLevel(), event.getHand(), event.getHitVec());
+			if (result != InteractionResult.PASS) {
+				event.setCanceled(true);
+				event.setCancellationResult(result);
+			}
+		});
 	}
 
-	@Override
 	public InteractionResult interact(Player playerEntity, Level world, InteractionHand hand, BlockHitResult blockHitResult) {
 		ItemStack stack = playerEntity.getItemInHand(hand);
 

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "P": "#minecraft:planks",
+    "W": "techreborn:insulated_copper_cable"
+  },
+  "pattern": [
+    "PWP",
+    "CCC",
+    "PPP"
+  ],
+  "result": {
+    "id": "techreborn:lv_transformer"
+  }
+}

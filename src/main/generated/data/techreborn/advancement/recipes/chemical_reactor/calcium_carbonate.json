@@ -1,0 +1,43 @@
+{
+  "criteria": {
+    "has_calcium_cell": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:calcium_cell"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_carbon_cell": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:carbon_cell"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:chemical_reactor/calcium_carbonate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_carbon_cell",
+      "has_calcium_cell",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:chemical_reactor/calcium_carbonate"
+    ]
+  },
+  "sends_telemetry_event": true
+}

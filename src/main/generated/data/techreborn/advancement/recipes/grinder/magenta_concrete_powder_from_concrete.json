@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_magenta_concrete": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:magenta_concrete"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:grinder/magenta_concrete_powder_from_concrete"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_magenta_concrete",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:grinder/magenta_concrete_powder_from_concrete"
+    ]
+  },
+  "sends_telemetry_event": true
+}

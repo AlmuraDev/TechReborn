@@ -1,0 +1,30 @@
+{
+  "parent": "techreborn:electricfurnace",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:solid_canning_machine"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.canningmachine.desc"
+    },
+    "icon": {
+      "id": "techreborn:solid_canning_machine"
+    },
+    "title": {
+      "translate": "advancements.techreborn.canningmachine"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

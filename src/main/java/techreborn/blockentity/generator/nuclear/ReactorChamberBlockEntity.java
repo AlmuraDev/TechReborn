@@ -24,7 +24,7 @@
 
 package techreborn.blockentity.generator.nuclear;
 
-import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -188,7 +188,7 @@ public class ReactorChamberBlockEntity extends BlockEntity {
 	@Override
 	protected void loadAdditional(ValueInput view) {
 		super.loadAdditional(view);
-		if (view.contains("LinkedReactorX")) {
+		if (view.getInt("LinkedReactorX").isPresent()) {
 			int x = view.getIntOr("LinkedReactorX", 0);
 			int y = view.getIntOr("LinkedReactorY", 0);
 			int z = view.getIntOr("LinkedReactorZ", 0);

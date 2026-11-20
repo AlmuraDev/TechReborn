@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "techreborn:advanced_alloy_plate",
+    "R": "techreborn:dual_uranium_fuel_rod",
+    "S": "#c:plates/steel"
+  },
+  "pattern": [
+    " S ",
+    "RAR",
+    " S "
+  ],
+  "result": {
+    "id": "techreborn:quad_uranium_fuel_rod"
+  }
+}

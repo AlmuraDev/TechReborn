@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "minecraft:iron_bars",
+    "P": "#c:plates/tin",
+    "V": "techreborn:heat_vent"
+  },
+  "pattern": [
+    "BPB",
+    "PVP",
+    "BPB"
+  ],
+  "result": {
+    "id": "techreborn:component_heat_vent"
+  }
+}

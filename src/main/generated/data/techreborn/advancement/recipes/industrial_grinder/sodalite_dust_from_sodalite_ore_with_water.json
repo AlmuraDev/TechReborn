@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_tag_c_ores_sodalite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ores/sodalite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:industrial_grinder/sodalite_dust_from_sodalite_ore_with_water"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_tag_c_ores_sodalite",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:industrial_grinder/sodalite_dust_from_sodalite_ore_with_water"
+    ]
+  },
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:copper_cable",
+    "I": "techreborn:refined_iron_ingot",
+    "R": "minecraft:redstone_block",
+    "S": "techreborn:insulated_copper_cable"
+  },
+  "pattern": [
+    "ICI",
+    "SRS",
+    "ICI"
+  ],
+  "result": {
+    "id": "techreborn:alarm"
+  }
+}

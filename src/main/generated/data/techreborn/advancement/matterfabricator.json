@@ -1,0 +1,31 @@
+{
+  "parent": "techreborn:industrialmachineblock",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:matter_fabricator"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.matterfabricator.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "techreborn:matter_fabricator"
+    },
+    "title": {
+      "translate": "advancements.techreborn.matterfabricator"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

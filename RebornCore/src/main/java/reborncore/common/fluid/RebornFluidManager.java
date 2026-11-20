@@ -26,6 +26,9 @@ package reborncore.common.fluid;
 
 import java.util.HashMap;
 import java.util.stream.Stream;
+import net.minecraft.util.Util;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -37,6 +40,14 @@ public class RebornFluidManager {
 	public static void register(RebornFluid rebornFluid, Identifier identifier) {
 		fluids.put(identifier, rebornFluid);
 		Registry.register(BuiltInRegistries.FLUID, identifier, rebornFluid);
+
+		// NeoForge fluid type, named like the fluid's block (which names the fluid in Reborn Core's screens)
+		if (rebornFluid.getSource() == rebornFluid) {
+			FluidType fluidType = new FluidType(FluidType.Properties.create()
+				.descriptionId(Util.makeDescriptionId("block", identifier)));
+			Registry.register(NeoForgeRegistries.FLUID_TYPES, identifier, fluidType);
+			rebornFluid.setFluidType(fluidType);
+		}
 	}
 
 	public static HashMap<Identifier, RebornFluid> getFluids() {

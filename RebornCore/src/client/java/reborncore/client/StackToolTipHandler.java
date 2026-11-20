@@ -24,7 +24,6 @@
 
 package reborncore.client;
 
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.I18n;
@@ -51,9 +50,9 @@ import reborncore.common.util.StringUtils;
 import java.util.ArrayList;
 import java.util.List;
 
-public class StackToolTipHandler implements ItemTooltipCallback {
+public class StackToolTipHandler {
 
-	@Override
+	// NeoForge ItemTooltipEvent (RebornCoreClient)
 	public void getTooltip(ItemStack itemStack, Item.TooltipContext tooltipContext, TooltipFlag tooltipType, List<Component> tooltipLines) {
 		Item item = itemStack.getItem();
 		Block block = Block.byItem(item);

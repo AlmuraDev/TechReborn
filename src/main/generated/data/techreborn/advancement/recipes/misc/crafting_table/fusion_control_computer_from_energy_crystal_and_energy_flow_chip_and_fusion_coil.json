@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_energy_crystal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:energy_crystal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/fusion_control_computer_from_energy_crystal_and_energy_flow_chip_and_fusion_coil"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_energy_crystal"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/fusion_control_computer_from_energy_crystal_and_energy_flow_chip_and_fusion_coil"
+    ]
+  }
+}

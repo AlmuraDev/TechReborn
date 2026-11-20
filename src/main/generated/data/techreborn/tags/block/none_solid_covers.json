@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#ae2:whitelisted/facades",
+      "required": false
+    },
+    {
+      "id": "#c:glass_blocks",
+      "required": false
+    }
+  ]
+}

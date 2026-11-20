@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "techreborn:advanced_alloy_plate",
+    "D": "#c:dusts/diamond",
+    "I": "#c:plates/iridium"
+  },
+  "pattern": [
+    "IAI",
+    "ADA",
+    "IAI"
+  ],
+  "result": {
+    "id": "techreborn:iridium_alloy_ingot"
+  }
+}

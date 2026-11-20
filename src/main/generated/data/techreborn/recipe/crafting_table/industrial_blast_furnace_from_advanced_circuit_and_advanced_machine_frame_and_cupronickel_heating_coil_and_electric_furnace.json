@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "techreborn:advanced_machine_frame",
+    "C": "techreborn:advanced_circuit",
+    "F": "techreborn:electric_furnace",
+    "H": "techreborn:cupronickel_heating_coil"
+  },
+  "pattern": [
+    "CHC",
+    "HBH",
+    "FHF"
+  ],
+  "result": {
+    "id": "techreborn:industrial_blast_furnace"
+  }
+}

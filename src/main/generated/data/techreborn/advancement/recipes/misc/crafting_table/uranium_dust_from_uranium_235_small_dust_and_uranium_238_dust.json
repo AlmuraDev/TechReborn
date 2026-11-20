@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/uranium_dust_from_uranium_235_small_dust_and_uranium_238_dust"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_uranium_238_dust": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:uranium_238_dust"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_uranium_238_dust"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/uranium_dust_from_uranium_235_small_dust_and_uranium_238_dust"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:hot_tungstensteel_nugget",
+    "techreborn:hot_tungstensteel_nugget",
+    "techreborn:hot_tungstensteel_nugget",
+    "techreborn:hot_tungstensteel_nugget",
+    "techreborn:hot_tungstensteel_nugget",
+    "techreborn:hot_tungstensteel_nugget",
+    "techreborn:hot_tungstensteel_nugget",
+    "techreborn:hot_tungstensteel_nugget",
+    "techreborn:hot_tungstensteel_nugget"
+  ],
+  "result": {
+    "id": "techreborn:hot_tungstensteel_ingot"
+  }
+}

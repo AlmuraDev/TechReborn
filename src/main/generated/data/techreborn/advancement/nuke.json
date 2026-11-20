@@ -1,0 +1,31 @@
+{
+  "parent": "techreborn:fusioncoil",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:nuke"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.nuke.desc"
+    },
+    "hidden": true,
+    "icon": {
+      "id": "techreborn:nuke"
+    },
+    "title": {
+      "translate": "advancements.techreborn.nuke"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

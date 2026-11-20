@@ -24,7 +24,7 @@
 
 package reborncore.common.config.impl;
 
-import net.fabricmc.loader.api.FabricLoader;
+import net.neoforged.fml.loading.FMLPaths;
 import net.minecraft.resources.Identifier;
 import reborncore.common.config.Config;
 import reborncore.common.config.impl.serialization.ConfigParser;
@@ -45,7 +45,7 @@ public final class RebornCoreConfigApiImpl {
 	}
 
 	public static void register(Config config) {
-		register(config, FabricLoader.getInstance().getConfigDir());
+		register(config, FMLPaths.CONFIGDIR.get());
 	}
 
 	public static void register(Config config, Path configDir) {

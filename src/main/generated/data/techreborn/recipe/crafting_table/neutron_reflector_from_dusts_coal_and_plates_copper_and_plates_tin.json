@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "#c:dusts/coal",
+    "P": "#c:plates/copper",
+    "T": "#c:plates/tin"
+  },
+  "pattern": [
+    "TCT",
+    "CPC",
+    "TCT"
+  ],
+  "result": {
+    "id": "techreborn:neutron_reflector"
+  }
+}

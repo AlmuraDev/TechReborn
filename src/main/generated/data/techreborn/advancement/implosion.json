@@ -1,0 +1,31 @@
+{
+  "parent": "techreborn:industrialgrinder",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:implosion_compressor"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.implosion.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "techreborn:implosion_compressor"
+    },
+    "title": {
+      "translate": "advancements.techreborn.implosion"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

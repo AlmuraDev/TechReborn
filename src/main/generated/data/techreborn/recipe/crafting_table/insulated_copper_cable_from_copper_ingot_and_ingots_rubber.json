@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "insulated_copper_cable",
+  "key": {
+    "I": "minecraft:copper_ingot",
+    "R": "#c:ingots/rubber"
+  },
+  "pattern": [
+    "RRR",
+    "III",
+    "RRR"
+  ],
+  "result": {
+    "count": 6,
+    "id": "techreborn:insulated_copper_cable"
+  }
+}

@@ -24,8 +24,7 @@
 
 package techreborn.client;
 
-import net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 import net.minecraft.client.Minecraft;
 import techreborn.client.gui.GuiManual;
 import techreborn.events.OreDepthSyncHandler;
@@ -33,12 +32,13 @@ import techreborn.packets.clientbound.OpenManualPayload;
 
 @SuppressWarnings("UnstableApiUsage")
 public class ClientboundPacketHandlers {
-	public static void init() {
-		ClientConfigurationNetworking.registerGlobalReceiver(OreDepthSyncHandler.OreDepthPayload.ID, (payload, context) -> {
+	// Client handlers of the clientbound payloads registered in Packets (mod event bus)
+	public static void init(RegisterClientPayloadHandlersEvent event) {
+		event.register(OreDepthSyncHandler.OreDepthPayload.ID, (payload, context) -> {
 			OreDepthSyncHandler.updateDepths(payload.oreDepths());
 		});
 
-		ClientPlayNetworking.registerGlobalReceiver(OpenManualPayload.ID, (payload, context) ->
+		event.register(OpenManualPayload.ID, (payload, context) ->
 			Minecraft.getInstance().gui.setScreen(new GuiManual())
 		);
 	}

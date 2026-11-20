@@ -1,0 +1,9 @@
+{
+  "parent": "techreborn:block/machines/structure/industrial_machine_casing_textures",
+  "textures": {
+    "east": "#end",
+    "north": "#alone",
+    "south": "#alone",
+    "west": "#start"
+  }
+}

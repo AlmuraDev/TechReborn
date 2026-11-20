@@ -1,0 +1,31 @@
+{
+  "parent": "techreborn:mfe",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:high_voltage_su"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.mfsu.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "techreborn:high_voltage_su"
+    },
+    "title": {
+      "translate": "advancements.techreborn.mfsu"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

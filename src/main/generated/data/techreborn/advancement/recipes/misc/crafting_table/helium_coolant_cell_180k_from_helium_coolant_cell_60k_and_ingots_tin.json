@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_helium_coolant_cell_60k": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:helium_coolant_cell_60k"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/helium_coolant_cell_180k_from_helium_coolant_cell_60k_and_ingots_tin"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_helium_coolant_cell_60k"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/helium_coolant_cell_180k_from_helium_coolant_cell_60k_and_ingots_tin"
+    ]
+  }
+}

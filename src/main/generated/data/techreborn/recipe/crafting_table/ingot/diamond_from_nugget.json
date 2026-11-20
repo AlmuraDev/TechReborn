@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:diamond_nugget",
+    "techreborn:diamond_nugget",
+    "techreborn:diamond_nugget",
+    "techreborn:diamond_nugget",
+    "techreborn:diamond_nugget",
+    "techreborn:diamond_nugget",
+    "techreborn:diamond_nugget",
+    "techreborn:diamond_nugget",
+    "techreborn:diamond_nugget"
+  ],
+  "result": {
+    "id": "minecraft:diamond"
+  }
+}

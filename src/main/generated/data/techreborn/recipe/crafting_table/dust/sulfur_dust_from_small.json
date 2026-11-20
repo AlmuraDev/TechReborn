@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:sulfur_small_dust",
+    "techreborn:sulfur_small_dust",
+    "techreborn:sulfur_small_dust",
+    "techreborn:sulfur_small_dust"
+  ],
+  "result": {
+    "id": "techreborn:sulfur_dust"
+  }
+}

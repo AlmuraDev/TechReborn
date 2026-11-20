@@ -24,9 +24,10 @@
 
 package techreborn.events;
 
-import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
-import net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents;
-import net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -53,17 +54,13 @@ public final class OreDepthSyncHandler {
 	private OreDepthSyncHandler() {
 	}
 
+	// Sent when a player joins (Fabric's configuration phase upstream). NeoForge already refuses clients without
+	// Tech Reborn, as they don't have its payloads.
 	public static void setup() {
-		PayloadTypeRegistry.clientboundConfiguration().register(OreDepthPayload.ID, OreDepthPayload.PACKET_CODEC);
-
-		ServerConfigurationConnectionEvents.CONFIGURE.register((handler, server) -> {
-			if (ServerConfigurationNetworking.canSend(handler, OreDepthPayload.ID)) {
-				List<OreDepth> oreDepths = OreDepth.create(server);
-				var packet = ServerConfigurationNetworking.createClientboundPacket(new OreDepthPayload(oreDepths));
-				handler.send(packet, null);
-			} else {
-				LOGGER.error("Client cannot receive ore depth packet. This may mean that TechReborn is not installed on the client.");
-				handler.disconnect(Component.literal("The TechReborn mod must be installed to play on this server."));
+		NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent event) -> {
+			if (event.getEntity() instanceof ServerPlayer player) {
+				List<OreDepth> oreDepths = OreDepth.create(player.level().getServer());
+				PacketDistributor.sendToPlayer(player, new OreDepthPayload(oreDepths));
 			}
 		});
 	}

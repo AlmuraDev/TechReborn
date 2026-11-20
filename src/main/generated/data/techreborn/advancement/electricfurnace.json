@@ -1,0 +1,30 @@
+{
+  "parent": "techreborn:ironfurnace",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:electric_furnace"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.electricfurnace.desc"
+    },
+    "icon": {
+      "id": "techreborn:electric_furnace"
+    },
+    "title": {
+      "translate": "advancements.techreborn.electricfurnace"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

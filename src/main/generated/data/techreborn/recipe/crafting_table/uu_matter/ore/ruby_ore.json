@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": "minecraft:stone",
+    "U": "techreborn:uu_matter"
+  },
+  "pattern": [
+    "UU ",
+    "U  ",
+    " S "
+  ],
+  "result": {
+    "id": "techreborn:ruby_ore"
+  }
+}

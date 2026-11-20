@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_tag_c_ingots_iridium": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/iridium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:compressor/iridium_plate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_tag_c_ingots_iridium",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:compressor/iridium_plate"
+    ]
+  },
+  "sends_telemetry_event": true
+}

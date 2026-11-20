@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "techreborn:red_cell_battery",
+    "C": "techreborn:electronic_circuit",
+    "S": "techreborn:refined_iron_ingot"
+  },
+  "pattern": [
+    " S ",
+    "SBS",
+    "SCS"
+  ],
+  "result": {
+    "id": "techreborn:basic_drill"
+  }
+}

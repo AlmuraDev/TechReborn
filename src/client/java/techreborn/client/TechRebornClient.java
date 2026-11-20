@@ -24,21 +24,31 @@
 
 package techreborn.client;
 
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
-import net.minecraft.client.renderer.item.ItemModels;
-import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperties;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterItemModelsEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.RegisterSelectItemModelPropertyEvent;
+import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import org.jspecify.annotations.Nullable;
 import reborncore.client.ClientJumpEvent;
 import reborncore.client.gui.GuiBase;
 import reborncore.client.multiblock.MultiblockRenderer;
+import techreborn.TechReborn;
 import techreborn.client.events.ClientJumpHandler;
 import techreborn.client.events.StackToolTipHandler;
 import techreborn.client.keybindings.KeyBindings;
@@ -52,67 +62,59 @@ import techreborn.client.render.entitys.TurbineRenderer;
 import techreborn.init.TRBlockEntities;
 import techreborn.init.TRContent;
 
-public class TechRebornClient implements ClientModInitializer {
+@Mod(value = TechReborn.MOD_ID, dist = Dist.CLIENT)
+public class TechRebornClient {
 
-	@Override
-	public void onInitializeClient() {
-		ItemModels.ID_MAPPER.put(ItemCellModel.ID, ItemCellModel.Unbaked.CODEC);
-		ItemModels.ID_MAPPER.put(ItemBucketModel.ID, ItemBucketModel.Unbaked.CODEC);
-		SelectItemModelProperties.ID_MAPPER.put(ActiveProperty.ID, ActiveProperty.TYPE);
+	public TechRebornClient(IEventBus modBus) {
+		modBus.addListener((RegisterItemModelsEvent event) -> {
+			event.register(ItemCellModel.ID, ItemCellModel.Unbaked.CODEC);
+			event.register(ItemBucketModel.ID, ItemBucketModel.Unbaked.CODEC);
+		});
+		modBus.addListener((RegisterSelectItemModelPropertyEvent event) -> event.register(ActiveProperty.ID, ActiveProperty.TYPE));
 
-		KeyBindings.registerKeys();
+		modBus.addListener((RegisterKeyMappingsEvent event) -> KeyBindings.registerKeys(event));
 
-		ClientTickEvents.END_CLIENT_TICK.register(client -> {
+		NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> {
 			while (KeyBindings.suitNightVision.consumeClick()) {
 				KeyBindings.handleSuitNVToggle();
 			}
-		});
-
-		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (KeyBindings.quantumSuitSprint.consumeClick()) {
 				KeyBindings.handleQuantumSuitSprintToggle();
 			}
 		});
 
-		StackToolTipHandler.setup();
-		ClientboundPacketHandlers.init();
+		modBus.addListener((RegisterClientPayloadHandlersEvent event) -> ClientboundPacketHandlers.init(event));
+		// Before JEI reads them
+		NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, (RecipesReceivedEvent event) -> ClientRecipes.set(event.getRecipeMap()));
 
-		GuiBase.wrenchStack = new ItemStackTemplate(TRContent.WRENCH);
-		GuiBase.fluidCellProvider = fluid -> TRContent.Cells.getCellByFluid(fluid).getStack();
+		// Needs the registered content
+		modBus.addListener((FMLClientSetupEvent event) -> {
+			StackToolTipHandler.setup();
+			GuiBase.wrenchStack = new ItemStackTemplate(TRContent.WRENCH);
+			GuiBase.fluidCellProvider = fluid -> TRContent.Cells.getCellByFluid(fluid).getStack();
+		});
 
 		// TODO 26.1: ChunkSectionLayerMap / BlockRenderLayerMap removed — render layers now defined in model JSON files
-		// Arrays.stream(TRContent.Cables.values()).forEach(cable -> ChunkSectionLayerMap.putBlock(cable.block, ChunkSectionLayer.CUTOUT));
-		// ChunkSectionLayerMap.putBlock(TRContent.Machine.LAMP_INCANDESCENT.block, ChunkSectionLayer.CUTOUT);
-		// ChunkSectionLayerMap.putBlock(TRContent.Machine.LAMP_LED.block, ChunkSectionLayer.CUTOUT);
-		// ChunkSectionLayerMap.putBlock(TRContent.Machine.ALARM.block, ChunkSectionLayer.CUTOUT);
-		// ChunkSectionLayerMap.putBlock(TRContent.RUBBER_SAPLING, ChunkSectionLayer.CUTOUT);
-		// ChunkSectionLayerMap.putBlock(TRContent.REINFORCED_GLASS, ChunkSectionLayer.CUTOUT);
-		// ChunkSectionLayerMap.putBlock(TRContent.Machine.RESIN_BASIN.block, ChunkSectionLayer.CUTOUT);
-		// ChunkSectionLayerMap.putBlock(TRContent.POTTED_RUBBER_SAPLING, ChunkSectionLayer.CUTOUT);
-		// ChunkSectionLayerMap.putBlock(TRContent.Machine.FISHING_STATION.block, ChunkSectionLayer.CUTOUT);
-		// ChunkSectionLayerMap.putBlock(TRContent.RUBBER_LEAVES, ChunkSectionLayer.CUTOUT);
-		// for (ModFluids fluid : ModFluids.values()) {
-		// 	ChunkSectionLayerMap.putFluid(fluid.getFluid(), ChunkSectionLayer.TRANSLUCENT);
-		// 	ChunkSectionLayerMap.putFluid(fluid.getFlowingFluid(), ChunkSectionLayer.TRANSLUCENT);
-		// }
 
-		BlockEntityRenderers.register(TRBlockEntities.INDUSTRIAL_GRINDER, MultiblockRenderer::new);
-		BlockEntityRenderers.register(TRBlockEntities.FUSION_CONTROL_COMPUTER, MultiblockRenderer::new);
-		BlockEntityRenderers.register(TRBlockEntities.INDUSTRIAL_BLAST_FURNACE, MultiblockRenderer::new);
-		BlockEntityRenderers.register(TRBlockEntities.VACUUM_FREEZER, MultiblockRenderer::new);
-		BlockEntityRenderers.register(TRBlockEntities.FLUID_REPLICATOR, MultiblockRenderer::new);
-		BlockEntityRenderers.register(TRBlockEntities.INDUSTRIAL_SAWMILL, MultiblockRenderer::new);
-		BlockEntityRenderers.register(TRBlockEntities.DISTILLATION_TOWER, MultiblockRenderer::new);
-		BlockEntityRenderers.register(TRBlockEntities.IMPLOSION_COMPRESSOR, MultiblockRenderer::new);
-		BlockEntityRenderers.register(TRBlockEntities.GREENHOUSE_CONTROLLER, MultiblockRenderer::new);
-		BlockEntityRenderers.register(TRBlockEntities.NUCLEAR_REACTOR, MultiblockRenderer::new);
-		BlockEntityRenderers.register(TRBlockEntities.STORAGE_UNIT, StorageUnitRenderer::new);
-		BlockEntityRenderers.register(TRBlockEntities.CABLE, CableCoverRenderer::new);
-		BlockEntityRenderers.register(TRBlockEntities.WIND_MILL, TurbineRenderer::new);
+		modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
+			event.registerBlockEntityRenderer(TRBlockEntities.INDUSTRIAL_GRINDER, MultiblockRenderer::new);
+			event.registerBlockEntityRenderer(TRBlockEntities.FUSION_CONTROL_COMPUTER, MultiblockRenderer::new);
+			event.registerBlockEntityRenderer(TRBlockEntities.INDUSTRIAL_BLAST_FURNACE, MultiblockRenderer::new);
+			event.registerBlockEntityRenderer(TRBlockEntities.VACUUM_FREEZER, MultiblockRenderer::new);
+			event.registerBlockEntityRenderer(TRBlockEntities.FLUID_REPLICATOR, MultiblockRenderer::new);
+			event.registerBlockEntityRenderer(TRBlockEntities.INDUSTRIAL_SAWMILL, MultiblockRenderer::new);
+			event.registerBlockEntityRenderer(TRBlockEntities.DISTILLATION_TOWER, MultiblockRenderer::new);
+			event.registerBlockEntityRenderer(TRBlockEntities.IMPLOSION_COMPRESSOR, MultiblockRenderer::new);
+			event.registerBlockEntityRenderer(TRBlockEntities.GREENHOUSE_CONTROLLER, MultiblockRenderer::new);
+			event.registerBlockEntityRenderer(TRBlockEntities.NUCLEAR_REACTOR, MultiblockRenderer::new);
+			event.registerBlockEntityRenderer(TRBlockEntities.STORAGE_UNIT, StorageUnitRenderer::new);
+			event.registerBlockEntityRenderer(TRBlockEntities.CABLE, CableCoverRenderer::new);
+			event.registerBlockEntityRenderer(TRBlockEntities.WIND_MILL, TurbineRenderer::new);
 
-		EntityRendererRegistry.register(TRContent.ENTITY_NUKE, NukeRenderer::new);
+			event.registerEntityRenderer(TRContent.ENTITY_NUKE, NukeRenderer::new);
+		});
 
-		ClientGuiType.AESU.toString();
+		modBus.addListener((RegisterMenuScreensEvent event) -> ClientGuiType.registerScreens(event));
 
 		ClientJumpEvent.EVENT.register(new ClientJumpHandler());
 

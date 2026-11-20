@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "techreborn:rubber_trapdoor",
+    "D": "techreborn:drain",
+    "T": "techreborn:treetap",
+    "W": "techreborn:rubber_planks"
+  },
+  "pattern": [
+    "WTW",
+    "WDW",
+    "WBW"
+  ],
+  "result": {
+    "id": "techreborn:resin_basin"
+  }
+}

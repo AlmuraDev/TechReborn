@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_tag_c_gems_peridot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:gems/peridot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:grinder/peridot_dust"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_tag_c_gems_peridot",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:grinder/peridot_dust"
+    ]
+  },
+  "sends_telemetry_event": true
+}

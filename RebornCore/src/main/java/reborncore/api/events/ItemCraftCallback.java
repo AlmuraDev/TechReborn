@@ -24,8 +24,8 @@
 
 package reborncore.api.events;
 
-import net.fabricmc.fabric.api.event.Event;
-import net.fabricmc.fabric.api.event.EventFactory;
+import reborncore.common.event.Event;
+import reborncore.common.event.EventFactory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;

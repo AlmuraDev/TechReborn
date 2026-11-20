@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tag_c_plates_copper": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:plates/copper"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/reactor_heat_vent_from_heat_vent_and_plates_copper"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tag_c_plates_copper"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/reactor_heat_vent_from_heat_vent_and_plates_copper"
+    ]
+  }
+}

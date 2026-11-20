@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "G": "minecraft:glass_pane",
+    "L": "minecraft:glowstone_dust",
+    "T": "techreborn:tin_cable"
+  },
+  "pattern": [
+    "GGG",
+    "TLT",
+    "GGG"
+  ],
+  "result": {
+    "id": "techreborn:lamp_led"
+  }
+}

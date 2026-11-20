@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_peony": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:peony"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:extractor/pink_dye_from_peony"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_peony",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:extractor/pink_dye_from_peony"
+    ]
+  },
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "R": "techreborn:refined_iron_ingot",
+    "S": "minecraft:redstone",
+    "W": "techreborn:insulated_copper_cable"
+  },
+  "pattern": [
+    "WWW",
+    "SRS",
+    "WWW"
+  ],
+  "result": {
+    "id": "techreborn:electronic_circuit"
+  }
+}

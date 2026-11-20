@@ -1,0 +1,23 @@
+{
+  "values": [
+    "minecraft:beetroot",
+    "minecraft:carrot",
+    "minecraft:potato",
+    "minecraft:wheat",
+    "minecraft:melon",
+    "minecraft:sugar_cane",
+    "minecraft:cactus",
+    "minecraft:apple",
+    "minecraft:pumpkin",
+    "minecraft:kelp",
+    "minecraft:sweet_berries",
+    {
+      "id": "#minecraft:leaves",
+      "required": false
+    },
+    {
+      "id": "#minecraft:saplings",
+      "required": false
+    }
+  ]
+}

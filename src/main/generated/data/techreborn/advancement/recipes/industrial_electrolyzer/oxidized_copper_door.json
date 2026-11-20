@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:industrial_electrolyzer/oxidized_copper_door"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_weathered_copper_door": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:weathered_copper_door"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_weathered_copper_door",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:industrial_electrolyzer/oxidized_copper_door"
+    ]
+  },
+  "sends_telemetry_event": true
+}

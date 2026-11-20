@@ -1,0 +1,30 @@
+{
+  "parent": "techreborn:cellbattery",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:low_voltage_su"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.batbox.desc"
+    },
+    "icon": {
+      "id": "techreborn:low_voltage_su"
+    },
+    "title": {
+      "translate": "advancements.techreborn.batbox"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

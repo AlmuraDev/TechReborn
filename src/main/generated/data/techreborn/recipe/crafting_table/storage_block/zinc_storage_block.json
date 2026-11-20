@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:zinc_ingot",
+    "techreborn:zinc_ingot",
+    "techreborn:zinc_ingot",
+    "techreborn:zinc_ingot",
+    "techreborn:zinc_ingot",
+    "techreborn:zinc_ingot",
+    "techreborn:zinc_ingot",
+    "techreborn:zinc_ingot",
+    "techreborn:zinc_ingot"
+  ],
+  "result": {
+    "id": "techreborn:zinc_storage_block"
+  }
+}

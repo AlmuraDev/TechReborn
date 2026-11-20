@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tag_c_storage_blocks_tungsten": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:storage_blocks/tungsten"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/storage_block/storage_blocks/tungsten_slab_stonecutter"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tag_c_storage_blocks_tungsten"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/storage_block/storage_blocks/tungsten_slab_stonecutter"
+    ]
+  }
+}

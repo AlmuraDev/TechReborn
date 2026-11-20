@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:titanium_small_dust",
+    "techreborn:titanium_small_dust",
+    "techreborn:titanium_small_dust",
+    "techreborn:titanium_small_dust"
+  ],
+  "result": {
+    "id": "techreborn:titanium_dust"
+  }
+}

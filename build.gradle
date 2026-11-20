@@ -1,311 +1,168 @@
 plugins {
-	id 'java'
-    id 'groovy'
-    id 'java-library'
+	id 'java-library'
 	id 'idea'
-	id 'eclipse'
-	id 'maven-publish'
+	id 'net.neoforged.moddev' version '2.0.148'
 	id 'com.diffplug.spotless' version '6.19.0'
-	id 'net.fabricmc.fabric-loom' version '1.17-SNAPSHOT'
-    id 'me.modmuss50.mod-publish-plugin' version '2.0.0'
 }
 
-def ENV = System.getenv()
+// NeoForge port of Tech Reborn and Reborn Core (upstream is Fabric only): see tools/neoforge/README.md
 
-group = 'TechReborn'
-
+// Shared by Tech Reborn (this project) and Reborn Core
 allprojects {
-    version = project.mod_version + (ENV.GITHUB_ACTIONS ? "" : "+local")
+	apply plugin: 'java-library'
+	apply plugin: 'net.neoforged.moddev'
+	apply plugin: 'com.diffplug.spotless'
 
-    apply plugin: "net.fabricmc.fabric-loom"
-    apply plugin: "maven-publish"
-	apply plugin: "com.diffplug.spotless"
+	version = project.mod_version
 
-    loom {
-        runtimeOnlyLog4j = true
-        splitEnvironmentSourceSets()
+	base {
+		archivesName = "${project.name.toLowerCase()}-neoforge-${project.minecraft_version}"
+	}
 
-        runs.configureEach {
-            it.preferGradleTask = true
-        }
-    }
+	java {
+		toolchain.languageVersion = JavaLanguageVersion.of(project.java_version as int)
+		withSourcesJar()
+	}
 
-    // Shared deps between TR and RC
-    dependencies {
-        minecraft "com.mojang:minecraft:${project.minecraft_version}"
-        implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-        testImplementation platform("org.junit:junit-bom:5.13.4")
-        testImplementation "org.junit.jupiter:junit-jupiter"
-        testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+	// Like upstream's split environment source sets: client-only code lives in src/client and is never loaded on a server
+	sourceSets {
+		client {
+			compileClasspath += sourceSets.main.output
+			runtimeClasspath += sourceSets.main.output
+		}
+	}
 
-        //Fabric api
-        implementation "net.fabricmc.fabric-api:fabric-api:${project.fapi_version}"
+	configurations {
+		clientImplementation.extendsFrom implementation
+		clientCompileOnly.extendsFrom compileOnly
+		clientRuntimeOnly.extendsFrom runtimeOnly
+	}
 
-        include(api("teamreborn:energy:${project.energy_version}")) {
-            transitive = false
-        }
-    }
+	neoForge {
+		version = project.neoforge_version
+		// Reborn Core's access transformer is shared with Tech Reborn (it ships in the Reborn Core jar)
+		accessTransformers.from(rootProject.file('RebornCore/src/main/resources/META-INF/accesstransformer.cfg'))
+		validateAccessTransformers = true
+		addModdingDependenciesTo(sourceSets.client)
+		// Plain JUnit tests that use Minecraft classes (no game is started)
+		addModdingDependenciesTo(sourceSets.test)
+	}
 
-    processResources {
-        duplicatesStrategy = DuplicatesStrategy.INCLUDE
-        inputs.property "version", project.version
+	repositories {
+		mavenCentral()
+	}
 
-        filesMatching("fabric.mod.json") {
-            expand "version": project.version
-        }
-    }
+	dependencies {
+		testImplementation platform("org.junit:junit-bom:5.13.4")
+		testImplementation "org.junit.jupiter:junit-jupiter"
+		testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+	}
 
-    tasks.withType(JavaCompile).configureEach {
-        it.options.encoding = "UTF-8"
-        it.options.release = 25
-    }
+	tasks.withType(JavaCompile).configureEach {
+		options.encoding = 'UTF-8'
+		options.release = project.java_version as int
+		options.compilerArgs += ['-Xmaxerrs', '10000']
+	}
 
-    tasks.withType(Test).configureEach {
-        useJUnitPlatform()
-    }
+	tasks.withType(Test).configureEach {
+		useJUnitPlatform()
+	}
 
-    java {
-        withSourcesJar()
-		sourceCompatibility = JavaVersion.VERSION_25
-		targetCompatibility = JavaVersion.VERSION_25
-    }
+	processResources {
+		var expandProps = [
+				'version'                      : project.version,
+				'minecraft_version_range'      : project.minecraft_version_range,
+				'neoforge_version'             : project.neoforge_version,
+				'neoforge_loader_version_range': project.neoforge_loader_version_range
+		]
+		filesMatching('META-INF/neoforge.mods.toml') {
+			expand expandProps
+		}
+		inputs.properties(expandProps)
+	}
 
-    publishing {
-        publications {
-            register("maven", MavenPublication) {
-                groupId = project.name
-                artifactId = project.base.archivesName.get() + "-" + (ENV.GITHUB_REF_NAME ?: "local")
-                version = project.version
+	jar {
+		from sourceSets.client.output
+		exclude "**/*.psd", "**/*.xcf"
+	}
 
-                from components.java
-            }
-        }
-        repositories {
-            if (ENV.MAVEN_URL) {
-                maven {
-                    url ENV.MAVEN_URL
-                    credentials {
-                        username ENV.MAVEN_USERNAME
-                        password ENV.MAVEN_PASSWORD
-                    }
-                }
-            }
-        }
-    }
+	tasks.named('sourcesJar', Jar) {
+		from sourceSets.client.allSource
+		duplicatesStrategy = DuplicatesStrategy.INCLUDE
+	}
 
-    apply from: rootProject.file('gradle/package-info.gradle')
+	apply from: rootProject.file('gradle/package-info.gradle')
 
-	 spotless {
-	 	java {
-	 		licenseHeaderFile(file("HEADER"))
-	 		removeUnusedImports()
-	 		indentWithTabs()
-	 		trimTrailingWhitespace()
-	 		endWithNewline()
-	 	}
-	 }
-}
-
-spotless {
-    groovy {
-        licenseHeaderFile(file("HEADER"))
-        indentWithTabs()
-        trimTrailingWhitespace()
-        endWithNewline()
-    }
-}
-
-processResources {
-    doLast {
-        // Depend on the reborn core version it was built against
-        fileTree(dir: outputs.files.asPath, include: "fabric.mod.json").each {
-            def jsonSlurper = new JsonSlurper()
-            def modJson = jsonSlurper.parseText(it.text)
-
-            modJson.depends.reborncore = "~${project.version}"
-
-            it.text = JsonOutput.toJson(modJson)
-        }
-    }
-}
-
-tasks.sourcesJar {
-    duplicatesStrategy = DuplicatesStrategy.INCLUDE
-}
-
-loom {
-    accessWidenerPath = file("src/main/resources/techreborn.accesswidener")
-}
-
-fabricApi {
-    configureDataGeneration {
-        client = true
-        createSourceSet = true
-        modId = "techreborn-datagen"
-    }
-    configureTests {
-        createSourceSet = true
-        modId = "techreborn-tests"
-    }
-}
-
-sourceSets {
-    datagen {
-        compileClasspath += main.compileClasspath
-        runtimeClasspath += main.runtimeClasspath
-        compileClasspath += main.output
-        runtimeClasspath += main.output
-    }
-}
-
-tasks.named('compileDatagenGroovy', GroovyCompile) {
-    groovyOptions.configurationScript = file('gradle/datagen-groovy.groovy')
-}
-
-allprojects {
-    loom {
-        mods {
-            reborncore {
-                sourceSet project(":RebornCore").sourceSets.main
-                sourceSet project(":RebornCore").sourceSets.client
-            }
-            techreborn {
-                sourceSet project(":").sourceSets.main
-                sourceSet project(":").sourceSets.client
-            }
-        }
-    }
+	spotless {
+		// Upstream's formatting rules; run spotlessApply by hand, they don't fail the build
+		enforceCheck = false
+		java {
+			licenseHeaderFile(rootProject.file("HEADER"))
+			removeUnusedImports()
+			indentWithTabs()
+			trimTrailingWhitespace()
+			endWithNewline()
+		}
+	}
 }
 
 repositories {
-    exclusiveContent {
-        forRepository {
-            maven {
-                name = "ModMaven"
-                url = "https://modmaven.dev"
-            }
-        }
-        filter {
-            includeGroup "mezz.jei"
-        }
-    }
-    maven {
-        name "REI"
-        url "https://maven.shedaniel.me/"
-        content {
-            includeGroup "me.shedaniel"
-            includeGroup "me.shedaniel.cloth"
-            includeGroup "dev.architectury"
-        }
-    }
+	maven {
+		name = 'JEI'
+		url = 'https://maven.blamejared.com'
+		content { includeGroup 'mezz.jei' }
+	}
 }
 
-// TechReborn specific dependencies
+sourceSets {
+	main {
+		// Upstream's Fabric datagen output, converted for NeoForge
+		resources.srcDir 'src/main/generated'
+		java {
+			// REI isn't used on NeoForge
+			exclude 'techreborn/compat/rei/**'
+		}
+	}
+	client {
+		java {
+			exclude 'techreborn/client/compat/rei/**'
+		}
+	}
+}
+
 dependencies {
-    api project(":RebornCore")
-    clientImplementation this.project(":RebornCore").sourceSets.client.output
+	implementation project(':RebornCore')
+	clientImplementation rootProject.project(':RebornCore').sourceSets.client.output
+	jarJar(project(':RebornCore'))
 
-    include project(":RebornCore")
-
-    optionalREIDependency(false)
-
-    compileOnly("mezz.jei:jei-26.1.1-fabric-api:29.3.0.22")
-    //runtimeOnly("mezz.jei:jei-26.1.1-fabric:29.3.0.22")
-
-    // Use groovy for datagen, if you are copying this you prob dont want it.
-    datagenImplementation 'org.apache.groovy:groovy:6.0.0'
-    datagenCompileOnly 'org.apache.groovy:groovy-typecheckers:6.0.0'
+	// Only the API: the plugin is skipped when JEI isn't installed
+	clientCompileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
 }
 
-def optionalREIDependency(runtime = true) {
-    def exclude = {
-        exclude group: "net.fabricmc.fabric-api"
-        exclude group: "net.fabricmc"
-    }
-    String dep = "me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}"
-    dependencies.clientCompileOnly(dep, exclude)
-    dependencies.compileOnly(dep, exclude)
-    dependencies.compileOnly("dev.architectury:architectury-fabric:${project.architectury_api}", exclude)
-        dependencies.compileOnly("me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config}", exclude)
+neoForge {
+	runs {
+		configureEach {
+			logLevel = org.slf4j.event.Level.INFO
+		}
+		client {
+			client()
+			gameDirectory = project.file('runs/client')
+		}
+		server {
+			server()
+			programArgument('--nogui')
+			gameDirectory = project.file('runs/server')
+		}
+	}
 
-    if (runtime) {
-        dependencies.clientRuntimeOnly(dep, exclude)
-    }
-}
-
-jar {
-	exclude "**/*.psd"
-}
-
-import groovy.json.JsonSlurper
-import groovy.json.JsonOutput
-
-publishMods {
-	changelog = providers.environmentVariable("CHANGELOG").orElse("No changelog provided")
-    version = project.version
-	type = providers.environmentVariable("RELEASE_CHANNEL").orElse("release").map {it == "release" ? STABLE : BETA }
-    modLoaders.add("fabric")
-	dryRun = providers.environmentVariable("CURSEFORGE_API_KEY").getOrNull() == null
-
-    def options = curseforgeOptions {
-        accessToken = providers.environmentVariable("CURSEFORGE_API_KEY")
-		minecraftVersions.add("26.3")
-
-        requires {
-            slug = "fabric-api"
-        }
-
-        client = true
-        server = true
-    }
-
-    def mrOptions = modrinthOptions {
-        accessToken = providers.environmentVariable("MODRINTH_API_KEY")
-		minecraftVersions.add("26.3")
-
-        requires {
-            slug = "fabric-api"
-        }
-    }
-
-    curseforge("curseforgeTechReborn") {
-        from options
-        projectId = "233564"
-        file = jar.archiveFile
-
-        embeds {
-            slug = "reborncore"
-        }
-    }
-
-    curseforge("curseforgeRebornCore") {
-        from options
-        projectId = "237903"
-        file = project(":RebornCore").tasks.jar.archiveFile
-		displayName = "RebornCore ${project.version}"
-    }
-
-    modrinth("modrinthTechReborn") {
-        from mrOptions
-        projectId = "3eMENr4V"
-        file = jar.archiveFile
-
-        embeds {
-            slug = "reborncore"
-        }
-    }
-
-    modrinth("modrinthRebornCore") {
-        from mrOptions
-        projectId = "3NCrJdj3"
-        file = project(":RebornCore").tasks.jar.archiveFile
-    }
-
-	github {
-		file = jar.archiveFile
-		additionalFiles.from project(":RebornCore").tasks.jar.archiveFile
-		repository = providers.environmentVariable("GITHUB_REPOSITORY").orElse("dryrun")
-		accessToken = providers.environmentVariable("GITHUB_TOKEN")
-		commitish = providers.environmentVariable("GITHUB_REF_NAME").orElse("dryrun")
+	mods {
+		reborncore {
+			sourceSet project(':RebornCore').sourceSets.main
+			sourceSet project(':RebornCore').sourceSets.client
+		}
+		techreborn {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
 	}
 }

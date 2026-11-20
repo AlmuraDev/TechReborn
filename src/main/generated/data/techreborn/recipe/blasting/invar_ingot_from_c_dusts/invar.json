@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.5,
+  "ingredient": "#c:dusts/invar",
+  "result": {
+    "id": "techreborn:invar_ingot"
+  }
+}

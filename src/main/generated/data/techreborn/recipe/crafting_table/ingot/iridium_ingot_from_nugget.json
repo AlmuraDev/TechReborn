@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:iridium_nugget",
+    "techreborn:iridium_nugget",
+    "techreborn:iridium_nugget",
+    "techreborn:iridium_nugget",
+    "techreborn:iridium_nugget",
+    "techreborn:iridium_nugget",
+    "techreborn:iridium_nugget",
+    "techreborn:iridium_nugget",
+    "techreborn:iridium_nugget"
+  ],
+  "result": {
+    "id": "techreborn:iridium_ingot"
+  }
+}

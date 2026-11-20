@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 1500,
+  "experience": 4.5,
+  "ingredient": "minecraft:iron_block",
+  "result": {
+    "id": "techreborn:refined_iron_storage_block"
+  }
+}

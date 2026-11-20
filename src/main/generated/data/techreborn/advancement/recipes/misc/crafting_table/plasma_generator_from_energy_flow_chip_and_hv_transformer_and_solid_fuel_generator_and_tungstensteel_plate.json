@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/plasma_generator_from_energy_flow_chip_and_hv_transformer_and_solid_fuel_generator_and_tungstensteel_plate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_tungstensteel_plate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:tungstensteel_plate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tungstensteel_plate"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/plasma_generator_from_energy_flow_chip_and_hv_transformer_and_solid_fuel_generator_and_tungstensteel_plate"
+    ]
+  }
+}

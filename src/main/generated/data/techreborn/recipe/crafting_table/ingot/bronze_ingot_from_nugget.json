@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:bronze_nugget",
+    "techreborn:bronze_nugget",
+    "techreborn:bronze_nugget",
+    "techreborn:bronze_nugget",
+    "techreborn:bronze_nugget",
+    "techreborn:bronze_nugget",
+    "techreborn:bronze_nugget",
+    "techreborn:bronze_nugget",
+    "techreborn:bronze_nugget"
+  ],
+  "result": {
+    "id": "techreborn:bronze_ingot"
+  }
+}

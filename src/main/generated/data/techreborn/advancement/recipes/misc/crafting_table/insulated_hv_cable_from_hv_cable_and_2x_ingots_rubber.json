@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tag_c_ingots_rubber": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/rubber"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/insulated_hv_cable_from_hv_cable_and_2x_ingots_rubber"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tag_c_ingots_rubber"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/insulated_hv_cable_from_hv_cable_and_2x_ingots_rubber"
+    ]
+  }
+}

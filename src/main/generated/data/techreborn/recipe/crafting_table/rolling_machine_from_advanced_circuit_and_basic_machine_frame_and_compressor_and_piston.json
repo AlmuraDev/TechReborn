@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "techreborn:basic_machine_frame",
+    "C": "techreborn:advanced_circuit",
+    "M": "techreborn:compressor",
+    "P": "minecraft:piston"
+  },
+  "pattern": [
+    "PCP",
+    "MBM",
+    "PCP"
+  ],
+  "result": {
+    "id": "techreborn:rolling_machine"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_superconductor_cable": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:superconductor_cable"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/superconductor_upgrade_from_data_storage_chip_and_industrial_machine_frame_and_superconductor_and_superconductor_cable"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_superconductor_cable"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/superconductor_upgrade_from_data_storage_chip_and_industrial_machine_frame_and_superconductor_and_superconductor_cable"
+    ]
+  }
+}

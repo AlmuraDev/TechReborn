@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tag_c_storage_blocks_steel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:storage_blocks/steel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/tungsten_grinding_head_from_ingots_steel_and_ingots_tungsten_and_storage_blocks_steel"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tag_c_storage_blocks_steel"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/tungsten_grinding_head_from_ingots_steel_and_ingots_tungsten_and_storage_blocks_steel"
+    ]
+  }
+}

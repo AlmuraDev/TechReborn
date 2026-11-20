@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/uu_matter/ore/deepslate_uranium_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_uu_matter": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:uu_matter"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_uu_matter"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/uu_matter/ore/deepslate_uranium_ore"
+    ]
+  }
+}

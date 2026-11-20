@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_tag_c_froglights": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:froglights"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:industrial_grinder/prismarine_crystals_from_froglight_with_water"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_tag_c_froglights",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:industrial_grinder/prismarine_crystals_from_froglight_with_water"
+    ]
+  },
+  "sends_telemetry_event": true
+}

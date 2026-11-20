@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_tag_minecraft_wooden_buttons": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#minecraft:wooden_buttons"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:industrial_sawmill/saw_small_dust_from_wooden_buttons"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_tag_minecraft_wooden_buttons",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:industrial_sawmill/saw_small_dust_from_wooden_buttons"
+    ]
+  },
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "R": "techreborn:refined_iron_ingot"
+  },
+  "pattern": [
+    "RRR",
+    "RRR",
+    " R "
+  ],
+  "result": {
+    "id": "techreborn:refined_iron_fence"
+  }
+}

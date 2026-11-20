@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:electronic_circuit",
+    "G": "minecraft:glass",
+    "T": "techreborn:mv_transformer",
+    "W": "techreborn:insulated_gold_cable"
+  },
+  "pattern": [
+    "GGG",
+    "WTW",
+    "GCG"
+  ],
+  "result": {
+    "id": "techreborn:transformer_upgrade"
+  }
+}

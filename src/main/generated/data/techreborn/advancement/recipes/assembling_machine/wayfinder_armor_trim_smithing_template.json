@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_light_gray_terracotta": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:light_gray_terracotta"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:assembling_machine/wayfinder_armor_trim_smithing_template"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_light_gray_terracotta",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:assembling_machine/wayfinder_armor_trim_smithing_template"
+    ]
+  },
+  "sends_telemetry_event": true
+}

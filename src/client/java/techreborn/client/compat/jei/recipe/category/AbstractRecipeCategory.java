@@ -36,7 +36,7 @@ import mezz.jei.api.helpers.IPlatformFluidHelper;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.recipe.types.IRecipeType;
-import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
+import reborncore.common.fluid.FluidValue;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.core.component.DataComponentPatch;
@@ -120,9 +120,9 @@ public abstract class AbstractRecipeCategory<R> implements IRecipeCategory<R> {
 
 	public IRecipeSlotBuilder addFluid(IRecipeLayoutBuilder builder, RecipeIngredientRole ingredientRole, int x, int y, FluidInstance fluidInstance) {
 		Fluid fluid = fluidInstance.fluid();
-		long amount = fluidInstance.amount().rawValue() / (FluidConstants.BUCKET / fluidHelper().bucketVolume());
-		long fraction = fluidInstance.getAmount().rawValue() % (FluidConstants.BUCKET / 1000);
-		DataComponentPatch data = fluidInstance.fluidVariant().getComponentsPatch();
+		long amount = fluidInstance.amount().rawValue() / (FluidValue.DROPLETS_PER_BUCKET / fluidHelper().bucketVolume());
+		long fraction = fluidInstance.getAmount().rawValue() % FluidValue.DROPLETS_PER_MILLIBUCKET;
+		DataComponentPatch data = fluidInstance.resource().getComponentsPatch();
 		IRecipeSlotBuilder slot = builder.addSlot(ingredientRole, x, y)
 			.setBackground(TANK_BACKGROUND, -3, -3)
 			.setOverlay(TANK_FOREGROUND, 0, 0)

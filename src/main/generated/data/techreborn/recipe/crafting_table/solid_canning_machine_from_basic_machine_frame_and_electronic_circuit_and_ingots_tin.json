@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "techreborn:basic_machine_frame",
+    "C": "techreborn:electronic_circuit",
+    "T": "#c:ingots/tin"
+  },
+  "pattern": [
+    "TCT",
+    "TBT",
+    "TTT"
+  ],
+  "result": {
+    "id": "techreborn:solid_canning_machine"
+  }
+}

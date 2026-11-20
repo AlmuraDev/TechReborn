@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sponge_piece": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:sponge_piece"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/sponge_from_sponge_piece"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sponge_piece"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/sponge_from_sponge_piece"
+    ]
+  }
+}

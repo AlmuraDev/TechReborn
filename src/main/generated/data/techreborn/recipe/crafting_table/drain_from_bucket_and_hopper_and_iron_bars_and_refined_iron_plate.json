@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "minecraft:bucket",
+    "H": "minecraft:hopper",
+    "P": "techreborn:refined_iron_plate",
+    "X": "minecraft:iron_bars"
+  },
+  "pattern": [
+    "PXP",
+    "PHP",
+    "PBP"
+  ],
+  "result": {
+    "id": "techreborn:drain"
+  }
+}

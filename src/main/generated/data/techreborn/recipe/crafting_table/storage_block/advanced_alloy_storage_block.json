@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:advanced_alloy_ingot",
+    "techreborn:advanced_alloy_ingot",
+    "techreborn:advanced_alloy_ingot",
+    "techreborn:advanced_alloy_ingot",
+    "techreborn:advanced_alloy_ingot",
+    "techreborn:advanced_alloy_ingot",
+    "techreborn:advanced_alloy_ingot",
+    "techreborn:advanced_alloy_ingot",
+    "techreborn:advanced_alloy_ingot"
+  ],
+  "result": {
+    "id": "techreborn:advanced_alloy_storage_block"
+  }
+}

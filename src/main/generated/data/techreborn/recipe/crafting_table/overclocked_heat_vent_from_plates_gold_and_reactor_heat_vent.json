@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "P": "#c:plates/gold",
+    "V": "techreborn:reactor_heat_vent"
+  },
+  "pattern": [
+    " P ",
+    "PVP",
+    " P "
+  ],
+  "result": {
+    "id": "techreborn:overclocked_heat_vent"
+  }
+}

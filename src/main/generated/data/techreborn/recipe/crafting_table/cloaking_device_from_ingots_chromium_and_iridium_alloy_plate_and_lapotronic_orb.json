@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "#c:ingots/chromium",
+    "I": "techreborn:iridium_alloy_plate",
+    "O": "techreborn:lapotronic_orb"
+  },
+  "pattern": [
+    "CIC",
+    "IOI",
+    "CIC"
+  ],
+  "result": {
+    "id": "techreborn:cloaking_device"
+  }
+}

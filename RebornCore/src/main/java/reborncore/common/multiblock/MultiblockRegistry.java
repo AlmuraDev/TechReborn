@@ -24,20 +24,19 @@
 
 package reborncore.common.multiblock;
 
-import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
-import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import org.jspecify.annotations.Nullable;
 import reborncore.RebornCore;
+
+import java.util.Map;
+import java.util.WeakHashMap;
 
 /**
  * Directs multiblock operations to the registry attached to each server level.
  */
 public final class MultiblockRegistry {
-	private static final AttachmentType<MultiblockWorldRegistry> REGISTRY_ATTACHMENT = AttachmentRegistry.create(
-		Identifier.fromNamespaceAndPath(RebornCore.MOD_ID, "multiblock_registry")
-	);
+	// Per level and never saved (a Fabric level attachment upstream); only used on the server thread
+	private static final Map<ServerLevel, MultiblockWorldRegistry> REGISTRIES = new WeakHashMap<>();
 
 	private MultiblockRegistry() {
 	}
@@ -50,7 +49,7 @@ public final class MultiblockRegistry {
 	}
 
 	public static void onPartAdded(ServerLevel world, IMultiblockPart part) {
-		world.getAttachedOrCreate(REGISTRY_ATTACHMENT, MultiblockWorldRegistry::new).onPartAdded(part);
+		REGISTRIES.computeIfAbsent(world, level -> new MultiblockWorldRegistry()).onPartAdded(part);
 	}
 
 	public static void onPartRemovedFromWorld(ServerLevel world, IMultiblockPart part) {
@@ -79,6 +78,6 @@ public final class MultiblockRegistry {
 	}
 
 	private static @Nullable MultiblockWorldRegistry getRegistry(ServerLevel world) {
-		return world.getAttached(REGISTRY_ATTACHMENT);
+		return REGISTRIES.get(world);
 	}
 }

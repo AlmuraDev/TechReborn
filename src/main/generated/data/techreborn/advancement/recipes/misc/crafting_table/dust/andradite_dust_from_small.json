@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_andradite_small_dust": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:andradite_small_dust"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/dust/andradite_dust_from_small"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_andradite_small_dust"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/dust/andradite_dust_from_small"
+    ]
+  }
+}

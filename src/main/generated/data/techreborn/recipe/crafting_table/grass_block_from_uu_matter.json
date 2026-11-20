@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "U": "techreborn:uu_matter"
+  },
+  "pattern": [
+    "   ",
+    "   ",
+    "U  "
+  ],
+  "result": {
+    "id": "minecraft:grass_block"
+  }
+}

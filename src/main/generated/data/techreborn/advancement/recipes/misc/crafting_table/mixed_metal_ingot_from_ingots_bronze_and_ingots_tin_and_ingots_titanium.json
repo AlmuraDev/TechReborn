@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tag_c_ingots_tin": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/tin"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/mixed_metal_ingot_from_ingots_bronze_and_ingots_tin_and_ingots_titanium"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tag_c_ingots_tin"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/mixed_metal_ingot_from_ingots_bronze_and_ingots_tin_and_ingots_titanium"
+    ]
+  }
+}

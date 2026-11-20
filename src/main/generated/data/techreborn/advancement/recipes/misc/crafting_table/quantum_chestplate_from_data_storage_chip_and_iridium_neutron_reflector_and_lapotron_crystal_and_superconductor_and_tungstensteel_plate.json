@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/quantum_chestplate_from_data_storage_chip_and_iridium_neutron_reflector_and_lapotron_crystal_and_superconductor_and_tungstensteel_plate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_tungstensteel_plate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:tungstensteel_plate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tungstensteel_plate"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/quantum_chestplate_from_data_storage_chip_and_iridium_neutron_reflector_and_lapotron_crystal_and_superconductor_and_tungstensteel_plate"
+    ]
+  }
+}

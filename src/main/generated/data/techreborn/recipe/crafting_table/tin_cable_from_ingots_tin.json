@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "I": "#c:ingots/tin"
+  },
+  "pattern": [
+    "III"
+  ],
+  "result": {
+    "count": 9,
+    "id": "techreborn:tin_cable"
+  }
+}

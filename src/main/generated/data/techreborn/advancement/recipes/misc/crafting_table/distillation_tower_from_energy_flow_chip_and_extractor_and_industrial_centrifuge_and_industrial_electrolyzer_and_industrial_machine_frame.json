@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_extractor": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:extractor"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/distillation_tower_from_energy_flow_chip_and_extractor_and_industrial_centrifuge_and_industrial_electrolyzer_and_industrial_machine_frame"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_extractor"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/distillation_tower_from_energy_flow_chip_and_extractor_and_industrial_centrifuge_and_industrial_electrolyzer_and_industrial_machine_frame"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_industrial_machine_frame": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:industrial_machine_frame"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/industrial_machine_casing_from_data_storage_core_and_industrial_machine_frame_and_plates_chromium"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_industrial_machine_frame"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/industrial_machine_casing_from_data_storage_core_and_industrial_machine_frame_and_plates_chromium"
+    ]
+  }
+}

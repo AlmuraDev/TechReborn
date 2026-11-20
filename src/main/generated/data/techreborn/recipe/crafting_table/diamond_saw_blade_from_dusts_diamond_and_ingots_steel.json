@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "D": "#c:dusts/diamond",
+    "S": "#c:ingots/steel"
+  },
+  "pattern": [
+    "DSD",
+    "S S",
+    "DSD"
+  ],
+  "result": {
+    "count": 4,
+    "id": "techreborn:diamond_saw_blade"
+  }
+}

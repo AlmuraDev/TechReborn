@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:energy_crystal",
+    "L": "techreborn:lapotronic_orb"
+  },
+  "pattern": [
+    "LLL",
+    "LCL",
+    "LLL"
+  ],
+  "result": {
+    "id": "techreborn:adjustable_su"
+  }
+}

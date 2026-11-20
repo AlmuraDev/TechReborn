@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tag_c_dusts_netherrack": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:dusts/netherrack"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/red_sand_from_dusts_netherrack_and_sand"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tag_c_dusts_netherrack"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/red_sand_from_dusts_netherrack_and_sand"
+    ]
+  }
+}

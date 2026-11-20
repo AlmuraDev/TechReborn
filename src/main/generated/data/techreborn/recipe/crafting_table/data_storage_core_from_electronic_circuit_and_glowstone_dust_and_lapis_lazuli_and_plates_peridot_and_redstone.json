@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:electronic_circuit",
+    "E": "#c:plates/peridot",
+    "G": "minecraft:glowstone_dust",
+    "L": "minecraft:lapis_lazuli",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "RGR",
+    "LCL",
+    "EEE"
+  ],
+  "result": {
+    "id": "techreborn:data_storage_core"
+  }
+}

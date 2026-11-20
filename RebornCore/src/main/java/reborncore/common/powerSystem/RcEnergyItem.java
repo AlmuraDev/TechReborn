@@ -24,16 +24,14 @@
 
 package reborncore.common.powerSystem;
 
-import net.fabricmc.fabric.api.item.v1.FabricItem;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.neoforged.neoforge.common.extensions.IItemExtension;
 import reborncore.common.util.ItemUtils;
 import team.reborn.energy.api.EnergyStorage;
 import team.reborn.energy.api.base.SimpleEnergyItem;
@@ -49,7 +47,7 @@ import team.reborn.energy.api.base.SimpleEnergyItem;
  * </ul>
  * TODO: consider moving this functionality to the energy API?
  */
-public interface RcEnergyItem extends SimpleEnergyItem, FabricItem {
+public interface RcEnergyItem extends SimpleEnergyItem, IItemExtension {
 	long getEnergyCapacity(ItemStack stack);
 
 	/**
@@ -65,14 +63,15 @@ public interface RcEnergyItem extends SimpleEnergyItem, FabricItem {
 		return getTier().getMaxOutput();
 	}
 
+	// Charging or using energy doesn't replay the equip animation or reset block breaking
 	@Override
-	default boolean allowComponentsUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
-		return !ItemUtils.isEqualIgnoreEnergy(oldStack, newStack);
+	default boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+		return slotChanged || !ItemUtils.isEqualIgnoreEnergy(oldStack, newStack);
 	}
 
 	@Override
-	default boolean allowContinuingBlockBreaking(Player player, ItemStack oldStack, ItemStack newStack) {
-		return ItemUtils.isEqualIgnoreEnergy(oldStack, newStack);
+	default boolean shouldCauseBlockBreakReset(ItemStack oldStack, ItemStack newStack) {
+		return !ItemUtils.isEqualIgnoreEnergy(oldStack, newStack);
 	}
 
 	/**

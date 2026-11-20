@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:nak_coolant_cell_60k",
+    "T": "#c:ingots/tin"
+  },
+  "pattern": [
+    "TTT",
+    "CCC",
+    "TTT"
+  ],
+  "result": {
+    "id": "techreborn:nak_coolant_cell_180k"
+  }
+}

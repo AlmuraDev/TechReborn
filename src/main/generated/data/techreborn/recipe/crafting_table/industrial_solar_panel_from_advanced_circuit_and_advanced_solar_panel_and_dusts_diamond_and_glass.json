@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:advanced_circuit",
+    "D": "#c:dusts/diamond",
+    "L": "minecraft:glass",
+    "P": "techreborn:advanced_solar_panel"
+  },
+  "pattern": [
+    "DLD",
+    "LDL",
+    "CPC"
+  ],
+  "result": {
+    "id": "techreborn:industrial_solar_panel"
+  }
+}

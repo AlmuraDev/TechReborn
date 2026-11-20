@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_refined_iron_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:refined_iron_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/industrial_sawmill_from_advanced_circuit_and_advanced_machine_frame_and_diamond_saw_blade_and_refined_iron_ingot"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_refined_iron_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/industrial_sawmill_from_advanced_circuit_and_advanced_machine_frame_and_diamond_saw_blade_and_refined_iron_ingot"
+    ]
+  }
+}

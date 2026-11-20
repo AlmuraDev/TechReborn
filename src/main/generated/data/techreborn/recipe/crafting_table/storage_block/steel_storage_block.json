@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:steel_ingot",
+    "techreborn:steel_ingot",
+    "techreborn:steel_ingot",
+    "techreborn:steel_ingot",
+    "techreborn:steel_ingot",
+    "techreborn:steel_ingot",
+    "techreborn:steel_ingot",
+    "techreborn:steel_ingot",
+    "techreborn:steel_ingot"
+  ],
+  "result": {
+    "id": "techreborn:steel_storage_block"
+  }
+}

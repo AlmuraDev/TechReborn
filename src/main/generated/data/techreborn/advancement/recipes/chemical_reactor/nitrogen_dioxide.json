@@ -1,0 +1,43 @@
+{
+  "criteria": {
+    "has_compressed_air_cell": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:compressed_air_cell"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_nitrogen_cell": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:nitrogen_cell"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:chemical_reactor/nitrogen_dioxide"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_compressed_air_cell",
+      "has_nitrogen_cell",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:chemical_reactor/nitrogen_dioxide"
+    ]
+  },
+  "sends_telemetry_event": true
+}

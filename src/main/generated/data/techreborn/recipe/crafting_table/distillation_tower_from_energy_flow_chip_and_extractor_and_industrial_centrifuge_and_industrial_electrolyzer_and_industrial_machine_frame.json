@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "techreborn:industrial_machine_frame",
+    "C": "techreborn:industrial_centrifuge",
+    "E": "techreborn:industrial_electrolyzer",
+    "M": "techreborn:energy_flow_chip",
+    "P": "techreborn:extractor"
+  },
+  "pattern": [
+    "CMC",
+    "PBP",
+    "EME"
+  ],
+  "result": {
+    "id": "techreborn:distillation_tower"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:energy_flow_chip",
+    "G": "techreborn:solid_fuel_generator",
+    "P": "techreborn:tungstensteel_plate",
+    "T": "techreborn:hv_transformer"
+  },
+  "pattern": [
+    "PPP",
+    "PTP",
+    "CGC"
+  ],
+  "result": {
+    "id": "techreborn:plasma_generator"
+  }
+}

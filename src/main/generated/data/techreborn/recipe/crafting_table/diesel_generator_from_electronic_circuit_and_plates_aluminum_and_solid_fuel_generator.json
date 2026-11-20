@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:electronic_circuit",
+    "G": "techreborn:solid_fuel_generator",
+    "I": "#c:plates/aluminum"
+  },
+  "pattern": [
+    "III",
+    "I I",
+    "CGC"
+  ],
+  "result": {
+    "id": "techreborn:diesel_generator"
+  }
+}

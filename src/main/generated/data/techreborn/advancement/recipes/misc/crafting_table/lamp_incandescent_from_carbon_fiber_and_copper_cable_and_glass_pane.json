@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_carbon_fiber": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:carbon_fiber"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/lamp_incandescent_from_carbon_fiber_and_copper_cable_and_glass_pane"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_carbon_fiber"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/lamp_incandescent_from_carbon_fiber_and_copper_cable_and_glass_pane"
+    ]
+  }
+}

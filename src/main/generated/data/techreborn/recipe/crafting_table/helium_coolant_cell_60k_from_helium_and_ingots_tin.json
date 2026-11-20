@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": {
+      "neoforge:ingredient_type": "reborncore:fluid_container",
+      "fluid": "techreborn:helium"
+    },
+    "T": "#c:ingots/tin"
+  },
+  "pattern": [
+    " T ",
+    "TCT",
+    " T "
+  ],
+  "result": {
+    "id": "techreborn:helium_coolant_cell_60k"
+  }
+}

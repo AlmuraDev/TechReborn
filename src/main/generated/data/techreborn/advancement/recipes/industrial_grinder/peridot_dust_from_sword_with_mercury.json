@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_peridot_sword": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:peridot_sword"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:industrial_grinder/peridot_dust_from_sword_with_mercury"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_peridot_sword",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:industrial_grinder/peridot_dust_from_sword_with_mercury"
+    ]
+  },
+  "sends_telemetry_event": true
+}

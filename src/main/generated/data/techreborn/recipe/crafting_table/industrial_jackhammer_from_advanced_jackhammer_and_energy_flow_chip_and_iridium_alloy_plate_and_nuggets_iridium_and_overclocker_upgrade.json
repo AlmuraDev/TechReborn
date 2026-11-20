@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:energy_flow_chip",
+    "D": "techreborn:advanced_jackhammer",
+    "I": "techreborn:iridium_alloy_plate",
+    "N": "#c:nuggets/iridium",
+    "O": "techreborn:overclocker_upgrade"
+  },
+  "pattern": [
+    "NDN",
+    "OCO",
+    " I "
+  ],
+  "result": {
+    "id": "techreborn:industrial_jackhammer"
+  }
+}

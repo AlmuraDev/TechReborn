@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.5,
+  "ingredient": "#c:dusts/electrum",
+  "result": {
+    "id": "techreborn:electrum_ingot"
+  }
+}

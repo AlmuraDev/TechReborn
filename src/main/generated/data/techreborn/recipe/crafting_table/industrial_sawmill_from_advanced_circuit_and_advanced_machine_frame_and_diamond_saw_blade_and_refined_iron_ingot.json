@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "techreborn:advanced_circuit",
+    "C": "techreborn:advanced_machine_frame",
+    "P": "techreborn:refined_iron_ingot",
+    "S": "techreborn:diamond_saw_blade"
+  },
+  "pattern": [
+    "PAP",
+    "SSS",
+    "ACA"
+  ],
+  "result": {
+    "id": "techreborn:industrial_sawmill"
+  }
+}

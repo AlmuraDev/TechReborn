@@ -1,0 +1,31 @@
+{
+  "parent": "techreborn:watermill",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:thermal_generator"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.thermalgenerator.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "techreborn:thermal_generator"
+    },
+    "title": {
+      "translate": "advancements.techreborn.thermalgenerator"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

@@ -25,7 +25,8 @@
 package techreborn.client.compat.jei.gui.render;
 
 
-import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Renderable;
@@ -68,7 +69,8 @@ public record RecipeClickAreaRenderable(GuiBase<?> guiBase, int x, int y) implem
 	}
 
 	static {
-		ScreenEvents.AFTER_INIT.register(RecipeClickAreaRenderable::onAfterScreenInit);
+		NeoForge.EVENT_BUS.addListener((ScreenEvent.Init.Post event) ->
+			onAfterScreenInit(Minecraft.getInstance(), event.getScreen(), event.getScreen().width, event.getScreen().height));
 	}
 
 	static void onAfterScreenInit(Minecraft minecraft, Screen screen, int scaledWidth, int scaledHeight) {

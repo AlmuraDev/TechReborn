@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_sandstone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:sandstone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:assembling_machine/dune_armor_trim_smithing_template"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_sandstone",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:assembling_machine/dune_armor_trim_smithing_template"
+    ]
+  },
+  "sends_telemetry_event": true
+}

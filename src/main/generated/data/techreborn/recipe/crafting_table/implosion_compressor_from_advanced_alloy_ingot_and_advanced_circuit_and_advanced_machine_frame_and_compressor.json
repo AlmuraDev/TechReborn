@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "techreborn:advanced_alloy_ingot",
+    "B": "techreborn:advanced_machine_frame",
+    "C": "techreborn:advanced_circuit",
+    "P": "techreborn:compressor"
+  },
+  "pattern": [
+    "ABA",
+    "CPC",
+    "ABA"
+  ],
+  "result": {
+    "id": "techreborn:implosion_compressor"
+  }
+}

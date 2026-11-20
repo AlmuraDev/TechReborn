@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:red_garnet_gem",
+    "techreborn:red_garnet_gem",
+    "techreborn:red_garnet_gem",
+    "techreborn:red_garnet_gem",
+    "techreborn:red_garnet_gem",
+    "techreborn:red_garnet_gem",
+    "techreborn:red_garnet_gem",
+    "techreborn:red_garnet_gem",
+    "techreborn:red_garnet_gem"
+  ],
+  "result": {
+    "id": "techreborn:red_garnet_storage_block"
+  }
+}

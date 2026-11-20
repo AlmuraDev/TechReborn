@@ -24,21 +24,23 @@
 
 package reborncore.common.misc.world;
 
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.ChunkEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import java.util.Set;
 
 public class ChunkEventListeners {
 	public static ChunkPosMultiMap<ChunkEventListener> listeners = new ChunkPosMultiMap<>();
 
 	public static void init() {
-		ServerLifecycleEvents.SERVER_STOPPED.register(minecraftServer -> serverStopCleanup());
+		NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> serverStopCleanup());
 
-		ServerChunkEvents.CHUNK_LOAD.register((world, chunk, _) -> {
-			if (!world.isClientSide()) {
+		NeoForge.EVENT_BUS.addListener((ChunkEvent.Load event) -> {
+			var chunk = event.getChunk();
+			if (event.getLevel() instanceof Level world && !world.isClientSide()) {
 				Set<ChunkEventListener> cels = listeners.get(world, chunk.getPos());
 				if (cels != null) {
 					for (ChunkEventListener cel : cels) {
@@ -47,8 +49,9 @@ public class ChunkEventListeners {
 				}
 			}
 		});
-		ServerChunkEvents.CHUNK_UNLOAD.register((world, chunk) -> {
-			if (!world.isClientSide()) {
+		NeoForge.EVENT_BUS.addListener((ChunkEvent.Unload event) -> {
+			var chunk = event.getChunk();
+			if (event.getLevel() instanceof Level world && !world.isClientSide()) {
 				Set<ChunkEventListener> cels = listeners.get(world, chunk.getPos());
 				if (cels != null) {
 					for (ChunkEventListener cel : cels) {

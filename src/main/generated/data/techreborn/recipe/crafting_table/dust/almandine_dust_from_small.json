@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:almandine_small_dust",
+    "techreborn:almandine_small_dust",
+    "techreborn:almandine_small_dust",
+    "techreborn:almandine_small_dust"
+  ],
+  "result": {
+    "id": "techreborn:almandine_dust"
+  }
+}

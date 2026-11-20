@@ -30,8 +30,6 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
-import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -48,6 +46,10 @@ import net.minecraft.server.permissions.PermissionLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforgespi.language.IModInfo;
 import reborncore.common.network.NetworkManager;
 import reborncore.common.network.clientbound.QueueItemStacksPayload;
 
@@ -70,10 +72,10 @@ public class RebornCoreCommands {
 
 	private final static ExecutorService EXECUTOR_SERVICE = Executors.newSingleThreadExecutor();
 	private final static SuggestionProvider<CommandSourceStack> MOD_SUGGESTIONS = (context, builder) ->
-			SharedSuggestionProvider.suggest(FabricLoader.getInstance().getAllMods().stream().map(modContainer -> modContainer.getMetadata().getId()), builder);
+			SharedSuggestionProvider.suggest(ModList.get().getMods().stream().map(IModInfo::getModId), builder);
 
 	public static void setup() {
-		CommandRegistrationCallback.EVENT.register((RebornCoreCommands::addCommands));
+		NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> addCommands(event.getDispatcher(), event.getBuildContext(), event.getCommandSelection()));
 	}
 
 	private static void addCommands(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext registryAccess, Commands.CommandSelection environment) {

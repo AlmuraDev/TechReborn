@@ -1,0 +1,19 @@
+{
+  "type": "techreborn:chemical_reactor",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:iron_sword"
+    },
+    {
+      "count": 4,
+      "ingredient": "minecraft:prismarine_shard"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "minecraft:trident"
+    }
+  ],
+  "power": 30,
+  "time": 400
+}

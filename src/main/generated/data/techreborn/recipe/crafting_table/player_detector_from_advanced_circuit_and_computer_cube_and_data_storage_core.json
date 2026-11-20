@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:advanced_circuit",
+    "D": "techreborn:data_storage_core",
+    "F": "techreborn:computer_cube"
+  },
+  "pattern": [
+    " D ",
+    "CFC",
+    " D "
+  ],
+  "result": {
+    "id": "techreborn:player_detector"
+  }
+}

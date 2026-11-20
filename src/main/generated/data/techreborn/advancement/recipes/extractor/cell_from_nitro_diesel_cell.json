@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_nitro_diesel_cell": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:nitro_diesel_cell"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:extractor/cell_from_nitro_diesel_cell"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_nitro_diesel_cell",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:extractor/cell_from_nitro_diesel_cell"
+    ]
+  },
+  "sends_telemetry_event": true
+}

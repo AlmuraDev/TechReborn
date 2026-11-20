@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "techreborn:advanced_machine_frame",
+    "C": "techreborn:advanced_circuit",
+    "D": "techreborn:digital_display",
+    "P": "#c:plates/electrum",
+    "X": "techreborn:basic_storage_unit"
+  },
+  "pattern": [
+    "PPP",
+    "XBX",
+    "CDC"
+  ],
+  "result": {
+    "id": "techreborn:advanced_storage_unit"
+  }
+}

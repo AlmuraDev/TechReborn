@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_dead_horn_coral": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:dead_horn_coral"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:extractor/gray_dye_from_dead_horn_coral"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_dead_horn_coral",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:extractor/gray_dye_from_dead_horn_coral"
+    ]
+  },
+  "sends_telemetry_event": true
+}

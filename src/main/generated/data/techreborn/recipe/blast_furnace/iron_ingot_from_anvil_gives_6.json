@@ -1,0 +1,25 @@
+{
+  "type": "techreborn:blast_furnace",
+  "heat": 1500,
+  "ingredients": [
+    {
+      "ingredient": "minecraft:damaged_anvil"
+    },
+    {
+      "count": 2,
+      "ingredient": "minecraft:sand"
+    }
+  ],
+  "outputs": [
+    {
+      "count": 6,
+      "id": "minecraft:iron_ingot"
+    },
+    {
+      "count": 2,
+      "id": "techreborn:dark_ashes_dust"
+    }
+  ],
+  "power": 128,
+  "time": 300
+}

@@ -24,8 +24,10 @@
 
 package techreborn.packets;
 
-import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import techreborn.TechReborn;
+import techreborn.events.OreDepthSyncHandler;
 import techreborn.packets.clientbound.OpenManualPayload;
 import techreborn.packets.serverbound.AESUConfigPayload;
 import techreborn.packets.serverbound.AutoCraftingLockPayload;
@@ -44,30 +46,16 @@ import techreborn.packets.serverbound.StorageUnitLockPayload;
 import techreborn.packets.serverbound.SuitNightVisionPayload;
 
 public class Packets {
-	public static void register() {
-		clientbound(PayloadTypeRegistry.clientboundPlay());
-		serverbound(PayloadTypeRegistry.serverboundPlay());
+	public static void register(RegisterPayloadHandlersEvent event) {
+		PayloadRegistrar registrar = event.registrar(TechReborn.MOD_ID);
+		clientbound(registrar);
+		// Server bound payloads are registered with their handlers
+		ServerboundPackets.register(registrar);
 	}
 
-	private static void clientbound(PayloadTypeRegistry<RegistryFriendlyByteBuf> registry) {
-		registry.register(OpenManualPayload.ID, OpenManualPayload.CODEC);
-	}
-
-	private static void serverbound(PayloadTypeRegistry<RegistryFriendlyByteBuf> registry) {
-		registry.register(AESUConfigPayload.ID, AESUConfigPayload.CODEC);
-		registry.register(AutoCraftingLockPayload.ID, AutoCraftingLockPayload.CODEC);
-		registry.register(ChunkloaderPayload.ID, ChunkloaderPayload.CODEC);
-		registry.register(DetectorRadiusPayload.ID, DetectorRadiusPayload.CODEC);
-		registry.register(ExperiencePayload.ID, ExperiencePayload.CODEC);
-		registry.register(FusionControlSizePayload.ID, FusionControlSizePayload.CODEC);
-		registry.register(JumpPayload.ID, JumpPayload.CODEC);
-		registry.register(LaunchSpeedPayload.ID, LaunchSpeedPayload.CODEC);
-		registry.register(PumpDepthPayload.ID, PumpDepthPayload.CODEC);
-		registry.register(PumpRangePayload.ID, PumpRangePayload.CODEC);
-		registry.register(QuantumSuitSprintPayload.ID, QuantumSuitSprintPayload.CODEC);
-		registry.register(RefundPayload.ID, RefundPayload.CODEC);
-		registry.register(RollingMachineLockPayload.ID, RollingMachineLockPayload.CODEC);
-		registry.register(StorageUnitLockPayload.ID, StorageUnitLockPayload.CODEC);
-		registry.register(SuitNightVisionPayload.ID, SuitNightVisionPayload.CODEC);
+	// Their handlers are registered by the client (ClientboundPacketHandlers)
+	private static void clientbound(PayloadRegistrar registry) {
+		registry.playToClient(OpenManualPayload.ID, OpenManualPayload.CODEC);
+		registry.playToClient(OreDepthSyncHandler.OreDepthPayload.ID, OreDepthSyncHandler.OreDepthPayload.PACKET_CODEC);
 	}
 }

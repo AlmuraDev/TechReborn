@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_chiseled_sulfur": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:chiseled_sulfur"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:grinder/sulfur_dust_from_chiseled_sulfur"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_chiseled_sulfur",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:grinder/sulfur_dust_from_chiseled_sulfur"
+    ]
+  },
+  "sends_telemetry_event": true
+}

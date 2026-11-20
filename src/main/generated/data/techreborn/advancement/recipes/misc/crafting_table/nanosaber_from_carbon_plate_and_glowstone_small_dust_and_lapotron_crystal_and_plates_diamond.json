@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tag_c_plates_diamond": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:plates/diamond"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/nanosaber_from_carbon_plate_and_glowstone_small_dust_and_lapotron_crystal_and_plates_diamond"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tag_c_plates_diamond"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/nanosaber_from_carbon_plate_and_glowstone_small_dust_and_lapotron_crystal_and_plates_diamond"
+    ]
+  }
+}

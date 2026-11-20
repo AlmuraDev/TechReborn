@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "techreborn:worldgen_config",
+      "config": "ores"
+    },
+    {
+      "type": "techreborn:worldgen_config",
+      "config": "peridot"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_end",
+  "features": "techreborn:peridot_ore",
+  "step": "underground_ores"
+}

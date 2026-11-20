@@ -24,10 +24,10 @@
 
 package techreborn.blockentity.machine.tier1;
 
-import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
-import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
-import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
-import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -92,11 +92,11 @@ public class ResinBasinBlockEntity extends MachineBaseBlockEntity {
 		// Try and deposit
 		if (isFull) {
 			// Get inventory
-			Storage<ItemVariant> invBelow = getInventoryBelow();
+			ResourceHandler<ItemResource> invBelow = getInventoryBelow();
 			if (invBelow != null) {
-				try (Transaction tx = Transaction.openOuter()) {
+				try (Transaction tx = Transaction.openRoot()) {
 					int sentAmount = getSapAmount();
-					if (invBelow.insert(ItemVariant.of(TRContent.Parts.SAP), sentAmount, tx) > 0) {
+					if (invBelow.insert(ItemResource.of(TRContent.Parts.SAP), sentAmount, tx) > 0) {
 						tx.commit();
 						isFull = false;
 						shouldUpdateState = true;
@@ -178,8 +178,8 @@ public class ResinBasinBlockEntity extends MachineBaseBlockEntity {
 		direction = level.getBlockState(worldPosition).getValue(ResinBasinBlock.FACING).getOpposite();
 	}
 
-	private Storage<ItemVariant> getInventoryBelow() {
-		return ItemStorage.SIDED.find(this.getLevel(), this.worldPosition.relative(Direction.DOWN), Direction.UP);
+	private ResourceHandler<ItemResource> getInventoryBelow() {
+		return this.getLevel().getCapability(Capabilities.Item.BLOCK, this.worldPosition.relative(Direction.DOWN), Direction.UP);
 	}
 
 	private boolean validPlacement() {

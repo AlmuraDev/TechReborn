@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "techreborn:advanced_machine_frame",
+    "C": "minecraft:chest",
+    "E": "techreborn:energy_flow_chip",
+    "O": "techreborn:lapotronic_orb",
+    "T": "techreborn:energy_crystal"
+  },
+  "pattern": [
+    "ETE",
+    "COC",
+    "EAE"
+  ],
+  "result": {
+    "id": "techreborn:charge_o_mat"
+  }
+}

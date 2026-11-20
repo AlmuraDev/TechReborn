@@ -1,0 +1,27 @@
+{
+  "type": "techreborn:industrial_grinder",
+  "fluid": {
+    "amount": {
+      "value": 81000
+    },
+    "fluid": {
+      "fluid": "minecraft:water"
+    }
+  },
+  "ingredients": [
+    {
+      "ingredient": "#c:ores/bauxite"
+    }
+  ],
+  "outputs": [
+    {
+      "count": 4,
+      "id": "techreborn:bauxite_dust"
+    },
+    {
+      "id": "techreborn:aluminum_dust"
+    }
+  ],
+  "power": 64,
+  "time": 100
+}

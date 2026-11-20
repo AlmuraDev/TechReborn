@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tag_c_plates_electrum": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:plates/electrum"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/basic_unit_upgrader_from_advanced_circuit_and_advanced_machine_frame_and_basic_storage_unit_and_digital_display_and_plates_electrum"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tag_c_plates_electrum"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/basic_unit_upgrader_from_advanced_circuit_and_advanced_machine_frame_and_basic_storage_unit_and_digital_display_and_plates_electrum"
+    ]
+  }
+}

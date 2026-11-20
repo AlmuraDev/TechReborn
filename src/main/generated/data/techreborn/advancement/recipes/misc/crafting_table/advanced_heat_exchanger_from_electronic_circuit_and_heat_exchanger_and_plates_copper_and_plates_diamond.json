@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tag_c_plates_copper": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:plates/copper"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/advanced_heat_exchanger_from_electronic_circuit_and_heat_exchanger_and_plates_copper_and_plates_diamond"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tag_c_plates_copper"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/advanced_heat_exchanger_from_electronic_circuit_and_heat_exchanger_and_plates_copper_and_plates_diamond"
+    ]
+  }
+}

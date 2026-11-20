@@ -1,0 +1,30 @@
+{
+  "parent": "techreborn:batbox",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:lv_transformer"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.lvtransformer.desc"
+    },
+    "icon": {
+      "id": "techreborn:lv_transformer"
+    },
+    "title": {
+      "translate": "advancements.techreborn.lvtransformer"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

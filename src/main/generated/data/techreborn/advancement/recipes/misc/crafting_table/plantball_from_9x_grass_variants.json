@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tag_c_grass_variants": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:grass_variants"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/plantball_from_9x_grass_variants"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tag_c_grass_variants"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/plantball_from_9x_grass_variants"
+    ]
+  }
+}

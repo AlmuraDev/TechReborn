@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:energy_flow_chip",
+    "D": "techreborn:advanced_chainsaw",
+    "I": "techreborn:iridium_alloy_plate",
+    "N": "#c:nuggets/iridium",
+    "O": "techreborn:overclocker_upgrade"
+  },
+  "pattern": [
+    " NI",
+    "OCN",
+    "DO "
+  ],
+  "result": {
+    "id": "techreborn:industrial_chainsaw"
+  }
+}

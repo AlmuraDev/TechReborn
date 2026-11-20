@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tag_c_plates_tungsten": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:plates/tungsten"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/industrial_unit_upgrader_from_data_storage_chip_and_digital_display_and_industrial_machine_frame_and_industrial_storage_unit_and_plates_tungsten"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tag_c_plates_tungsten"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/industrial_unit_upgrader_from_data_storage_chip_and_digital_display_and_industrial_machine_frame_and_industrial_storage_unit_and_plates_tungsten"
+    ]
+  }
+}

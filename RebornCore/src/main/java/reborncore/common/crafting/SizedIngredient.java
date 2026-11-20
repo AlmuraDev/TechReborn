@@ -27,7 +27,6 @@ package reborncore.common.crafting;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -35,6 +34,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
+import net.neoforged.neoforge.common.crafting.ICustomIngredient;
 import java.util.List;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
@@ -70,7 +70,7 @@ public record SizedIngredient(int count, Ingredient ingredient) implements Predi
 	}
 
 	public List<ItemStackTemplate> getPreviewStacks() {
-		CustomIngredient customIngredient = ingredient.getCustomIngredient();
+		ICustomIngredient customIngredient = ingredient.getCustomIngredient();
 		Stream<ItemStackTemplate> stacks;
 		if (customIngredient != null) {
 			stacks = ((SlotDisplay.Composite) customIngredient.display()).contents().stream()

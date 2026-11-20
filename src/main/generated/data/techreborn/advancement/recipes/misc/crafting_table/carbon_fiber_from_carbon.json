@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_techreborn_carbon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:carbon_cell"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/carbon_fiber_from_carbon"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_techreborn_carbon"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/carbon_fiber_from_carbon"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:electronic_circuit",
+    "F": "minecraft:flint",
+    "M": "techreborn:basic_machine_frame",
+    "S": "minecraft:cobblestone"
+  },
+  "pattern": [
+    "FFF",
+    "SMS",
+    " C "
+  ],
+  "result": {
+    "id": "techreborn:grinder"
+  }
+}

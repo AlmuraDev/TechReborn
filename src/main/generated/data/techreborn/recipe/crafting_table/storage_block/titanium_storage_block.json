@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:titanium_ingot",
+    "techreborn:titanium_ingot",
+    "techreborn:titanium_ingot",
+    "techreborn:titanium_ingot",
+    "techreborn:titanium_ingot",
+    "techreborn:titanium_ingot",
+    "techreborn:titanium_ingot",
+    "techreborn:titanium_ingot",
+    "techreborn:titanium_ingot"
+  ],
+  "result": {
+    "id": "techreborn:titanium_storage_block"
+  }
+}

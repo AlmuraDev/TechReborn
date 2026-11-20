@@ -24,6 +24,10 @@
 
 package reborncore.common.blockentity;
 
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
+import net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper;
 import net.minecraft.server.level.ServerLevel;
 import org.apache.commons.lang3.Validate;
 import org.jspecify.annotations.NonNull;
@@ -349,6 +353,17 @@ public class MachineBaseBlockEntity extends BlockEntity implements BlockEntityTi
 			return level.getBlockState(worldPosition).getValue(BlockMachineBase.ACTIVE);
 		}
 		return false;
+	}
+
+	/**
+	 * @return The inventory other blocks see on a side, NeoForge's item capability (Fabric wraps every container
+	 * automatically upstream), or null without an inventory.
+	 */
+	public @Nullable ResourceHandler<ItemResource> getItemHandler(@Nullable Direction side) {
+		if (getOptionalInventory().isEmpty()) {
+			return null;
+		}
+		return side == null ? VanillaContainerWrapper.of(this) : new WorldlyContainerWrapper(this, side);
 	}
 
 	public Optional<RebornInventory<?>> getOptionalInventory() {

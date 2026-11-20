@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_sapphire_spade": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:sapphire_spade"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:industrial_grinder/sapphire_small_dust_from_shovel_with_water"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_sapphire_spade",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:industrial_grinder/sapphire_small_dust_from_shovel_with_water"
+    ]
+  },
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:electronic_circuit",
+    "D": "minecraft:dirt",
+    "I": "#c:plates/iron",
+    "S": "techreborn:scrap_box"
+  },
+  "pattern": [
+    "ICI",
+    "DSD",
+    "ICI"
+  ],
+  "result": {
+    "id": "techreborn:scrapboxinator"
+  }
+}

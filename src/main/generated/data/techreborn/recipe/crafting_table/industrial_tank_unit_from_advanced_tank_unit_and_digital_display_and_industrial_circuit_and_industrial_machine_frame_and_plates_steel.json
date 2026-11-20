@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "industrial_tank_unit",
+  "key": {
+    "B": "techreborn:industrial_machine_frame",
+    "C": "techreborn:industrial_circuit",
+    "D": "techreborn:digital_display",
+    "P": "#c:plates/steel",
+    "X": "techreborn:advanced_tank_unit"
+  },
+  "pattern": [
+    "PPP",
+    "XBX",
+    "CDC"
+  ],
+  "result": {
+    "id": "techreborn:industrial_tank_unit"
+  }
+}

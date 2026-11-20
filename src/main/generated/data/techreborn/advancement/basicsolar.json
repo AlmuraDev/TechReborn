@@ -1,0 +1,30 @@
+{
+  "parent": "techreborn:machineblock",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:basic_solar_panel"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.basicsolar.desc"
+    },
+    "icon": {
+      "id": "techreborn:basic_solar_panel"
+    },
+    "title": {
+      "translate": "advancements.techreborn.basicsolar"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

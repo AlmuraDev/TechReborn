@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "F": "techreborn:energy_flow_chip",
+    "M": "techreborn:advanced_machine_frame",
+    "S": "techreborn:superconductor"
+  },
+  "pattern": [
+    "MFM",
+    "SSS",
+    "MFM"
+  ],
+  "result": {
+    "id": "techreborn:superconductor_cable"
+  }
+}

@@ -24,9 +24,13 @@
 
 package techreborn;
 
-import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.ItemStackTemplate;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import reborncore.common.blockentity.RedstoneConfiguration;
@@ -36,6 +40,7 @@ import techreborn.blockentity.GuiType;
 import techreborn.component.TRDataComponentTypes;
 import techreborn.config.TechRebornConfig;
 import techreborn.events.ApplyArmorToDamageHandler;
+import techreborn.events.ModRegistry;
 import techreborn.events.OreDepthSyncHandler;
 import techreborn.events.UseBlockHandler;
 import techreborn.init.ModLoot;
@@ -45,19 +50,53 @@ import techreborn.init.TRBlockEntities;
 import techreborn.init.TRCauldronBehavior;
 import techreborn.init.TRContent;
 import techreborn.init.TRDispenserBehavior;
+import techreborn.init.TRItemGroup;
 import techreborn.init.template.TechRebornTemplates;
 import techreborn.packets.Packets;
-import techreborn.packets.ServerboundPackets;
 import techreborn.utils.PoweredCraftingHandler;
 import techreborn.world.WorldgenConfigCondition;
 
-public class TechReborn implements ModInitializer {
+@Mod(TechReborn.MOD_ID)
+public class TechReborn {
 	public static final String MOD_ID = "techreborn";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-	@Override
-	public void onInitialize() {
+	public TechReborn(IEventBus modBus) {
 		TechRebornConfig.init();
+
+		// Registries only accept new entries while NeoForge's register events run
+		modBus.addListener(TechReborn::register);
+		modBus.addListener(Packets::register);
+		modBus.addListener(ModRegistry::registerCapabilities);
+		modBus.addListener(TRItemGroup::buildContents);
+		modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(() -> {
+			TRDispenserBehavior.init();
+			TRCauldronBehavior.init();
+			// Builds its loot pools from Tech Reborn's items
+			ModLoot.init();
+		}));
+
+		OreDepthSyncHandler.setup();
+		PoweredCraftingHandler.setup();
+		UseBlockHandler.init();
+		ApplyArmorToDamageHandler.init();
+		Torus.genSizeMap(TechRebornConfig.fusionControlComputerMaxCoilSize.get());
+
+		TechRebornTemplates.init();
+	}
+
+	private static void register(RegisterEvent event) {
+		// Each class is only touched in its own registry's event, so nothing is made before its registry opens
+		if (event.getRegistryKey().equals(NeoForgeRegistries.Keys.CONDITION_CODECS)) {
+			event.register(NeoForgeRegistries.Keys.CONDITION_CODECS, WorldgenConfigCondition.ID, () -> WorldgenConfigCondition.CODEC);
+		}
+
+		// Tech Reborn registers everything at once, like it does on Fabric. Every registry is open while the
+		// register events run, and the block event comes after sounds, fluids and data components.
+		if (!event.getRegistryKey().equals(Registries.BLOCK)) {
+			return;
+		}
+
 		TRContent.register();
 
 		// Done to force the class to load
@@ -66,31 +105,17 @@ public class TechReborn implements ModInitializer {
 		TRDataComponentTypes.init();
 		TRContent.SCRAP_BOX.asItem();
 
-		Packets.register();;
-		ServerboundPackets.init();
-		OreDepthSyncHandler.setup();
-
 		if (TechRebornConfig.machineSoundVolume.get() > 0) {
 			RecipeCrafter.soundHandler = new ModSounds.SoundHandler();
 		}
-		ModLoot.init();
-		ResourceConditions.register(WorldgenConfigCondition.TYPE);
 		//Force loads the block entities at the right time
 		//noinspection ResultOfMethodCallIgnored
 		TRBlockEntities.THERMAL_GEN.toString();
 		//noinspection ResultOfMethodCallIgnored
 		GuiType.AESU.getIdentifier();
-		TRDispenserBehavior.init();
-		TRCauldronBehavior.init();
-		PoweredCraftingHandler.setup();
-		UseBlockHandler.init();
-		ApplyArmorToDamageHandler.init();
-		Torus.genSizeMap(TechRebornConfig.fusionControlComputerMaxCoilSize.get());
 
 		RedstoneConfiguration.fluidStack = new ItemStackTemplate(TRContent.Cells.LAVA.asItem());
 		RedstoneConfiguration.powerStack = new ItemStackTemplate(TRContent.RED_CELL_BATTERY);
-
-		TechRebornTemplates.init();
 
 		LOGGER.info("TechReborn setup done!");
 	}

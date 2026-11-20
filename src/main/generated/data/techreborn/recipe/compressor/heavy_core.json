@@ -1,0 +1,15 @@
+{
+  "type": "techreborn:compressor",
+  "ingredients": [
+    {
+      "ingredient": "techreborn:raw_iridium_storage_block"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "minecraft:heavy_core"
+    }
+  ],
+  "power": 10,
+  "time": 1000
+}

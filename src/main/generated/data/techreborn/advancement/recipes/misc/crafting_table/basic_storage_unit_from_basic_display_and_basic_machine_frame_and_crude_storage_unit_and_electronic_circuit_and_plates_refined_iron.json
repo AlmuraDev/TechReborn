@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_crude_storage_unit": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:crude_storage_unit"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/basic_storage_unit_from_basic_display_and_basic_machine_frame_and_crude_storage_unit_and_electronic_circuit_and_plates_refined_iron"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_crude_storage_unit"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/basic_storage_unit_from_basic_display_and_basic_machine_frame_and_crude_storage_unit_and_electronic_circuit_and_plates_refined_iron"
+    ]
+  }
+}

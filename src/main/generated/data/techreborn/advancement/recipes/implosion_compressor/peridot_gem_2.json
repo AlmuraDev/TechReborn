@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_tag_c_dusts_peridot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:dusts/peridot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:implosion_compressor/peridot_gem_2"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_tag_c_dusts_peridot",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:implosion_compressor/peridot_gem_2"
+    ]
+  },
+  "sends_telemetry_event": true
+}

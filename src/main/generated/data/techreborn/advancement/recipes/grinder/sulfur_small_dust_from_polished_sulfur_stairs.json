@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_polished_sulfur_stairs": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:polished_sulfur_stairs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:grinder/sulfur_small_dust_from_polished_sulfur_stairs"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_polished_sulfur_stairs",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:grinder/sulfur_small_dust_from_polished_sulfur_stairs"
+    ]
+  },
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "G": "techreborn:insulated_gold_cable",
+    "M": "techreborn:basic_machine_frame"
+  },
+  "pattern": [
+    "G",
+    "M",
+    "G"
+  ],
+  "result": {
+    "id": "techreborn:mv_transformer"
+  }
+}

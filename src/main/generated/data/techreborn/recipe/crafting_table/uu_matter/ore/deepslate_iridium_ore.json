@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": "minecraft:deepslate",
+    "U": "techreborn:uu_matter"
+  },
+  "pattern": [
+    "UUU",
+    "UU ",
+    "US "
+  ],
+  "result": {
+    "id": "techreborn:deepslate_iridium_ore"
+  }
+}

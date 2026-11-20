@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_insulated_hv_cable": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:insulated_hv_cable"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/hv_transformer_from_insulated_hv_cable_and_mv_transformer"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_insulated_hv_cable"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/hv_transformer_from_insulated_hv_cable_and_mv_transformer"
+    ]
+  }
+}

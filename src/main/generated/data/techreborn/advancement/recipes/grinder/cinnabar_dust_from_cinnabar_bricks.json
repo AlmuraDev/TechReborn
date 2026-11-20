@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_cinnabar_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:cinnabar_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:grinder/cinnabar_dust_from_cinnabar_bricks"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_cinnabar_bricks",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:grinder/cinnabar_dust_from_cinnabar_bricks"
+    ]
+  },
+  "sends_telemetry_event": true
+}

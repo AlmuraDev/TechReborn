@@ -27,8 +27,9 @@ package techreborn.init.template;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
-import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
-import net.fabricmc.loader.api.FabricLoader;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.permissions.Permission;
@@ -48,11 +49,11 @@ import static net.minecraft.commands.Commands.literal;
 public class TechRebornTemplates {
 
 	public static void init() {
-		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> dispatcher.register(
+		NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> event.getDispatcher().register(
 				literal("techreborn")
 						.then(literal("template")
 								.requires(source -> source.permissions().hasPermission(new Permission.HasCommandLevel(PermissionLevel.ADMINS)))
-								.requires(source -> FabricLoader.getInstance().isDevelopmentEnvironment())
+								.requires(source -> !FMLEnvironment.isProduction())
 								.then(literal("generate")
 										.then(
 												argument("path", greedyString())

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "#c:plates/copper",
+    "D": "#c:plates/diamond",
+    "E": "techreborn:electronic_circuit",
+    "H": "techreborn:heat_exchanger"
+  },
+  "pattern": [
+    "DED",
+    "HCH",
+    "DED"
+  ],
+  "result": {
+    "id": "techreborn:advanced_heat_exchanger"
+  }
+}

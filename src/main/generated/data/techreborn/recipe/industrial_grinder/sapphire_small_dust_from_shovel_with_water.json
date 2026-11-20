@@ -1,0 +1,26 @@
+{
+  "type": "techreborn:industrial_grinder",
+  "fluid": {
+    "amount": {
+      "value": 40500
+    },
+    "fluid": {
+      "fluid": "minecraft:water"
+    }
+  },
+  "ingredients": [
+    {
+      "ingredient": "techreborn:sapphire_spade"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "techreborn:sapphire_small_dust"
+    },
+    {
+      "id": "techreborn:saw_small_dust"
+    }
+  ],
+  "power": 128,
+  "time": 140
+}

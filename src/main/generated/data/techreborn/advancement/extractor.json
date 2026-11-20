@@ -1,0 +1,30 @@
+{
+  "parent": "techreborn:grinder",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:extractor"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.extractor.desc"
+    },
+    "icon": {
+      "id": "techreborn:extractor"
+    },
+    "title": {
+      "translate": "advancements.techreborn.extractor"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

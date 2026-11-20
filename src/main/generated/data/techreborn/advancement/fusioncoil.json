@@ -1,0 +1,30 @@
+{
+  "parent": "techreborn:advancedmachineblock",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:fusion_coil"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.fusioncoil.desc"
+    },
+    "icon": {
+      "id": "techreborn:fusion_coil"
+    },
+    "title": {
+      "translate": "advancements.techreborn.fusioncoil"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

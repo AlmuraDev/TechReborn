@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tag_c_dusts_diamond": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:dusts/diamond"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/rock_cutter_from_dusts_diamond_and_electronic_circuit_and_gold_nugget_and_red_cell_battery"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tag_c_dusts_diamond"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/rock_cutter_from_dusts_diamond_and_electronic_circuit_and_gold_nugget_and_red_cell_battery"
+    ]
+  }
+}

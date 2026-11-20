@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tag_c_dusts_electrum": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:dusts/electrum"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:smelting/electrum_ingot_from_c_dusts/electrum"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tag_c_dusts_electrum"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:smelting/electrum_ingot_from_c_dusts/electrum"
+    ]
+  }
+}

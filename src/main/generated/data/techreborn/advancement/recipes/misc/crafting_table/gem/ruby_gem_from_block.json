@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ruby_storage_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:ruby_storage_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/gem/ruby_gem_from_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ruby_storage_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/gem/ruby_gem_from_block"
+    ]
+  }
+}

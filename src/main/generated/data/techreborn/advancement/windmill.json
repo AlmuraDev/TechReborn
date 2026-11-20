@@ -1,0 +1,31 @@
+{
+  "parent": "techreborn:generator",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:wind_mill"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.windmill.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "techreborn:wind_mill"
+    },
+    "title": {
+      "translate": "advancements.techreborn.windmill"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

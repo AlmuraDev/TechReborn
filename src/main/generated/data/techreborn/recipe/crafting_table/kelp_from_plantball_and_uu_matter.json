@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "G": "techreborn:plantball",
+    "U": "techreborn:uu_matter"
+  },
+  "pattern": [
+    " U ",
+    " U ",
+    " G "
+  ],
+  "result": {
+    "id": "minecraft:kelp"
+  }
+}

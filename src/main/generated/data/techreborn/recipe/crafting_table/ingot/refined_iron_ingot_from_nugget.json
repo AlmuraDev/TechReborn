@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:refined_iron_nugget",
+    "techreborn:refined_iron_nugget",
+    "techreborn:refined_iron_nugget",
+    "techreborn:refined_iron_nugget",
+    "techreborn:refined_iron_nugget",
+    "techreborn:refined_iron_nugget",
+    "techreborn:refined_iron_nugget",
+    "techreborn:refined_iron_nugget",
+    "techreborn:refined_iron_nugget"
+  ],
+  "result": {
+    "id": "techreborn:refined_iron_ingot"
+  }
+}

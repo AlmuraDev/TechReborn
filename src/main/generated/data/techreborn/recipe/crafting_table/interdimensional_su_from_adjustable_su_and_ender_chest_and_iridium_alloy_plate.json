@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "techreborn:adjustable_su",
+    "C": "minecraft:ender_chest",
+    "P": "techreborn:iridium_alloy_plate"
+  },
+  "pattern": [
+    "PAP",
+    "ACA",
+    "PAP"
+  ],
+  "result": {
+    "id": "techreborn:interdimensional_su"
+  }
+}

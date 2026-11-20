@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_chipped_anvil": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:chipped_anvil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:blast_furnace/iron_ingot_from_anvil_gives_9"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_chipped_anvil",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:blast_furnace/iron_ingot_from_anvil_gives_9"
+    ]
+  },
+  "sends_telemetry_event": true
+}

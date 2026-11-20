@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:endstone_small_dust",
+    "techreborn:endstone_small_dust",
+    "techreborn:endstone_small_dust",
+    "techreborn:endstone_small_dust"
+  ],
+  "result": {
+    "id": "techreborn:endstone_dust"
+  }
+}

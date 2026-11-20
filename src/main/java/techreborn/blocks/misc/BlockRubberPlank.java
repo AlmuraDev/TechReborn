@@ -24,7 +24,10 @@
 
 package techreborn.blocks.misc;
 
-import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.core.Direction;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Block;
 import techreborn.init.TRBlockSettings;
 
@@ -35,6 +38,16 @@ public class BlockRubberPlank extends Block {
 
 	public BlockRubberPlank(String name) {
 		super(TRBlockSettings.rubberWood(name));
-		FlammableBlockRegistry.getDefaultInstance().add(this, 5, 20);
+	}
+
+	// Burns like vanilla wood (Fabric's FlammableBlockRegistry upstream)
+	@Override
+	public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+		return 20;
+	}
+
+	@Override
+	public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+		return 5;
 	}
 }

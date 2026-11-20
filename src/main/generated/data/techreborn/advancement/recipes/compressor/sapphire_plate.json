@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_tag_c_dusts_sapphire": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:dusts/sapphire"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:compressor/sapphire_plate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_tag_c_dusts_sapphire",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:compressor/sapphire_plate"
+    ]
+  },
+  "sends_telemetry_event": true
+}

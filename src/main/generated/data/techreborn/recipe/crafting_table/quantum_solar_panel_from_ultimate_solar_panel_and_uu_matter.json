@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "techreborn:ultimate_solar_panel",
+    "B": "techreborn:uu_matter"
+  },
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "result": {
+    "id": "techreborn:quantum_solar_panel"
+  }
+}

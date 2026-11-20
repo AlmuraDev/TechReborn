@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "overclocker_upgrade",
+  "key": {
+    "C": "techreborn:electronic_circuit",
+    "T": "techreborn:nak_coolant_cell_60k",
+    "W": "techreborn:insulated_copper_cable"
+  },
+  "pattern": [
+    " T ",
+    "WCW"
+  ],
+  "result": {
+    "count": 2,
+    "id": "techreborn:overclocker_upgrade"
+  }
+}

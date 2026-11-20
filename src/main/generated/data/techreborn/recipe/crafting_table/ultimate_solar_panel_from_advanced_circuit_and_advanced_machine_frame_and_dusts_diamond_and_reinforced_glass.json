@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:advanced_circuit",
+    "D": "#c:dusts/diamond",
+    "L": "techreborn:reinforced_glass",
+    "P": "techreborn:advanced_machine_frame"
+  },
+  "pattern": [
+    "DLD",
+    "LDL",
+    "CPC"
+  ],
+  "result": {
+    "id": "techreborn:ultimate_solar_panel"
+  }
+}

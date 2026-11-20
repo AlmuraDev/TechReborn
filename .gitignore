@@ -26,7 +26,8 @@ changelog.txt
 /classes/
 /src/main/resources/package-lock.json
 /src/main/resources/techreborn.accesswidener
-/src/main/generated
+# The NeoForge branch can't run upstream's Fabric datagen, so its output is committed (see tools/neoforge/convert_datagen.py)
+/runs
 
 /RebornCore/.gradle
 /RebornCore/build

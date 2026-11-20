@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.5,
+  "ingredient": "#c:dusts/nickel",
+  "result": {
+    "id": "techreborn:nickel_ingot"
+  }
+}

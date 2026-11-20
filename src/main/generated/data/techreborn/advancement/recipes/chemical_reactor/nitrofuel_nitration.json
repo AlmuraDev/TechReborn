@@ -1,0 +1,43 @@
+{
+  "criteria": {
+    "has_glyceryl_cell": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:glyceryl_cell"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_nitric_acid_cell": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:nitric_acid_cell"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:chemical_reactor/nitrofuel_nitration"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_glyceryl_cell",
+      "has_nitric_acid_cell",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:chemical_reactor/nitrofuel_nitration"
+    ]
+  },
+  "sends_telemetry_event": true
+}

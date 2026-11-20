@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "H": "techreborn:nak_coolant_cell_180k",
+    "T": "#c:ingots/tin"
+  },
+  "pattern": [
+    "THT",
+    "TCT",
+    "THT"
+  ],
+  "result": {
+    "id": "techreborn:nak_coolant_cell_360k"
+  }
+}

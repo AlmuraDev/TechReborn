@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:advanced_circuit",
+    "F": "techreborn:advanced_machine_frame",
+    "M": "#c:plates/magnalium",
+    "P": "minecraft:piston",
+    "Z": "#c:plates/zinc"
+  },
+  "pattern": [
+    "MMM",
+    "CPC",
+    "ZFZ"
+  ],
+  "result": {
+    "id": "techreborn:launchpad"
+  }
+}

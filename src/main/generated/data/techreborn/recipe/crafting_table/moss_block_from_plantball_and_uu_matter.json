@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "G": "techreborn:plantball",
+    "U": "techreborn:uu_matter"
+  },
+  "pattern": [
+    "G G",
+    " U ",
+    "G G"
+  ],
+  "result": {
+    "id": "minecraft:moss_block"
+  }
+}

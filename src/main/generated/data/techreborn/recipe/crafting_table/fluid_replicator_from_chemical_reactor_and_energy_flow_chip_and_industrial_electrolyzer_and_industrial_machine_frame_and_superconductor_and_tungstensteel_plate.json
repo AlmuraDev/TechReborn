@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:energy_flow_chip",
+    "E": "techreborn:industrial_electrolyzer",
+    "F": "techreborn:industrial_machine_frame",
+    "P": "techreborn:tungstensteel_plate",
+    "R": "techreborn:chemical_reactor",
+    "S": "techreborn:superconductor"
+  },
+  "pattern": [
+    "PCP",
+    "CFC",
+    "ESR"
+  ],
+  "result": {
+    "id": "techreborn:fluid_replicator"
+  }
+}

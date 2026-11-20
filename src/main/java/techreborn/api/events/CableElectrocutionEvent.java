@@ -24,8 +24,8 @@
 
 package techreborn.api.events;
 
-import net.fabricmc.fabric.api.event.Event;
-import net.fabricmc.fabric.api.event.EventFactory;
+import reborncore.common.event.Event;
+import reborncore.common.event.EventFactory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;

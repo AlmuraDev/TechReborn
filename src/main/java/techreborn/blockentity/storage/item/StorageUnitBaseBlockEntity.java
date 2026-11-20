@@ -27,12 +27,12 @@ package techreborn.blockentity.storage.item;
 import reborncore.common.screen.builder.SyncedObjectTypes;
 
 import it.unimi.dsi.fastutil.ints.IntObjectPair;
-import net.fabricmc.fabric.api.transfer.v1.item.ContainerStorage;
-import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
-import net.fabricmc.fabric.api.transfer.v1.item.base.SingleStackStorage;
-import net.fabricmc.fabric.api.transfer.v1.storage.SlottedStorage;
-import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
-import net.fabricmc.fabric.api.transfer.v1.storage.base.CombinedSlottedStorage;
+import net.neoforged.neoforge.transfer.CombinedResourceHandler;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.item.ItemStackResourceHandler;
+import net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -46,6 +46,7 @@ import net.minecraft.resources.RegistryOps;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.PlayerHeadItem;
 import net.minecraft.world.item.component.TypedEntityData;
@@ -87,7 +88,7 @@ public class StorageUnitBaseBlockEntity extends MachineBaseBlockEntity implement
 
 	private ItemStack storeItemStack;
 	// Fabric transfer API support for the internal stack (one per direction);
-	private final SingleStackStorage[] internalStoreStorage = new SingleStackStorage[6];
+	private final ItemStackResourceHandler[] internalStoreStorage = new ItemStackResourceHandler[6];
 
 	private TRContent.StorageUnit type;
 
@@ -554,12 +555,12 @@ public class StorageUnitBaseBlockEntity extends MachineBaseBlockEntity implement
 		storeItemStack.setCount(tag.getInt("count").orElse(0));
 	}
 
-	private SlottedStorage<ItemVariant> getInternalStoreStorage(@Nullable Direction direction) {
+	private ResourceHandler<ItemResource> getInternalStoreStorage(@Nullable Direction direction) {
 		// Quick fix to handle null sides. https://github.com/TechReborn/TechReborn/issues/3175
 		final Direction side = direction != null ? direction : Direction.DOWN;
 
 		if (internalStoreStorage[side.get3DDataValue()] == null) {
-			internalStoreStorage[side.get3DDataValue()] = new SingleStackStorage() {
+			internalStoreStorage[side.get3DDataValue()] = new ItemStackResourceHandler() {
 				@Override
 				protected ItemStack getStack() {
 					return storeItemStack;
@@ -576,25 +577,28 @@ public class StorageUnitBaseBlockEntity extends MachineBaseBlockEntity implement
 				}
 
 				@Override
-				protected int getCapacity(ItemVariant itemVariant) {
-					// subtract capacity of output slot (super capacity is the default capacity)
-					return maxCapacity - super.getCapacity(itemVariant);
+				protected int getCapacity(ItemResource resource) {
+					// subtract capacity of output slot (a normal stack)
+					return maxCapacity - (resource.isEmpty() ? Item.ABSOLUTE_MAX_STACK_SIZE : resource.getMaxStackSize());
 				}
 
 				@Override
-				protected boolean canInsert(ItemVariant itemVariant) {
+				protected boolean isValid(ItemResource resource) {
 					// Check insertion with the same rules as the input slot
-					return StorageUnitBaseBlockEntity.this.canPlaceItemThroughFace(INPUT_SLOT, itemVariant.toStack(), side);
+					return StorageUnitBaseBlockEntity.this.canPlaceItemThroughFace(INPUT_SLOT, resource.toStack(), side);
 				}
 
 				@Override
-				protected boolean canExtract(ItemVariant itemVariant) {
+				public int extract(int index, ItemResource resource, int amount, TransactionContext transaction) {
 					// Check extraction with the same rules as the output slot
-					return StorageUnitBaseBlockEntity.this.canTakeItemThroughFace(OUTPUT_SLOT, itemVariant.toStack(), side);
+					if (!StorageUnitBaseBlockEntity.this.canTakeItemThroughFace(OUTPUT_SLOT, resource.toStack(), side)) {
+						return 0;
+					}
+					return super.extract(index, resource, amount, transaction);
 				}
 
 				@Override
-				protected void onFinalCommit() {
+				protected void onRootCommit(ItemStack originalState) {
 					inventory.setHasChanged();
 				}
 			};
@@ -602,10 +606,15 @@ public class StorageUnitBaseBlockEntity extends MachineBaseBlockEntity implement
 		return internalStoreStorage[side.get3DDataValue()];
 	}
 
-	public Storage<ItemVariant> getExposedStorage(Direction side) {
-		return new CombinedSlottedStorage<>(List.of(
+	@Override
+	public ResourceHandler<ItemResource> getItemHandler(@Nullable Direction side) {
+		return getExposedStorage(side);
+	}
+
+	public ResourceHandler<ItemResource> getExposedStorage(@Nullable Direction side) {
+		return new CombinedResourceHandler<>(List.of(
 				getInternalStoreStorage(side),
-				ContainerStorage.of(this, side)
+				new WorldlyContainerWrapper(this, side)
 		));
 	}
 }

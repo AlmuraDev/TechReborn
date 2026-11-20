@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:tin_ingot",
+    "techreborn:tin_ingot",
+    "techreborn:tin_ingot",
+    "techreborn:tin_ingot",
+    "techreborn:tin_ingot",
+    "techreborn:tin_ingot",
+    "techreborn:tin_ingot",
+    "techreborn:tin_ingot",
+    "techreborn:tin_ingot"
+  ],
+  "result": {
+    "id": "techreborn:tin_storage_block"
+  }
+}

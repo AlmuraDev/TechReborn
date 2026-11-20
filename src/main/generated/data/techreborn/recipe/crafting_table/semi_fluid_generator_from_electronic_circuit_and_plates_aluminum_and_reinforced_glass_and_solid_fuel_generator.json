@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "semi_fluid_generator",
+  "key": {
+    "C": "techreborn:electronic_circuit",
+    "G": "techreborn:solid_fuel_generator",
+    "H": "techreborn:reinforced_glass",
+    "I": "#c:plates/aluminum"
+  },
+  "pattern": [
+    "III",
+    "IHI",
+    "CGC"
+  ],
+  "result": {
+    "id": "techreborn:semi_fluid_generator"
+  }
+}

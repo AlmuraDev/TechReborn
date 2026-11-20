@@ -26,6 +26,8 @@ package reborncore.common.fluid;
 
 import java.util.Optional;
 import java.util.function.Supplier;
+import org.jspecify.annotations.Nullable;
+import net.neoforged.neoforge.fluids.FluidType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -65,6 +67,22 @@ public abstract class RebornFluid extends FlowingFluid {
 
 	public FluidSettings getFluidSettings() {
 		return fluidSettings;
+	}
+
+	// NeoForge needs a fluid type for every fluid: the flowing fluid shares its still fluid's (RebornFluidManager)
+	private @Nullable FluidType fluidType;
+
+	@Override
+	public FluidType getFluidType() {
+		FluidType type = getSource().fluidType;
+		if (type == null) {
+			throw new IllegalStateException("The fluid type of " + this + " isn't registered yet");
+		}
+		return type;
+	}
+
+	void setFluidType(FluidType fluidType) {
+		this.fluidType = fluidType;
 	}
 
 	@Override

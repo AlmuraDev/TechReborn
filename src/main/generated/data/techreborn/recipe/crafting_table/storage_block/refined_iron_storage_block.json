@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:refined_iron_ingot",
+    "techreborn:refined_iron_ingot",
+    "techreborn:refined_iron_ingot",
+    "techreborn:refined_iron_ingot",
+    "techreborn:refined_iron_ingot",
+    "techreborn:refined_iron_ingot",
+    "techreborn:refined_iron_ingot",
+    "techreborn:refined_iron_ingot",
+    "techreborn:refined_iron_ingot"
+  ],
+  "result": {
+    "id": "techreborn:refined_iron_storage_block"
+  }
+}

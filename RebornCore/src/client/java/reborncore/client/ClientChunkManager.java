@@ -24,7 +24,7 @@
 
 package reborncore.client;
 
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.core.BlockPos;
@@ -50,7 +50,7 @@ public class ClientChunkManager {
 
 	public static void toggleLoadedChunks(BlockPos chunkLoader) {
 		if (loadedChunks.isEmpty()) {
-			ClientPlayNetworking.send(new ChunkLoaderRequestPayload(chunkLoader));
+			ClientPacketDistributor.sendToServer(new ChunkLoaderRequestPayload(chunkLoader));
 		} else {
 			loadedChunks.clear();
 		}

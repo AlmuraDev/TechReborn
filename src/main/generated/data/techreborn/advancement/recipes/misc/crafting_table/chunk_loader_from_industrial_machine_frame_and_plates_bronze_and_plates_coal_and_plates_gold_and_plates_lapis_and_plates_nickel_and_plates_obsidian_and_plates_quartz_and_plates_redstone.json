@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tag_c_plates_bronze": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:plates/bronze"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/chunk_loader_from_industrial_machine_frame_and_plates_bronze_and_plates_coal_and_plates_gold_and_plates_lapis_and_plates_nickel_and_plates_obsidian_and_plates_quartz_and_plates_redstone"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tag_c_plates_bronze"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/chunk_loader_from_industrial_machine_frame_and_plates_bronze_and_plates_coal_and_plates_gold_and_plates_lapis_and_plates_nickel_and_plates_obsidian_and_plates_quartz_and_plates_redstone"
+    ]
+  }
+}

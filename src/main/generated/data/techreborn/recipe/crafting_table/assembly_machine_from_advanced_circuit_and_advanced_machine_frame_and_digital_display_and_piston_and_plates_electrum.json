@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:advanced_circuit",
+    "D": "techreborn:digital_display",
+    "E": "#c:plates/electrum",
+    "F": "techreborn:advanced_machine_frame",
+    "P": "minecraft:piston"
+  },
+  "pattern": [
+    "EDE",
+    "CFC",
+    "EPE"
+  ],
+  "result": {
+    "id": "techreborn:assembly_machine"
+  }
+}

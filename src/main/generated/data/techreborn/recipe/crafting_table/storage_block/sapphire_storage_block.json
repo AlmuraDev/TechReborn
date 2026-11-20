@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:sapphire_gem",
+    "techreborn:sapphire_gem",
+    "techreborn:sapphire_gem",
+    "techreborn:sapphire_gem",
+    "techreborn:sapphire_gem",
+    "techreborn:sapphire_gem",
+    "techreborn:sapphire_gem",
+    "techreborn:sapphire_gem",
+    "techreborn:sapphire_gem"
+  ],
+  "result": {
+    "id": "techreborn:sapphire_storage_block"
+  }
+}

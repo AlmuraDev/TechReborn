@@ -24,7 +24,8 @@
 
 package techreborn.events;
 
-import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
@@ -273,6 +274,13 @@ public class ModRegistry {
 	private static void registerApis() {
 		EnergyStorage.SIDED.registerForBlockEntity(CableBlockEntity::getSideEnergyStorage, TRBlockEntities.CABLE);
 		EnergyStorage.SIDED.registerForBlockEntity(ReactorChamberBlockEntity::getSideEnergyStorage, TRBlockEntities.REACTOR_CHAMBER);
-		ItemStorage.SIDED.registerForBlockEntity(StorageUnitBaseBlockEntity::getExposedStorage, TRBlockEntities.STORAGE_UNIT);
+		// The storage unit's item handler: StorageUnitBaseBlockEntity.getItemHandler
+	}
+
+	// NeoForge capabilities (mod event bus)
+	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+		for (Cells cell : Cells.values()) {
+			event.registerItem(Capabilities.Fluid.ITEM, (stack, access) -> new CellItem.CellStorage(access), cell.asItem());
+		}
 	}
 }

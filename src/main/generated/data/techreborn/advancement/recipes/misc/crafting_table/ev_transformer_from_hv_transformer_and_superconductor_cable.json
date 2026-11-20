@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_superconductor_cable": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:superconductor_cable"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/ev_transformer_from_hv_transformer_and_superconductor_cable"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_superconductor_cable"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/ev_transformer_from_hv_transformer_and_superconductor_cable"
+    ]
+  }
+}

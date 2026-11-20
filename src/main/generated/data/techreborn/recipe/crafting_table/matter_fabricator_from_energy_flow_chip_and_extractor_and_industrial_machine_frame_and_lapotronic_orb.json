@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "techreborn:industrial_machine_frame",
+    "E": "techreborn:energy_flow_chip",
+    "O": "techreborn:lapotronic_orb",
+    "T": "techreborn:extractor"
+  },
+  "pattern": [
+    "ETE",
+    "AOA",
+    "ETE"
+  ],
+  "result": {
+    "id": "techreborn:matter_fabricator"
+  }
+}

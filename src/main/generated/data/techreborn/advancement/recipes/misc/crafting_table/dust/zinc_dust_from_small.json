@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/dust/zinc_dust_from_small"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_zinc_small_dust": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:zinc_small_dust"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_zinc_small_dust"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/dust/zinc_dust_from_small"
+    ]
+  }
+}

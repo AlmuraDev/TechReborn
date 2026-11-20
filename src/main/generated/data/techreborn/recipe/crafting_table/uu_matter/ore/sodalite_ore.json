@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "E": "minecraft:end_stone",
+    "U": "techreborn:uu_matter"
+  },
+  "pattern": [
+    "  U",
+    "UU ",
+    " E "
+  ],
+  "result": {
+    "id": "techreborn:sodalite_ore"
+  }
+}

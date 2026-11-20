@@ -24,8 +24,10 @@
 
 package reborncore.common.network;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.redstone.ExperimentalRedstoneUtils;
@@ -40,9 +42,9 @@ import reborncore.common.network.serverbound.*;
 
 public class ServerBoundPackets {
 
-	public static void init() {
-		ServerPlayNetworking.registerGlobalReceiver(FluidConfigSavePayload.ID, (payload, context) -> {
-			var machine = payload.getBlockEntity(MachineBaseBlockEntity.class, context.player());
+	public static void register(PayloadRegistrar registrar) {
+		registrar.playToServer(FluidConfigSavePayload.ID, FluidConfigSavePayload.PACKET_CODEC, (payload, context) -> {
+			var machine = payload.getBlockEntity(MachineBaseBlockEntity.class, player(context));
 			machine.fluidConfiguration.updateFluidConfig(payload.fluidConfiguration());
 			machine.setChanged();
 
@@ -55,8 +57,8 @@ public class ServerBoundPackets {
 			world.updateNeighborsAt(machine.getBlockPos(), blockState.getBlock(), ExperimentalRedstoneUtils.initialOrientation(world, null, null));
 		});
 
-		ServerPlayNetworking.registerGlobalReceiver(SlotConfigSavePayload.ID, (payload, context) -> {
-			var machine = payload.getBlockEntity(MachineBaseBlockEntity.class, context.player());
+		registrar.playToServer(SlotConfigSavePayload.ID, SlotConfigSavePayload.PACKET_CODEC, (payload, context) -> {
+			var machine = payload.getBlockEntity(MachineBaseBlockEntity.class, player(context));
 			for (SlotConfiguration.SlotConfigHolder slotDetail : payload.slotConfig().getSlotDetails()) {
 				machine.getSlotConfiguration().updateSlotDetails(slotDetail);
 			}
@@ -65,8 +67,8 @@ public class ServerBoundPackets {
 			NetworkManager.sendToWorld(new SlotSyncPayload(payload.pos(), machine.getSlotConfiguration()), (ServerLevel) machine.getLevel());
 		});
 
-		ServerPlayNetworking.registerGlobalReceiver(FluidIoSavePayload.ID, (payload, context) -> {
-			var machine = payload.getBlockEntity(MachineBaseBlockEntity.class, context.player());
+		registrar.playToServer(FluidIoSavePayload.ID, FluidIoSavePayload.PACKET_CODEC, (payload, context) -> {
+			var machine = payload.getBlockEntity(MachineBaseBlockEntity.class, player(context));
 			FluidConfiguration config = machine.fluidConfiguration;
 			if (config == null) {
 				return;
@@ -78,8 +80,8 @@ public class ServerBoundPackets {
 			NetworkManager.sendToTracking(new FluidConfigSyncPayload(payload.pos(), machine.fluidConfiguration), machine);
 		});
 
-		ServerPlayNetworking.registerGlobalReceiver(IoSavePayload.ID, (payload, context) -> {
-			var machine = payload.getBlockEntity(MachineBaseBlockEntity.class, context.player());
+		registrar.playToServer(IoSavePayload.ID, IoSavePayload.PACKET_CODEC, (payload, context) -> {
+			var machine = payload.getBlockEntity(MachineBaseBlockEntity.class, player(context));
 			Validate.notNull(machine, "machine cannot be null");
 			SlotConfiguration.SlotConfigHolder holder = machine.getSlotConfiguration().getSlotDetails(payload.slotID());
 			if (holder == null) {
@@ -92,26 +94,30 @@ public class ServerBoundPackets {
 			holder.setPriority(payload.priority());
 
 			//Syncs back to the client
-			NetworkManager.sendToAll(new SlotSyncPayload(payload.pos(), machine.getSlotConfiguration()), context.player().level().getServer());
+			NetworkManager.sendToAll(new SlotSyncPayload(payload.pos(), machine.getSlotConfiguration()), player(context).level().getServer());
 		});
 
-		ServerPlayNetworking.registerGlobalReceiver(SlotSavePayload.ID, (payload, context) -> {
-			var machine = payload.getBlockEntity(MachineBaseBlockEntity.class, context.player());
+		registrar.playToServer(SlotSavePayload.ID, SlotSavePayload.PACKET_CODEC, (payload, context) -> {
+			var machine = payload.getBlockEntity(MachineBaseBlockEntity.class, player(context));
 			machine.getSlotConfiguration().getSlotDetails(payload.slotConfig().getSlotID()).updateSlotConfig(payload.slotConfig());
 			machine.setChanged();
 
 			NetworkManager.sendToWorld(new SlotSyncPayload(payload.pos(), machine.getSlotConfiguration()), (ServerLevel) machine.getLevel());
 		});
 
-		ServerPlayNetworking.registerGlobalReceiver(ChunkLoaderRequestPayload.ID, (payload, context) -> {
-			payload.getBlockEntity(MachineBaseBlockEntity.class, context.player());
-			ChunkLoaderManager chunkLoaderManager = ChunkLoaderManager.get(context.player().level());
-			chunkLoaderManager.syncChunkLoaderToClient(context.player(), payload.pos());
+		registrar.playToServer(ChunkLoaderRequestPayload.ID, ChunkLoaderRequestPayload.PACKET_CODEC, (payload, context) -> {
+			payload.getBlockEntity(MachineBaseBlockEntity.class, player(context));
+			ChunkLoaderManager chunkLoaderManager = ChunkLoaderManager.get(player(context).level());
+			chunkLoaderManager.syncChunkLoaderToClient(player(context), payload.pos());
 		});
 
-		ServerPlayNetworking.registerGlobalReceiver(SetRedstoneStatePayload.ID, (payload, context) -> {
-			var machine = payload.getBlockEntity(MachineBaseBlockEntity.class, context.player());
+		registrar.playToServer(SetRedstoneStatePayload.ID, SetRedstoneStatePayload.CODEC, (payload, context) -> {
+			var machine = payload.getBlockEntity(MachineBaseBlockEntity.class, player(context));
 			machine.setRedstoneConfiguration(machine.getRedstoneConfiguration().withState(payload.element(), payload.state()));
 		});
+	}
+
+	private static ServerPlayer player(IPayloadContext context) {
+		return (ServerPlayer) context.player();
 	}
 }

@@ -24,6 +24,8 @@
 
 package reborncore.client;
 
+import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforge.client.gui.GuiLayer;
 import com.mojang.blaze3d.ProjectionType;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.platform.Lighting;
@@ -36,8 +38,6 @@ import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.CommandEncoder;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.textures.GpuTexture;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -62,14 +62,14 @@ import java.nio.file.Path;
 import java.util.Optional;
 import java.util.OptionalDouble;
 
-public class ItemStackRenderer implements HudElement {
+public class ItemStackRenderer implements GuiLayer {
 	private static final int SIZE = 512;
 
 	private static ProjectionMatrixBuffer guiProjectionMatrix;
 	private static Projection guiProjection;
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor drawContext, DeltaTracker tickCounter) {
+	public void render(GuiGraphicsExtractor drawContext, DeltaTracker tickCounter) {
 		ItemStack itemStack = ItemStackRenderManager.RENDER_QUEUE.poll();
 		if (itemStack != null) {
 			if (guiProjectionMatrix == null) {
@@ -215,7 +215,7 @@ public class ItemStackRenderer implements HudElement {
 				nativeImage = resizedImage;
 			}
 
-			Path path = FabricLoader.getInstance().getGameDir().resolve("item_renderer")
+			Path path = FMLPaths.GAMEDIR.get().resolve("item_renderer")
 				.resolve(identifier.getNamespace()).resolve(identifier.getPath() + ".png");
 			Files.createDirectories(path.getParent());
 			nativeImage.writeToFile(path);

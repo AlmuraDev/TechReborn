@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "#c:dusts/calcite",
+    "U": "techreborn:uu_matter"
+  },
+  "pattern": [
+    "   ",
+    " U ",
+    " C "
+  ],
+  "result": {
+    "id": "minecraft:calcite"
+  }
+}

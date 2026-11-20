@@ -1,0 +1,31 @@
+{
+  "parent": "techreborn:windmill",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:water_mill"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.watermill.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "techreborn:water_mill"
+    },
+    "title": {
+      "translate": "advancements.techreborn.watermill"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

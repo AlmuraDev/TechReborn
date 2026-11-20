@@ -1,0 +1,30 @@
+{
+  "type": "techreborn:industrial_grinder",
+  "fluid": {
+    "amount": {
+      "value": 81000
+    },
+    "fluid": {
+      "fluid": "techreborn:sodium_persulfate"
+    }
+  },
+  "ingredients": [
+    {
+      "ingredient": "#minecraft:copper_ores"
+    }
+  ],
+  "outputs": [
+    {
+      "count": 2,
+      "id": "minecraft:raw_copper"
+    },
+    {
+      "id": "minecraft:raw_gold"
+    },
+    {
+      "id": "techreborn:nickel_dust"
+    }
+  ],
+  "power": 64,
+  "time": 100
+}

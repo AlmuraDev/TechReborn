@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "techreborn:advanced_circuit",
+    "D": "techreborn:data_storage_core",
+    "I": "#c:ingots/iridium"
+  },
+  "pattern": [
+    "ADA",
+    "DID",
+    "ADA"
+  ],
+  "result": {
+    "id": "techreborn:data_storage_chip"
+  }
+}

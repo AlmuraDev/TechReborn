@@ -1,0 +1,31 @@
+{
+  "parent": "techreborn:blastfurnace",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:industrial_grinder"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.industrialgrinder.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "techreborn:industrial_grinder"
+    },
+    "title": {
+      "translate": "advancements.techreborn.industrialgrinder"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

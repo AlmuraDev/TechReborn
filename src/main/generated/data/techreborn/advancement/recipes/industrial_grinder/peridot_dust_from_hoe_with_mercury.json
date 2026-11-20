@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_peridot_hoe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:peridot_hoe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:industrial_grinder/peridot_dust_from_hoe_with_mercury"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_peridot_hoe",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:industrial_grinder/peridot_dust_from_hoe_with_mercury"
+    ]
+  },
+  "sends_telemetry_event": true
+}

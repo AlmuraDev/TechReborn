@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "D": "techreborn:uranium_238_dust",
+    "S": "techreborn:uranium_235_small_dust"
+  },
+  "pattern": [
+    "DDD",
+    "DSD",
+    "DDD"
+  ],
+  "result": {
+    "id": "techreborn:uranium_dust"
+  }
+}

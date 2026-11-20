@@ -1,0 +1,30 @@
+{
+  "parent": "techreborn:electricfurnace",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:wire_mill"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.wiremill.desc"
+    },
+    "icon": {
+      "id": "techreborn:wire_mill"
+    },
+    "title": {
+      "translate": "advancements.techreborn.wiremill"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

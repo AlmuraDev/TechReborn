@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:industrial_electrolyzer/oxidized_chiseled_copper"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_weathered_chiseled_copper": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:weathered_chiseled_copper"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_weathered_chiseled_copper",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:industrial_electrolyzer/oxidized_chiseled_copper"
+    ]
+  },
+  "sends_telemetry_event": true
+}

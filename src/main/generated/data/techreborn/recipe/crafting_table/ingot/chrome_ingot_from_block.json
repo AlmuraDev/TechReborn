@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:chrome_storage_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "techreborn:chrome_ingot"
+  }
+}

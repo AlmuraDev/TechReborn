@@ -25,12 +25,6 @@
 package reborncore.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState;
-import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -39,59 +33,26 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jspecify.annotations.Nullable;
+import net.neoforged.neoforge.client.event.ExtractBlockOutlineRenderStateEvent;
 import reborncore.common.misc.MultiBlockBreakingTool;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-public class BlockOutlineRenderer implements LevelRenderEvents.BeforeBlockOutline, LevelExtractionEvents.AfterBlockOutlineExtraction {
-	private static final RenderStateDataKey<List<VoxelShape>> KEY = RenderStateDataKey.create(() -> "MultiBlockBreakingTool");
-
-	@Override
-	public boolean beforeBlockOutline(LevelRenderContext context, BlockOutlineRenderState outlineRenderState) {
-		List<VoxelShape> shapes = ((FabricRenderState) outlineRenderState).getData(KEY);
-		if (shapes != null) {
-			VoxelShape shape = outlineRenderState.shape();
-
-			for (VoxelShape voxelShape : shapes) {
-				shape = Shapes.or(shape, voxelShape);
-			}
-
-			BlockPos targetPos = outlineRenderState.pos();
-			Vec3 camera = context.levelState().cameraRenderState.pos;
-			PoseStack poseStack = context.poseStack();
-			poseStack.pushPose();
-			poseStack.translate(targetPos.getX() - camera.x, targetPos.getY() - camera.y, targetPos.getZ() - camera.z);
-			context.submitNodeCollector().submitShapeOutline(
-				poseStack,
-				shape,
-				RenderTypes.lines(),
-				0x66000000,
-				context.gameRenderer().gameRenderState().windowRenderState.appropriateLineWidth,
-				outlineRenderState.isTranslucent()
-			);
-			poseStack.popPose();
-		}
-
-		return true;
-	}
-
-	@Override
-	public void afterBlockOutlineExtraction(LevelExtractionContext context, @Nullable HitResult result) {
-		if (!(result instanceof BlockHitResult blockHitResult)) {
-			return;
-		}
-
+/**
+ * Outlines every block a multi block breaking tool (drill, jackhammer...) will break.
+ * NeoForge's block outline extraction event and custom outline renderer (Fabric's level extraction and render
+ * events upstream).
+ */
+public class BlockOutlineRenderer {
+	public static void extract(ExtractBlockOutlineRenderStateEvent event) {
 		LocalPlayer player = Minecraft.getInstance().player;
-		if (player == null || player != context.camera().entity()) {
+		if (player == null || player != event.getCamera().entity()) {
 			return;
 		}
 
@@ -100,12 +61,7 @@ public class BlockOutlineRenderer implements LevelRenderEvents.BeforeBlockOutlin
 			return;
 		}
 
-		BlockOutlineRenderState state = context.levelState().blockOutlineRenderState;
-		if (state == null) {
-			return;
-		}
-
-		BlockPos targetPos = blockHitResult.getBlockPos();
+		BlockPos targetPos = event.getBlockPos();
 		Level level = player.level();
 		Set<BlockPos> blockPosList = tool.getBlocksToBreak(stack, level, targetPos, player);
 		List<VoxelShape> shapes = new ArrayList<>();
@@ -123,8 +79,35 @@ public class BlockOutlineRenderer implements LevelRenderEvents.BeforeBlockOutlin
 			));
 		}
 
-		if (!shapes.isEmpty()) {
-			((FabricRenderState) state).setData(KEY, shapes);
+		if (shapes.isEmpty()) {
+			return;
 		}
+
+		event.addCustomRenderer((outlineRenderState, submitNodeCollector, poseStack, levelRenderState) -> {
+			render(outlineRenderState, shapes, submitNodeCollector, poseStack, levelRenderState.cameraRenderState.pos);
+			// Vanilla still draws its own outline
+			return false;
+		});
+	}
+
+	private static void render(BlockOutlineRenderState outlineRenderState, List<VoxelShape> shapes, net.minecraft.client.renderer.SubmitNodeCollector submitNodeCollector, PoseStack poseStack, Vec3 camera) {
+		VoxelShape shape = outlineRenderState.shape();
+
+		for (VoxelShape voxelShape : shapes) {
+			shape = Shapes.or(shape, voxelShape);
+		}
+
+		BlockPos targetPos = outlineRenderState.pos();
+		poseStack.pushPose();
+		poseStack.translate(targetPos.getX() - camera.x, targetPos.getY() - camera.y, targetPos.getZ() - camera.z);
+		submitNodeCollector.submitShapeOutline(
+			poseStack,
+			shape,
+			RenderTypes.lines(),
+			0x66000000,
+			Minecraft.getInstance().gameRenderer.gameRenderState().windowRenderState.appropriateLineWidth,
+			outlineRenderState.isTranslucent()
+		);
+		poseStack.popPose();
 	}
 }

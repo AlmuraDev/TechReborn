@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:electronic_circuit",
+    "L": "minecraft:lapis_block",
+    "S": "#c:plates/silver"
+  },
+  "pattern": [
+    "LSL",
+    "LCL",
+    "LSL"
+  ],
+  "result": {
+    "id": "techreborn:lsu_storage"
+  }
+}

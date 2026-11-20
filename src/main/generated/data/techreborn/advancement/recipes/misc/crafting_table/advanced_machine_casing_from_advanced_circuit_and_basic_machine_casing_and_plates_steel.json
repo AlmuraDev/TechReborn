@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_basic_machine_casing": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:basic_machine_casing"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/advanced_machine_casing_from_advanced_circuit_and_basic_machine_casing_and_plates_steel"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_basic_machine_casing"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/advanced_machine_casing_from_advanced_circuit_and_basic_machine_casing_and_plates_steel"
+    ]
+  }
+}

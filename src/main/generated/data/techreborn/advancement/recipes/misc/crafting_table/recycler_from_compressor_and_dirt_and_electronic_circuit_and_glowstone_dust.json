@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_compressor": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:compressor"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/recycler_from_compressor_and_dirt_and_electronic_circuit_and_glowstone_dust"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_compressor"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/recycler_from_compressor_and_dirt_and_electronic_circuit_and_glowstone_dust"
+    ]
+  }
+}

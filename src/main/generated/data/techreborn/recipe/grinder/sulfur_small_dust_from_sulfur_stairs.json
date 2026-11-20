@@ -1,0 +1,16 @@
+{
+  "type": "techreborn:grinder",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:sulfur_stairs"
+    }
+  ],
+  "outputs": [
+    {
+      "count": 3,
+      "id": "techreborn:sulfur_small_dust"
+    }
+  ],
+  "power": 3,
+  "time": 200
+}

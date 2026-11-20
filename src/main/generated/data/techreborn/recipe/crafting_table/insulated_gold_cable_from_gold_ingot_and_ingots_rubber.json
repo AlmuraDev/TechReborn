@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "insulated_gold_cable",
+  "key": {
+    "I": "minecraft:gold_ingot",
+    "R": "#c:ingots/rubber"
+  },
+  "pattern": [
+    "RRR",
+    "RIR",
+    "RRR"
+  ],
+  "result": {
+    "count": 4,
+    "id": "techreborn:insulated_gold_cable"
+  }
+}

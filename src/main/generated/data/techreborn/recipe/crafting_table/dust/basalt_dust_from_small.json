@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:basalt_small_dust",
+    "techreborn:basalt_small_dust",
+    "techreborn:basalt_small_dust",
+    "techreborn:basalt_small_dust"
+  ],
+  "result": {
+    "id": "techreborn:basalt_dust"
+  }
+}

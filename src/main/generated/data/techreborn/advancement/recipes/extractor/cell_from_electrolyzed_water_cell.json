@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_electrolyzed_water_cell": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:electrolyzed_water_cell"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:extractor/cell_from_electrolyzed_water_cell"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_electrolyzed_water_cell",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:extractor/cell_from_electrolyzed_water_cell"
+    ]
+  },
+  "sends_telemetry_event": true
+}

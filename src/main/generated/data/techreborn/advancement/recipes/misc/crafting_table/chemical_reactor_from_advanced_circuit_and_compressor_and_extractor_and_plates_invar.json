@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_compressor": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:compressor"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/chemical_reactor_from_advanced_circuit_and_compressor_and_extractor_and_plates_invar"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_compressor"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/chemical_reactor_from_advanced_circuit_and_compressor_and_extractor_and_plates_invar"
+    ]
+  }
+}

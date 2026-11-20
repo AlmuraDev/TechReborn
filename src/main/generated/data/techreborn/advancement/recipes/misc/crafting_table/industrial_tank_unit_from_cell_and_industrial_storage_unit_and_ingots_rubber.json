@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_industrial_storage_unit": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:industrial_storage_unit"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/industrial_tank_unit_from_cell_and_industrial_storage_unit_and_ingots_rubber"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_industrial_storage_unit"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/industrial_tank_unit_from_cell_and_industrial_storage_unit_and_ingots_rubber"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "R": "minecraft:redstone",
+    "T": "#c:ingots/lead",
+    "W": "techreborn:insulated_copper_cable"
+  },
+  "pattern": [
+    " W ",
+    "TRT",
+    "TRT"
+  ],
+  "result": {
+    "id": "techreborn:red_cell_battery"
+  }
+}

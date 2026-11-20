@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "D": "techreborn:data_storage_chip",
+    "L": "techreborn:lapotron_crystal",
+    "P": "techreborn:tungstensteel_plate",
+    "S": "techreborn:superconductor"
+  },
+  "pattern": [
+    "DLD",
+    "S S",
+    "P P"
+  ],
+  "result": {
+    "id": "techreborn:quantum_leggings"
+  }
+}

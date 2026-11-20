@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:tin_nugget",
+    "techreborn:tin_nugget",
+    "techreborn:tin_nugget",
+    "techreborn:tin_nugget",
+    "techreborn:tin_nugget",
+    "techreborn:tin_nugget",
+    "techreborn:tin_nugget",
+    "techreborn:tin_nugget",
+    "techreborn:tin_nugget"
+  ],
+  "result": {
+    "id": "techreborn:tin_ingot"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:raw_iridium",
+    "techreborn:raw_iridium",
+    "techreborn:raw_iridium",
+    "techreborn:raw_iridium",
+    "techreborn:raw_iridium",
+    "techreborn:raw_iridium",
+    "techreborn:raw_iridium",
+    "techreborn:raw_iridium",
+    "techreborn:raw_iridium"
+  ],
+  "result": {
+    "id": "techreborn:raw_iridium_storage_block"
+  }
+}

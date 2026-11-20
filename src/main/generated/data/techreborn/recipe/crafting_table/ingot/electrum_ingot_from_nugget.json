@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:electrum_nugget",
+    "techreborn:electrum_nugget",
+    "techreborn:electrum_nugget",
+    "techreborn:electrum_nugget",
+    "techreborn:electrum_nugget",
+    "techreborn:electrum_nugget",
+    "techreborn:electrum_nugget",
+    "techreborn:electrum_nugget",
+    "techreborn:electrum_nugget"
+  ],
+  "result": {
+    "id": "techreborn:electrum_ingot"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:carbon_plate",
+    "D": "#c:plates/diamond",
+    "G": "techreborn:glowstone_small_dust",
+    "L": "techreborn:lapotron_crystal"
+  },
+  "pattern": [
+    "DC ",
+    "DC ",
+    "GLG"
+  ],
+  "result": {
+    "id": "techreborn:nanosaber"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:chrome_nugget",
+    "techreborn:chrome_nugget",
+    "techreborn:chrome_nugget",
+    "techreborn:chrome_nugget",
+    "techreborn:chrome_nugget",
+    "techreborn:chrome_nugget",
+    "techreborn:chrome_nugget",
+    "techreborn:chrome_nugget",
+    "techreborn:chrome_nugget"
+  ],
+  "result": {
+    "id": "techreborn:chrome_ingot"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "techreborn:rolling_machine",
+  "key": {
+    "A": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "A A",
+    "AAA"
+  ],
+  "power": 5,
+  "result": {
+    "id": "minecraft:minecart"
+  },
+  "time": 250
+}

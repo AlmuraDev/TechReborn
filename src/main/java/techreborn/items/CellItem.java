@@ -24,13 +24,11 @@
 
 package techreborn.items;
 
-import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
-import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
-import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
-import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
-import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
-import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleVariantItemStorage;
-import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.transfer.ItemAccessResourceHandler;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -221,66 +219,51 @@ public class CellItem extends Item implements ItemFluidInfo {
 		return fluid;
 	}
 
+	// Registered as the cell's NeoForge fluid capability by ModRegistry.registerCapabilities
 	public void registerFluidApi() {
-		FluidStorage.ITEM.registerForItems((stack, ctx) -> new CellStorage(ctx), this);
 	}
 
-	public class CellStorage extends SingleVariantItemStorage<FluidVariant> {
-		public CellStorage(ContainerItemContext context) {
-			super(context);
+	/**
+	 * A cell as a fluid handler: empty, or one bucket of its fluid, filled and emptied one cell at a time
+	 * (Fabric's SingleVariantItemStorage upstream).
+	 */
+	public static class CellStorage extends ItemAccessResourceHandler<FluidResource> {
+		public CellStorage(ItemAccess access) {
+			super(access.oneByOne(), 1);
 		}
 
 		@Override
-		protected FluidVariant getBlankResource() {
-			return FluidVariant.blank();
-		}
-
-		@Override
-		protected FluidVariant getResource(ItemVariant currentVariant) {
-			if (fluid != Fluids.EMPTY) {
-				return FluidVariant.of(fluid);
+		protected FluidResource getResourceFrom(ItemResource accessResource, int index) {
+			if (accessResource.getItem() instanceof CellItem cell && cell.fluid != Fluids.EMPTY) {
+				return FluidResource.of(cell.fluid);
 			}
-			return FluidVariant.of(Fluids.EMPTY);
+			return FluidResource.EMPTY;
 		}
 
 		@Override
-		protected long getAmount(ItemVariant currentVariant) {
-			return fluid == Fluids.EMPTY ? 0 : FluidConstants.BUCKET;
+		protected int getAmountFrom(ItemResource accessResource, int index) {
+			return getResourceFrom(accessResource, index).isEmpty() ? 0 : FluidType.BUCKET_VOLUME;
 		}
 
 		@Override
-		protected long getCapacity(FluidVariant variant) {
-			return FluidConstants.BUCKET;
+		public boolean isValid(int index, FluidResource resource) {
+			return TRContent.Cells.getCellByFluid(resource.getFluid()) != TRContent.Cells.EMPTY;
 		}
 
 		@Override
-		protected ItemVariant getUpdatedVariant(ItemVariant currentVariant, FluidVariant newResource, long newAmount) {
-			if (newAmount != 0 && newAmount != FluidConstants.BUCKET) {
-				throw new IllegalArgumentException("Only amounts of 0 and 1 bucket are supported! This is a bug!");
+		protected @Nullable ItemResource update(ItemResource accessResource, int index, FluidResource newResource, int newAmount) {
+			// Only amounts of 0 and 1 bucket are supported: anything else can't be done
+			if (newAmount == 0) {
+				return ItemResource.of(TRContent.Cells.EMPTY.asItem());
+			} else if (newAmount == FluidType.BUCKET_VOLUME && isValid(index, newResource)) {
+				return ItemResource.of(TRContent.Cells.getCellByFluid(newResource.getFluid()).asItem());
 			}
-			if (newResource.isBlank() || newAmount == 0) {
-				return ItemVariant.of(TRContent.Cells.EMPTY.asItem());
-			} else {
-				return ItemVariant.of(TRContent.Cells.getCellByFluid(newResource.getFluid()).asItem());
-			}
+			return ItemResource.EMPTY;
 		}
 
 		@Override
-		public long insert(FluidVariant insertedResource, long maxAmount, TransactionContext transaction) {
-			if (isResourceBlank() && maxAmount >= FluidConstants.BUCKET) {
-				return super.insert(insertedResource, FluidConstants.BUCKET, transaction);
-			} else {
-				return 0;
-			}
-		}
-
-		@Override
-		public long extract(FluidVariant extractedResource, long maxAmount, TransactionContext transaction) {
-			if (!isResourceBlank() && maxAmount >= FluidConstants.BUCKET) {
-				return super.extract(extractedResource, FluidConstants.BUCKET, transaction);
-			} else {
-				return 0;
-			}
+		protected int getCapacity(int index, FluidResource resource) {
+			return FluidType.BUCKET_VOLUME;
 		}
 	}
 }

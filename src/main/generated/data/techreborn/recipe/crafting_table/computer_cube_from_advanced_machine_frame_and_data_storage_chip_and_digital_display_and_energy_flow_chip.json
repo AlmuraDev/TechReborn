@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:energy_flow_chip",
+    "F": "techreborn:advanced_machine_frame",
+    "M": "techreborn:digital_display",
+    "O": "techreborn:data_storage_chip"
+  },
+  "pattern": [
+    "OMC",
+    "MFM",
+    "CMO"
+  ],
+  "result": {
+    "id": "techreborn:computer_cube"
+  }
+}

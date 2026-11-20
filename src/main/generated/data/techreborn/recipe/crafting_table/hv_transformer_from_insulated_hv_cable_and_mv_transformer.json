@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "H": "techreborn:insulated_hv_cable",
+    "M": "techreborn:mv_transformer"
+  },
+  "pattern": [
+    "H",
+    "M",
+    "H"
+  ],
+  "result": {
+    "id": "techreborn:hv_transformer"
+  }
+}

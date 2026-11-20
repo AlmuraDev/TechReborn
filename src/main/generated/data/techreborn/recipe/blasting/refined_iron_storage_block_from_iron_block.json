@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 750,
+  "experience": 4.5,
+  "ingredient": "minecraft:iron_block",
+  "result": {
+    "id": "techreborn:refined_iron_storage_block"
+  }
+}

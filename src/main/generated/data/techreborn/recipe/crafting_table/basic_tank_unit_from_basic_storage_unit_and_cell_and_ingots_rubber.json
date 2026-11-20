@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "techreborn:basic_storage_unit",
+    "C": "techreborn:cell",
+    "R": "#c:ingots/rubber"
+  },
+  "pattern": [
+    " C ",
+    "RBR",
+    " C "
+  ],
+  "result": {
+    "id": "techreborn:basic_tank_unit"
+  }
+}

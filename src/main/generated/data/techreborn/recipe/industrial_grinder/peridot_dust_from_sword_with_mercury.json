@@ -1,0 +1,29 @@
+{
+  "type": "techreborn:industrial_grinder",
+  "fluid": {
+    "amount": {
+      "value": 40500
+    },
+    "fluid": {
+      "fluid": "techreborn:mercury"
+    }
+  },
+  "ingredients": [
+    {
+      "ingredient": "techreborn:peridot_sword"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "techreborn:peridot_dust"
+    },
+    {
+      "id": "techreborn:peridot_small_dust"
+    },
+    {
+      "id": "techreborn:saw_small_dust"
+    }
+  ],
+  "power": 128,
+  "time": 140
+}

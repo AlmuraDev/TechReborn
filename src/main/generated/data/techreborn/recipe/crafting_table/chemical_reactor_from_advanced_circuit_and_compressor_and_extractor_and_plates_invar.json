@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:advanced_circuit",
+    "E": "techreborn:extractor",
+    "I": "#c:plates/invar",
+    "P": "techreborn:compressor"
+  },
+  "pattern": [
+    "IEI",
+    "CPC",
+    "IEI"
+  ],
+  "result": {
+    "id": "techreborn:chemical_reactor"
+  }
+}

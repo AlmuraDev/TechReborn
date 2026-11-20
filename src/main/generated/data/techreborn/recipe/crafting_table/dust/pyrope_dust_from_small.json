@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:pyrope_small_dust",
+    "techreborn:pyrope_small_dust",
+    "techreborn:pyrope_small_dust",
+    "techreborn:pyrope_small_dust"
+  ],
+  "result": {
+    "id": "techreborn:pyrope_dust"
+  }
+}

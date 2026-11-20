@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:quartz_small_dust",
+    "techreborn:quartz_small_dust",
+    "techreborn:quartz_small_dust",
+    "techreborn:quartz_small_dust"
+  ],
+  "result": {
+    "id": "techreborn:quartz_dust"
+  }
+}

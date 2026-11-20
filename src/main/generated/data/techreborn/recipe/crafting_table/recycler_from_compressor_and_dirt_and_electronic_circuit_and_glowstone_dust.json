@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:compressor",
+    "D": "minecraft:dirt",
+    "E": "techreborn:electronic_circuit",
+    "G": "minecraft:glowstone_dust"
+  },
+  "pattern": [
+    " E ",
+    "DCD",
+    "GDG"
+  ],
+  "result": {
+    "id": "techreborn:recycler"
+  }
+}

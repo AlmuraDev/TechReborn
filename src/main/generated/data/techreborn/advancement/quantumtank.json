@@ -1,0 +1,31 @@
+{
+  "parent": "techreborn:industrialmachineblock",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:quantum_tank_unit"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.quantumtank.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "techreborn:quantum_tank_unit"
+    },
+    "title": {
+      "translate": "advancements.techreborn.quantumtank"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "T": "#c:ingots/tin",
+    "W": {
+      "neoforge:ingredient_type": "reborncore:fluid_container",
+      "fluid": "minecraft:water"
+    }
+  },
+  "pattern": [
+    " T ",
+    "TWT",
+    " T "
+  ],
+  "result": {
+    "count": 2,
+    "id": "techreborn:water_coolant_cell_10k"
+  }
+}

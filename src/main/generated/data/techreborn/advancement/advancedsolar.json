@@ -1,0 +1,30 @@
+{
+  "parent": "techreborn:basicsolar",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:advanced_solar_panel"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.advancedsolar.desc"
+    },
+    "icon": {
+      "id": "techreborn:advanced_solar_panel"
+    },
+    "title": {
+      "translate": "advancements.techreborn.advancedsolar"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

@@ -24,7 +24,9 @@
 
 package techreborn.client;
 
-import net.minecraft.client.gui.screens.MenuScreens;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import techreborn.blockentity.GuiType;
 import techreborn.blockentity.generator.PlasmaGeneratorBlockEntity;
@@ -62,6 +64,9 @@ import java.util.Objects;
 
 @SuppressWarnings("unused")
 public record ClientGuiType<T extends BlockEntity>(GuiType<T> guiType, GuiFactory<T> guiFactory) {
+	// Before the types below, which add themselves
+	private static final List<ClientGuiType<?>> TYPES = new ArrayList<>();
+
 	public static final ClientGuiType<AdjustableSUBlockEntity> AESU = register(GuiType.AESU, GuiAESU::new);
 	public static final ClientGuiType<IronAlloyFurnaceBlockEntity> ALLOY_FURNACE = register(GuiType.ALLOY_FURNACE, GuiAlloyFurnace::new);
 	public static final ClientGuiType<AlloySmelterBlockEntity> ALLOY_SMELTER = register(GuiType.ALLOY_SMELTER, GuiAlloySmelter::new);
@@ -123,6 +128,13 @@ public record ClientGuiType<T extends BlockEntity>(GuiType<T> guiType, GuiFactor
 		this.guiType = Objects.requireNonNull(guiType);
 		this.guiFactory = Objects.requireNonNull(guiFactory);
 
-		MenuScreens.register(guiType.getScreenHandlerType(), guiFactory());
+		TYPES.add(this);
+	}
+
+	// NeoForge's menu screen event (MenuScreens.register upstream, which is private on NeoForge)
+	public static void registerScreens(RegisterMenuScreensEvent event) {
+		for (ClientGuiType<?> type : TYPES) {
+			event.register(type.guiType().getScreenHandlerType(), type.guiFactory());
+		}
 	}
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "#c:plates/aluminum",
+    "C": "techreborn:advanced_circuit",
+    "D": "minecraft:black_dye",
+    "G": "minecraft:glass_pane"
+  },
+  "pattern": [
+    "ADA",
+    "DGD",
+    "ACA"
+  ],
+  "result": {
+    "id": "techreborn:digital_display"
+  }
+}

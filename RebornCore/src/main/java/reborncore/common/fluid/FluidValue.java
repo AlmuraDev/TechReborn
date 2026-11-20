@@ -30,16 +30,23 @@ import com.google.gson.JsonSyntaxException;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
-import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.GsonHelper;
 import reborncore.common.util.FluidTextHelper;
 
+/**
+ * An amount of fluid in droplets, Fabric's unit (81 droplets in a millibucket), as upstream stores it in recipes and
+ * block entities. NeoForge's fluid handlers count millibuckets: convert with {@link #toMillibuckets()} and
+ * {@link #fromMillibuckets}.
+ */
 public record FluidValue(long rawValue) {
+	public static final long DROPLETS_PER_MILLIBUCKET = 81;
+	public static final long DROPLETS_PER_BUCKET = 1000 * DROPLETS_PER_MILLIBUCKET;
+
 	public static final FluidValue EMPTY = new FluidValue(0);
-	public static final FluidValue BUCKET_QUARTER = new FluidValue(FluidConstants.BUCKET / 4);
-	public static final FluidValue BUCKET = new FluidValue(FluidConstants.BUCKET);
+	public static final FluidValue BUCKET_QUARTER = new FluidValue(DROPLETS_PER_BUCKET / 4);
+	public static final FluidValue BUCKET = new FluidValue(DROPLETS_PER_BUCKET);
 
 	public static final Codec<FluidValue> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 		Codec.LONG.fieldOf("value").forGetter(FluidValue::getRawValue)
@@ -50,7 +57,14 @@ public record FluidValue(long rawValue) {
 	);
 
 	public static FluidValue fromMillibuckets(long millibuckets) {
-		return new FluidValue(millibuckets * 81);
+		return new FluidValue(millibuckets * DROPLETS_PER_MILLIBUCKET);
+	}
+
+	/**
+	 * @return The amount in whole millibuckets (rounded down), NeoForge's unit.
+	 */
+	public int toMillibuckets() {
+		return (int) Math.min(Integer.MAX_VALUE, rawValue / DROPLETS_PER_MILLIBUCKET);
 	}
 
 	public FluidValue multiply(long value) {

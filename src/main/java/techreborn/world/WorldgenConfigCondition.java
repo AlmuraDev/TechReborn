@@ -24,28 +24,28 @@
 
 package techreborn.world;
 
+import com.mojang.serialization.MapCodec;
+import net.neoforged.neoforge.common.conditions.ICondition;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
-import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
-import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.RegistryOps;
 import reborncore.common.config.ConfigValue;
 import techreborn.config.TechRebornConfig;
 
-public record WorldgenConfigCondition(String config) implements ResourceCondition {
+/**
+ * A world generation option of the Tech Reborn config: JSON condition {@code techreborn:worldgen_config} with a "config" name.
+ */
+public record WorldgenConfigCondition(String config) implements ICondition {
 	private static final Map<String, ConfigValue<Boolean>> CONFIG_VALUES = createConfigValues();
-	public static final ResourceConditionType<WorldgenConfigCondition> TYPE = ResourceConditionType.create(
-		Identifier.fromNamespaceAndPath("techreborn", "worldgen_config"),
-		Codec.STRING.validate(config -> CONFIG_VALUES.containsKey(config)
+	public static final Identifier ID = Identifier.fromNamespaceAndPath("techreborn", "worldgen_config");
+	public static final MapCodec<WorldgenConfigCondition> CODEC = Codec.STRING.validate(config -> CONFIG_VALUES.containsKey(config)
 			? DataResult.success(config)
 			: DataResult.error(() -> "Unknown world generation config: " + config))
-			.fieldOf("config").xmap(WorldgenConfigCondition::new, WorldgenConfigCondition::config)
-	);
+			.fieldOf("config").xmap(WorldgenConfigCondition::new, WorldgenConfigCondition::config);
 
 	private static Map<String, ConfigValue<Boolean>> createConfigValues() {
 		Map<String, ConfigValue<Boolean>> values = new HashMap<>();
@@ -59,12 +59,12 @@ public record WorldgenConfigCondition(String config) implements ResourceConditio
 	}
 
 	@Override
-	public ResourceConditionType<?> getType() {
-		return TYPE;
+	public MapCodec<? extends ICondition> codec() {
+		return CODEC;
 	}
 
 	@Override
-	public boolean test(RegistryOps.RegistryInfoLookup registryInfo) {
+	public boolean test(IContext context) {
 		return CONFIG_VALUES.get(config).get();
 	}
 }

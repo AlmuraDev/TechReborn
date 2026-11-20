@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "techreborn:advanced_circuit",
+    "C": "techreborn:carbon_plate",
+    "E": "techreborn:energy_crystal"
+  },
+  "pattern": [
+    "C C",
+    "CEC",
+    "CAC"
+  ],
+  "result": {
+    "id": "techreborn:nano_chestplate"
+  }
+}

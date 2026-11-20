@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_methane_cell": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:methane_cell"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:extractor/cell_from_methane_cell"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_methane_cell",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:extractor/cell_from_methane_cell"
+    ]
+  },
+  "sends_telemetry_event": true
+}

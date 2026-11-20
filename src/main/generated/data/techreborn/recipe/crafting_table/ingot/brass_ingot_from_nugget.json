@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:brass_nugget",
+    "techreborn:brass_nugget",
+    "techreborn:brass_nugget",
+    "techreborn:brass_nugget",
+    "techreborn:brass_nugget",
+    "techreborn:brass_nugget",
+    "techreborn:brass_nugget",
+    "techreborn:brass_nugget",
+    "techreborn:brass_nugget"
+  ],
+  "result": {
+    "id": "techreborn:brass_ingot"
+  }
+}

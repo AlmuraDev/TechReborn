@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "reinforced_glass",
+  "key": {
+    "A": "#c:plates/lead",
+    "G": "minecraft:glass"
+  },
+  "pattern": [
+    "GAG",
+    "GGG",
+    "GAG"
+  ],
+  "result": {
+    "count": 7,
+    "id": "techreborn:reinforced_glass"
+  }
+}

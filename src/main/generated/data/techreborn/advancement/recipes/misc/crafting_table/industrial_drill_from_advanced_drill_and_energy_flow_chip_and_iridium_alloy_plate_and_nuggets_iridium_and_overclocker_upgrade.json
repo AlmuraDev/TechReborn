@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_iridium_alloy_plate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:iridium_alloy_plate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/industrial_drill_from_advanced_drill_and_energy_flow_chip_and_iridium_alloy_plate_and_nuggets_iridium_and_overclocker_upgrade"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_iridium_alloy_plate"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/industrial_drill_from_advanced_drill_and_energy_flow_chip_and_iridium_alloy_plate_and_nuggets_iridium_and_overclocker_upgrade"
+    ]
+  }
+}

@@ -155,6 +155,12 @@ public abstract class MultiblockBlockEntityBase extends IMultiblockPart implemen
 		detachSelf(true);
 	}
 
+	// NeoForge's chunk unload hook, on both sides (Fabric's block entity unload events upstream)
+	@Override
+	public void onChunkUnloaded() {
+		onUnload();
+	}
+
 	/**
 	 * <p>
 	 *  This is called when a block is being marked as valid by the chunk, but

@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_tag_c_ores_peridot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ores/peridot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:industrial_grinder/peridot_gem_from_peridot_ore_with_water"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_tag_c_ores_peridot",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:industrial_grinder/peridot_gem_from_peridot_ore_with_water"
+    ]
+  },
+  "sends_telemetry_event": true
+}

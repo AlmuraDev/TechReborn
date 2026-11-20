@@ -1,0 +1,30 @@
+{
+  "parent": "techreborn:recycler",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:scrapboxinator"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.scrapboxinator.desc"
+    },
+    "icon": {
+      "id": "techreborn:scrapboxinator"
+    },
+    "title": {
+      "translate": "advancements.techreborn.scrapboxinator"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

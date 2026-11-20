@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tag_c_dusts_coal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:dusts/coal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/gunpowder_from_dusts_coal_and_2x_dusts_saltpeter_and_dusts_sulfur"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tag_c_dusts_coal"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/gunpowder_from_dusts_coal_and_2x_dusts_saltpeter_and_dusts_sulfur"
+    ]
+  }
+}

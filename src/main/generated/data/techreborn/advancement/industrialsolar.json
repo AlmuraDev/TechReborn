@@ -1,0 +1,31 @@
+{
+  "parent": "techreborn:advancedsolar",
+  "criteria": {
+    "crit_0": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "techreborn:industrial_solar_panel"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.techreborn.industrialsolar.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "techreborn:industrial_solar_panel"
+    },
+    "title": {
+      "translate": "advancements.techreborn.industrialsolar"
+    }
+  },
+  "requirements": [
+    [
+      "crit_0"
+    ]
+  ]
+}

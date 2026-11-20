@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.5,
+  "ingredient": "#c:dusts/bronze",
+  "result": {
+    "id": "techreborn:bronze_ingot"
+  }
+}

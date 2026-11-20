@@ -24,7 +24,9 @@
 
 package techreborn.blockentity.cable;
 
-import net.fabricmc.fabric.api.lookup.v1.block.BlockApiCache;
+import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -89,7 +91,7 @@ public class CableBlockEntity extends BlockEntity
 	 * Adjacent caches, used to quickly query adjacent cable block entities.
 	 */
 	@SuppressWarnings("unchecked")
-	private final BlockApiCache<EnergyStorage, Direction>[] adjacentCaches = new BlockApiCache[6];
+	private final AdjacentCache[] adjacentCaches = new AdjacentCache[6];
 	/**
 	 * Bitmask to prevent input or output into/from the cable when the cable already transferred in the target direction.
 	 * This prevents double transfer rates, and back and forth between two cables.
@@ -156,9 +158,9 @@ public class CableBlockEntity extends BlockEntity
 		energyContainer.amount = energy;
 	}
 
-	private BlockApiCache<EnergyStorage, Direction> getAdjacentCache(Direction direction) {
+	private AdjacentCache getAdjacentCache(Direction direction) {
 		if (adjacentCaches[direction.get3DDataValue()] == null) {
-			adjacentCaches[direction.get3DDataValue()] = BlockApiCache.create(EnergyStorage.SIDED, (ServerLevel) level, worldPosition.relative(direction));
+			adjacentCaches[direction.get3DDataValue()] = new AdjacentCache(BlockCapabilityCache.create(Capabilities.Energy.BLOCK, (ServerLevel) level, worldPosition.relative(direction), direction.getOpposite()));
 		}
 		return adjacentCaches[direction.get3DDataValue()];
 	}
@@ -182,14 +184,14 @@ public class CableBlockEntity extends BlockEntity
 			for (Direction direction : Direction.values()) {
 				boolean foundSomething = false;
 
-				BlockApiCache<EnergyStorage, Direction> adjCache = getAdjacentCache(direction);
+				AdjacentCache adjCache = getAdjacentCache(direction);
 
 				if (adjCache.getBlockEntity() instanceof CableBlockEntity adjCable) {
 					if (adjCable.getCableType().getTransferRate() == getCableType().getTransferRate()) {
 						// Make sure cables are not used as regular targets.
 						foundSomething = true;
 					}
-				} else if (adjCache.find(direction.getOpposite()) != null) {
+				} else if (adjCache.find() != null) {
 					foundSomething = true;
 					targets.add(new CableTarget(direction, adjCache));
 				}
@@ -293,16 +295,32 @@ public class CableBlockEntity extends BlockEntity
 		return new ItemStack(getCableType().block);
 	}
 
-	@Override
+	// The cover, for rendering (Fabric's block entity render data upstream)
 	public @Nullable BlockState getRenderData() {
 		return cover;
 	}
 
-	private record CableTarget(Direction directionTo, BlockApiCache<EnergyStorage, Direction> cache) {
+	private record CableTarget(Direction directionTo, AdjacentCache cache) {
 
 		@Nullable
 		EnergyStorage find() {
-			return cache.find(directionTo.getOpposite());
+			return cache.find();
+		}
+	}
+
+	/**
+	 * The energy of the block next to the cable, seen from the cable's side (Fabric's BlockApiCache upstream).
+	 */
+	private record AdjacentCache(BlockCapabilityCache<EnergyHandler, @Nullable Direction> cache) {
+		@Nullable
+		EnergyStorage find() {
+			EnergyHandler handler = cache.getCapability();
+			return handler == null ? null : EnergyStorage.of(handler);
+		}
+
+		@Nullable
+		BlockEntity getBlockEntity() {
+			return cache.level().getBlockEntity(cache.pos());
 		}
 	}
 }

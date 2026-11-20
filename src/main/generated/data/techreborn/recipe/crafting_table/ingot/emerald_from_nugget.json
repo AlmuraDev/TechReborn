@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "techreborn:emerald_nugget",
+    "techreborn:emerald_nugget",
+    "techreborn:emerald_nugget",
+    "techreborn:emerald_nugget",
+    "techreborn:emerald_nugget",
+    "techreborn:emerald_nugget",
+    "techreborn:emerald_nugget",
+    "techreborn:emerald_nugget",
+    "techreborn:emerald_nugget"
+  ],
+  "result": {
+    "id": "minecraft:emerald"
+  }
+}

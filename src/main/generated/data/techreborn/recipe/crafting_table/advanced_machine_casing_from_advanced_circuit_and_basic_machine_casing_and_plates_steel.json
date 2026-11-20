@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "advanced_machine_casing",
+  "key": {
+    "A": "techreborn:basic_machine_casing",
+    "C": "techreborn:advanced_circuit",
+    "R": "#c:plates/steel"
+  },
+  "pattern": [
+    "RRR",
+    "CAC",
+    "RRR"
+  ],
+  "result": {
+    "id": "techreborn:advanced_machine_casing"
+  }
+}

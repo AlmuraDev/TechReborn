@@ -26,14 +26,6 @@ package reborncore.common.fluid.container;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient;
-import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer;
-import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
-import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
-import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
-import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
-import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
-import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -49,13 +41,22 @@ import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.PlacementInfo;
 import net.minecraft.world.level.material.Fluid;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.crafting.ICustomIngredient;
+import net.neoforged.neoforge.common.crafting.IngredientType;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import java.util.stream.Stream;
 
-public record FluidContainerIngredient(Holder<Fluid> fluid, long amountMb) implements CustomIngredient {
-	public static final CustomIngredientSerializer<FluidContainerIngredient> SERIALIZER = new Serializer();
-
-	private static final long DROPLETS_PER_MB = FluidConstants.BUCKET / 1000;
+/**
+ * A fluid container (bucket, cell...) holding at least an amount of a fluid. JSON type {@code reborncore:fluid_container}.
+ */
+public record FluidContainerIngredient(Holder<Fluid> fluid, long amountMb) implements ICustomIngredient {
+	public static final Identifier ID = Identifier.fromNamespaceAndPath("reborncore", "fluid_container");
+	public static final IngredientType<FluidContainerIngredient> TYPE = new IngredientType<>(Serializer.CODEC, Serializer.STREAM_CODEC);
 
 	public Holder<Fluid> getFluid() {
 		return fluid;
@@ -65,9 +66,6 @@ public record FluidContainerIngredient(Holder<Fluid> fluid, long amountMb) imple
 		return amountMb;
 	}
 
-	private long getAmountDroplets() {
-		return amountMb * DROPLETS_PER_MB;
-	}
 
 	/**
 	 * Tests whether the given stack can provide the required fluid amount.
@@ -78,25 +76,28 @@ public record FluidContainerIngredient(Holder<Fluid> fluid, long amountMb) imple
 	@Override
 	public boolean test(ItemStack stack) {
 		if (stack.isEmpty()) return false;
-		return canExtractFluid(ContainerItemContext.withConstant(stack));
+		return canExtractFluid(ItemAccess.forStack(stack.copy()));
 	}
 
 	@Override
 	public Stream<Holder<Item>> items() {
 		return BuiltInRegistries.ITEM.stream()
-			.filter(item -> canExtractFluid(ContainerItemContext.withConstant(new ItemStack(item))))
+			.map(ItemStack::new)
+			.filter(stack -> !stack.isEmpty() && canExtractFluid(ItemAccess.forStack(stack)))
+			.map(ItemStack::getItem)
 			.map(Item::builtInRegistryHolder);
 	}
 
-	private boolean canExtractFluid(ContainerItemContext context) {
-		Storage<FluidVariant> fluidStorage = context.find(FluidStorage.ITEM);
+	private boolean canExtractFluid(ItemAccess access) {
+		ResourceHandler<FluidResource> fluidStorage = access.getCapability(Capabilities.Fluid.ITEM);
 		if (fluidStorage == null) return false;
 
-		FluidVariant target = FluidVariant.of(fluid.value());
-		long required = getAmountDroplets();
+		FluidResource target = FluidResource.of(fluid.value());
+		if (target.isEmpty()) return false;
+		int required = (int) Math.min(Integer.MAX_VALUE, amountMb);
 
-		// Simulate extraction to verify the container actually supports it
-		try (Transaction tx = Transaction.openOuter()) {
+		// Simulate extraction to verify the container actually supports it, inside any transfer that is going on
+		try (Transaction tx = Transaction.open(Transaction.getCurrentOpenedTransaction())) {
 			long extracted = fluidStorage.extract(target, required, tx);
 			// Transaction is never committed, so nothing is actually modified
 			return extracted >= required;
@@ -104,13 +105,13 @@ public record FluidContainerIngredient(Holder<Fluid> fluid, long amountMb) imple
 	}
 
 	@Override
-	public boolean requiresTesting() {
-		return true;
+	public boolean isSimple() {
+		return false;
 	}
 
 	@Override
-	public CustomIngredientSerializer<?> getSerializer() {
-		return SERIALIZER;
+	public IngredientType<?> getType() {
+		return TYPE;
 	}
 
 	/**
@@ -150,9 +151,7 @@ public record FluidContainerIngredient(Holder<Fluid> fluid, long amountMb) imple
 		}
 	}
 
-	private static class Serializer implements CustomIngredientSerializer<FluidContainerIngredient> {
-		private static final Identifier ID = Identifier.fromNamespaceAndPath("reborncore", "fluid_container");
-
+	private static class Serializer {
 		private static final MapCodec<FluidContainerIngredient> CODEC = RecordCodecBuilder.mapCodec(instance ->
 			instance.group(
 				BuiltInRegistries.FLUID.holderByNameCodec().fieldOf("fluid").forGetter(FluidContainerIngredient::getFluid),
@@ -165,20 +164,5 @@ public record FluidContainerIngredient(Holder<Fluid> fluid, long amountMb) imple
 			ByteBufCodecs.VAR_LONG, FluidContainerIngredient::getAmountMb,
 			FluidContainerIngredient::new
 		);
-
-		@Override
-		public Identifier getIdentifier() {
-			return ID;
-		}
-
-		@Override
-		public MapCodec<FluidContainerIngredient> getCodec() {
-			return CODEC;
-		}
-
-		@Override
-		public StreamCodec<RegistryFriendlyByteBuf, FluidContainerIngredient> getStreamCodec() {
-			return STREAM_CODEC;
-		}
 	}
 }

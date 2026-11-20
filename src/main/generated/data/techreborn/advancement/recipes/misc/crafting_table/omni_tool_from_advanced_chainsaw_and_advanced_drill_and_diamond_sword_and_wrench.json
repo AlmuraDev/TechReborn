@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_advanced_drill": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:advanced_drill"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/omni_tool_from_advanced_chainsaw_and_advanced_drill_and_diamond_sword_and_wrench"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_advanced_drill"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/omni_tool_from_advanced_chainsaw_and_advanced_drill_and_diamond_sword_and_wrench"
+    ]
+  }
+}

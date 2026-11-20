@@ -24,7 +24,7 @@
 
 package techreborn.blocks.misc;
 
-import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -69,7 +69,6 @@ public class BlockRubberLog extends RotatedPillarBlock {
 	public BlockRubberLog(String name) {
 		super(TRBlockSettings.rubberLog(name));
 		this.registerDefaultState(this.defaultBlockState().setValue(SAP_SIDE, Direction.NORTH).setValue(HAS_SAP, false).setValue(SHOULD_SAP, true).setValue(AXIS, Direction.Axis.Y));
-		FlammableBlockRegistry.getDefaultInstance().add(this, 5, 5);
 	}
 
 	@Override
@@ -148,5 +147,16 @@ public class BlockRubberLog extends RotatedPillarBlock {
 			}
 		}
 		return InteractionResult.PASS;
+	}
+
+	// Burns like vanilla wood (Fabric's FlammableBlockRegistry upstream)
+	@Override
+	public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+		return 5;
+	}
+
+	@Override
+	public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+		return 5;
 	}
 }

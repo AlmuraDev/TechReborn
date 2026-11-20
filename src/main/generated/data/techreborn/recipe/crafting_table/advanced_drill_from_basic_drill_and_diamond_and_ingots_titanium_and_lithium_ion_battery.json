@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "techreborn:lithium_ion_battery",
+    "D": "minecraft:diamond",
+    "S": "techreborn:basic_drill",
+    "T": "#c:ingots/titanium"
+  },
+  "pattern": [
+    " D ",
+    "DBD",
+    "TST"
+  ],
+  "result": {
+    "id": "techreborn:advanced_drill"
+  }
+}

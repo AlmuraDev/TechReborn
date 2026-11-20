@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "I": "minecraft:gold_ingot"
+  },
+  "pattern": [
+    "III"
+  ],
+  "result": {
+    "count": 12,
+    "id": "techreborn:gold_cable"
+  }
+}

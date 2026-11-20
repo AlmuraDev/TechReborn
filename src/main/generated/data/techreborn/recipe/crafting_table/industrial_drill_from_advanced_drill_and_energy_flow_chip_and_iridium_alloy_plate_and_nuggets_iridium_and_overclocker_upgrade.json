@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "techreborn:advanced_drill",
+    "C": "techreborn:energy_flow_chip",
+    "I": "techreborn:iridium_alloy_plate",
+    "N": "#c:nuggets/iridium",
+    "O": "techreborn:overclocker_upgrade"
+  },
+  "pattern": [
+    " I ",
+    "NCN",
+    "OAO"
+  ],
+  "result": {
+    "id": "techreborn:industrial_drill"
+  }
+}

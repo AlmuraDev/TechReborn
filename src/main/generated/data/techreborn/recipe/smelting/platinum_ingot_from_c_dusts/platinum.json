@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.5,
+  "ingredient": "#c:dusts/platinum",
+  "result": {
+    "id": "techreborn:platinum_ingot"
+  }
+}

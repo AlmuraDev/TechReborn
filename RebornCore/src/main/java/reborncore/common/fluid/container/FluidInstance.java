@@ -26,45 +26,61 @@ package reborncore.common.fluid.container;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import reborncore.common.fluid.FluidValue;
 
-public record FluidInstance(FluidVariant fluidVariant, FluidValue amount) {
+/**
+ * A fluid and an amount in droplets. The resource is a NeoForge {@link FluidResource} (Fabric's FluidVariant upstream).
+ */
+public record FluidInstance(FluidResource resource, FluidValue amount) {
+	/**
+	 * Fabric's FluidVariant JSON ({"fluid": id, "components": {...}}), so upstream's recipes and saved tanks still load.
+	 */
+	public static final Codec<FluidResource> RESOURCE_CODEC = RecordCodecBuilder.create(instance -> instance.group(
+		BuiltInRegistries.FLUID.holderByNameCodec().fieldOf("fluid").forGetter(FluidResource::typeHolder),
+		DataComponentPatch.CODEC.optionalFieldOf("components", DataComponentPatch.EMPTY).forGetter(FluidResource::getComponentsPatch)
+	).apply(instance, FluidResource::of));
+
 	public static final FluidInstance EMPTY = new FluidInstance(Fluids.EMPTY, FluidValue.EMPTY);
 
 	public static final Codec<FluidInstance> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-		FluidVariant.CODEC.fieldOf("fluid").forGetter(FluidInstance::fluidVariant),
+		RESOURCE_CODEC.fieldOf("fluid").forGetter(FluidInstance::resource),
 		FluidValue.CODEC.fieldOf("amount").forGetter(FluidInstance::getAmount)
 	).apply(instance, FluidInstance::new));
 	public static final StreamCodec<RegistryFriendlyByteBuf, FluidInstance> PACKET_CODEC = StreamCodec.composite(
-		FluidVariant.PACKET_CODEC, FluidInstance::fluidVariant,
+		FluidResource.STREAM_CODEC, FluidInstance::resource,
 		FluidValue.PACKET_CODEC, FluidInstance::getAmount,
 		FluidInstance::new
 	);
 
 	public FluidInstance(Fluid fluid) {
-		this(FluidVariant.of(fluid), FluidValue.EMPTY);
+		this(FluidResource.of(fluid), FluidValue.EMPTY);
 	}
 
 	public FluidInstance(Fluid fluid, FluidValue fluidValue) {
-		this(FluidVariant.of(fluid), fluidValue);
+		this(FluidResource.of(fluid), fluidValue);
 	}
 
 	public FluidInstance() {
 		this(Fluids.EMPTY);
 	}
 
-	public FluidVariant fluidVariant() {
-		if (isEmpty()) return FluidVariant.blank();
-		return fluidVariant;
+	/**
+	 * @return The fluid, or {@link FluidResource#EMPTY} when there is no fluid or no amount.
+	 */
+	public FluidResource resource() {
+		if (isEmpty()) return FluidResource.EMPTY;
+		return resource;
 	}
 
 	public Fluid fluid() {
-		return fluidVariant.getFluid();
+		return resource.getFluid();
 	}
 
 	public FluidValue getAmount() {
@@ -76,15 +92,15 @@ public record FluidInstance(FluidVariant fluidVariant, FluidValue amount) {
 	}
 
 	public FluidInstance withAmount(FluidValue amount) {
-		return new FluidInstance(this.fluidVariant, amount);
+		return new FluidInstance(this.resource, amount);
 	}
 
 	public FluidInstance subtractAmount(FluidValue amount) {
-		return new FluidInstance(this.fluidVariant, this.amount.subtract(amount));
+		return new FluidInstance(this.resource, this.amount.subtract(amount));
 	}
 
 	public FluidInstance addAmount(FluidValue amount) {
-		return new FluidInstance(this.fluidVariant, this.amount.add(amount));
+		return new FluidInstance(this.resource, this.amount.add(amount));
 	}
 
 	public boolean isEmpty() {

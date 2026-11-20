@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:carbon_fiber",
+    "G": "minecraft:glass_pane",
+    "T": "techreborn:copper_cable"
+  },
+  "pattern": [
+    "GGG",
+    "TCT",
+    "GGG"
+  ],
+  "result": {
+    "id": "techreborn:lamp_incandescent"
+  }
+}

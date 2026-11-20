@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "techreborn:electronic_circuit",
+    "F": "techreborn:iron_furnace",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    " C ",
+    "RFR",
+    "   "
+  ],
+  "result": {
+    "id": "techreborn:electric_furnace"
+  }
+}

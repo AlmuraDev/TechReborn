@@ -52,7 +52,8 @@ import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.data.worldgen.biome.OverworldBiomes;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
-import net.fabricmc.fabric.impl.client.rendering.fluid.FluidRenderingRegistryImpl;
+import net.neoforged.neoforge.client.fluid.FluidTintSource;
+import reborncore.client.RebornFluidRenderManager;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.commons.lang3.tuple.Triple;
 import org.jspecify.annotations.Nullable;
@@ -136,8 +137,8 @@ public class ItemCellModel implements ItemModel {
 			Map<Fluid, Triple<List<BakedQuad>, Supplier<Vector3fc[]>, Integer>> bakedFluids = new IdentityHashMap<>();
 			Map<FluidModel.Unbaked, TextureAtlasSprite> spriteCache = new IdentityHashMap<>();
 
-			// Include vanilla fluids that are not in Fabric's registry
-			Map<Fluid, FluidModel.Unbaked> allFluidModels = new IdentityHashMap<>(FluidRenderingRegistryImpl.getUnbakedModels());
+			// Include vanilla fluids, which Reborn Core has no model of
+			Map<Fluid, FluidModel.Unbaked> allFluidModels = new IdentityHashMap<>(RebornFluidRenderManager.getUnbakedModels());
 			// BlockTintSources.water() returns -1 (white) without biome context,
 			// which leaves the grayscale water texture untinted. Use the standard
 			// overworld water color from OverworldBiomes instead.
@@ -151,7 +152,7 @@ public class ItemCellModel implements ItemModel {
 				new Material(Identifier.withDefaultNamespace("block/lava_still")),
 				new Material(Identifier.withDefaultNamespace("block/lava_flow")),
 				null,
-				null
+				(FluidTintSource) null
 			);
 			allFluidModels.putIfAbsent(Fluids.WATER, waterModel);
 			allFluidModels.putIfAbsent(Fluids.LAVA, lavaModel);
@@ -180,9 +181,9 @@ public class ItemCellModel implements ItemModel {
 			if (fluid == Fluids.EMPTY) {
 				return null;
 			}
-			FluidModel.Unbaked unbaked = FluidRenderingRegistryImpl.getUnbakedModels().get(fluid);
+			FluidModel.Unbaked unbaked = RebornFluidRenderManager.getUnbakedModels().get(fluid);
 			if (unbaked == null) {
-				// Vanilla fluids are not in Fabric's registry
+				// Vanilla fluids: Reborn Core has no model of them
 				if (fluid == Fluids.WATER) {
 					unbaked = new FluidModel.Unbaked(
 						new Material(Identifier.withDefaultNamespace("block/water_still")),
@@ -195,7 +196,7 @@ public class ItemCellModel implements ItemModel {
 						new Material(Identifier.withDefaultNamespace("block/lava_still")),
 						new Material(Identifier.withDefaultNamespace("block/lava_flow")),
 						null,
-						null
+						(FluidTintSource) null
 					);
 				} else {
 					return null;

@@ -1,0 +1,16 @@
+{
+  "type": "techreborn:grinder",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:potent_sulfur"
+    }
+  ],
+  "outputs": [
+    {
+      "count": 9,
+      "id": "techreborn:sulfur_dust"
+    }
+  ],
+  "power": 9,
+  "time": 200
+}

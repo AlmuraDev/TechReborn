@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "F": "techreborn:energy_flow_chip",
+    "I": "#c:ingots/iridium",
+    "O": "techreborn:lapotronic_orb",
+    "P": "techreborn:lithium_ion_batpack",
+    "S": "techreborn:superconductor"
+  },
+  "pattern": [
+    "FOF",
+    "SPS",
+    "FIF"
+  ],
+  "result": {
+    "id": "techreborn:lapotronic_orbpack"
+  }
+}

@@ -25,8 +25,8 @@
 package techreborn.client.keybindings;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.KeyMapping.Category;
 import net.minecraft.resources.Identifier;
@@ -42,14 +42,15 @@ public class KeyBindings {
 	public static KeyMapping suitNightVision;
 	public static KeyMapping quantumSuitSprint;
 
-	public static void registerKeys() {
-		suitNightVision = KeyMappingHelper.registerKeyMapping(
+	public static void registerKeys(RegisterKeyMappingsEvent event) {
+		event.registerCategory(CATEGORY);
+		event.register(suitNightVision =
 			new KeyMapping("key.techreborn.suitNightVision",
 				InputConstants.Type.KEYBOARD,
 				InputConstants.KEY_N,
 				CATEGORY));
 
-		quantumSuitSprint = KeyMappingHelper.registerKeyMapping(
+		event.register(quantumSuitSprint =
 			new KeyMapping("key.techreborn.quantumSuitSprint",
 				InputConstants.Type.KEYBOARD,
 				InputConstants.KEY_R,
@@ -57,10 +58,10 @@ public class KeyBindings {
 	}
 
 	public static void handleSuitNVToggle() {
-		ClientPlayNetworking.send(new SuitNightVisionPayload());
+		ClientPacketDistributor.sendToServer(new SuitNightVisionPayload());
 	}
 
 	public static void handleQuantumSuitSprintToggle() {
-		ClientPlayNetworking.send(new QuantumSuitSprintPayload());
+		ClientPacketDistributor.sendToServer(new QuantumSuitSprintPayload());
 	}
 }

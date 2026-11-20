@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_industrial_alloy_plate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "techreborn:industrial_alloy_plate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "techreborn:crafting_table/reactor_plating_from_advanced_alloy_plate_and_industrial_alloy_plate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_industrial_alloy_plate"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "techreborn:crafting_table/reactor_plating_from_advanced_alloy_plate_and_industrial_alloy_plate"
+    ]
+  }
+}

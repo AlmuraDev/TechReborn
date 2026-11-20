@@ -1,0 +1,18 @@
+{
+  "type": "techreborn:chemical_reactor",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:leather"
+    },
+    {
+      "ingredient": "techreborn:calcite_dust"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "minecraft:phantom_membrane"
+    }
+  ],
+  "power": 30,
+  "time": 300
+}
