@@ -28,7 +28,9 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
@@ -36,35 +38,43 @@ import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import reborncore.common.fluid.FluidValue;
 
 /**
- * A fluid and an amount in droplets. The resource is a NeoForge {@link FluidResource} (Fabric's FluidVariant upstream).
+ * A fluid (with data components) and an amount in droplets. The NeoForge {@link FluidResource} (Fabric's FluidVariant
+ * upstream) is only made when asked for: NeoForge can't make one while recipes load, before data components are bound.
  */
-public record FluidInstance(FluidResource resource, FluidValue amount) {
+public record FluidInstance(Fluid fluid, DataComponentPatch components, FluidValue amount) {
 	/**
 	 * Fabric's FluidVariant JSON ({"fluid": id, "components": {...}}), so upstream's recipes and saved tanks still load.
 	 */
-	public static final Codec<FluidResource> RESOURCE_CODEC = RecordCodecBuilder.create(instance -> instance.group(
-		BuiltInRegistries.FLUID.holderByNameCodec().fieldOf("fluid").forGetter(FluidResource::typeHolder),
-		DataComponentPatch.CODEC.optionalFieldOf("components", DataComponentPatch.EMPTY).forGetter(FluidResource::getComponentsPatch)
-	).apply(instance, FluidResource::of));
+	private record Variant(Fluid fluid, DataComponentPatch components) {
+		private static final Codec<Variant> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+			BuiltInRegistries.FLUID.byNameCodec().fieldOf("fluid").forGetter(Variant::fluid),
+			DataComponentPatch.CODEC.optionalFieldOf("components", DataComponentPatch.EMPTY).forGetter(Variant::components)
+		).apply(instance, Variant::new));
+	}
 
 	public static final FluidInstance EMPTY = new FluidInstance(Fluids.EMPTY, FluidValue.EMPTY);
 
 	public static final Codec<FluidInstance> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-		RESOURCE_CODEC.fieldOf("fluid").forGetter(FluidInstance::resource),
+		Variant.CODEC.fieldOf("fluid").forGetter(fluidInstance -> new Variant(fluidInstance.fluid, fluidInstance.components)),
 		FluidValue.CODEC.fieldOf("amount").forGetter(FluidInstance::getAmount)
-	).apply(instance, FluidInstance::new));
+	).apply(instance, (variant, amount) -> new FluidInstance(variant.fluid(), variant.components(), amount)));
 	public static final StreamCodec<RegistryFriendlyByteBuf, FluidInstance> PACKET_CODEC = StreamCodec.composite(
-		FluidResource.STREAM_CODEC, FluidInstance::resource,
+		ByteBufCodecs.registry(Registries.FLUID), FluidInstance::fluid,
+		DataComponentPatch.STREAM_CODEC, FluidInstance::components,
 		FluidValue.PACKET_CODEC, FluidInstance::getAmount,
 		FluidInstance::new
 	);
 
+	public FluidInstance(FluidResource resource, FluidValue amount) {
+		this(resource.getFluid(), resource.getComponentsPatch(), amount);
+	}
+
 	public FluidInstance(Fluid fluid) {
-		this(FluidResource.of(fluid), FluidValue.EMPTY);
+		this(fluid, FluidValue.EMPTY);
 	}
 
 	public FluidInstance(Fluid fluid, FluidValue fluidValue) {
-		this(FluidResource.of(fluid), fluidValue);
+		this(fluid, DataComponentPatch.EMPTY, fluidValue);
 	}
 
 	public FluidInstance() {
@@ -76,11 +86,7 @@ public record FluidInstance(FluidResource resource, FluidValue amount) {
 	 */
 	public FluidResource resource() {
 		if (isEmpty()) return FluidResource.EMPTY;
-		return resource;
-	}
-
-	public Fluid fluid() {
-		return resource.getFluid();
+		return FluidResource.of(fluid, components);
 	}
 
 	public FluidValue getAmount() {
@@ -92,15 +98,15 @@ public record FluidInstance(FluidResource resource, FluidValue amount) {
 	}
 
 	public FluidInstance withAmount(FluidValue amount) {
-		return new FluidInstance(this.resource, amount);
+		return new FluidInstance(this.fluid, this.components, amount);
 	}
 
 	public FluidInstance subtractAmount(FluidValue amount) {
-		return new FluidInstance(this.resource, this.amount.subtract(amount));
+		return new FluidInstance(this.fluid, this.components, this.amount.subtract(amount));
 	}
 
 	public FluidInstance addAmount(FluidValue amount) {
-		return new FluidInstance(this.resource, this.amount.add(amount));
+		return new FluidInstance(this.fluid, this.components, this.amount.add(amount));
 	}
 
 	public boolean isEmpty() {
@@ -108,6 +114,6 @@ public record FluidInstance(FluidResource resource, FluidValue amount) {
 	}
 
 	public boolean isEmptyFluid() {
-		return this.fluid() == Fluids.EMPTY;
+		return this.fluid == Fluids.EMPTY;
 	}
 }
