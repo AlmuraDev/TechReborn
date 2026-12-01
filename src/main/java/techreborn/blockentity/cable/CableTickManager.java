@@ -39,6 +39,10 @@ class CableTickManager {
 	private static final List<OfferedEnergyStorage> targetStorages = new ArrayList<>();
 	private static final Deque<CableBlockEntity> bfsQueue = new ArrayDeque<>();
 	private static long tickCounter = 0;
+	/**
+	 * Most energy moved through a single machine connection during the current network tick.
+	 */
+	private static long busiestConnection = 0;
 
 	static {
 		NeoForge.EVENT_BUS.addListener((ServerTickEvent.Pre event) -> tickCounter++);
@@ -73,9 +77,17 @@ class CableTickManager {
 			}
 
 			// Pull energy from storages.
-			networkAmount += dispatchTransfer(startingCable.getCableType(), EnergyStorage::extract, networkCapacity - networkAmount);
+			busiestConnection = 0;
+			long pulled = dispatchTransfer(startingCable.getCableType(), EnergyStorage::extract, networkCapacity - networkAmount, true);
+			networkAmount += pulled;
 			// Push energy into storages.
-			networkAmount -= dispatchTransfer(startingCable.getCableType(), EnergyStorage::insert, networkAmount);
+			long pushed = dispatchTransfer(startingCable.getCableType(), EnergyStorage::insert, networkAmount, false);
+			networkAmount -= pushed;
+
+			// Flow statistics for the cable GUI.
+			for (CableBlockEntity cable : cableList) {
+				cable.recordNetworkTick(pulled, pushed, busiestConnection, cableList.size(), targetStorages.size(), networkAmount, networkCapacity);
+			}
 
 			// Split energy evenly across cables.
 			int cableCount = cableList.size();
@@ -128,7 +140,7 @@ class CableTickManager {
 	/**
 	 * Perform a transfer operation across a list of targets.
 	 */
-	private static long dispatchTransfer(TRContent.Cables cableType, TransferOperation operation, long maxAmount) {
+	private static long dispatchTransfer(TRContent.Cables cableType, TransferOperation operation, long maxAmount, boolean pulling) {
 		// Build target list.
 		List<SortableStorage> sortedTargets = new ArrayList<>();
 		for (var storage : targetStorages) {
@@ -151,6 +163,8 @@ class CableTickManager {
 				long localTransferred = operation.transfer(target.storage.storage(), targetMaxAmount, transaction);
 				if (localTransferred > 0) {
 					transferredAmount += localTransferred;
+					target.storage.sourceCable().recordConnectionTransfer(localTransferred, pulling);
+					busiestConnection = Math.max(busiestConnection, localTransferred);
 					// Block duplicate operations.
 					target.storage.afterTransfer();
 				}

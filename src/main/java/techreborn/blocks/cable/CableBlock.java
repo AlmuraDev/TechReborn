@@ -28,6 +28,7 @@ import org.jspecify.annotations.Nullable;
 import reborncore.api.ToolManager;
 import reborncore.common.blocks.BlockWrenchEventHandler;
 import reborncore.common.util.WrenchUtils;
+import techreborn.blockentity.GuiType;
 import techreborn.api.events.CableElectrocutionEvent;
 import techreborn.blockentity.cable.CableBlockEntity;
 import techreborn.config.TechRebornConfig;
@@ -144,6 +145,10 @@ public class CableBlock extends BaseEntityBlock implements SimpleWaterloggedBloc
 		}
 
 		if (stack.isEmpty()) {
+			if (!playerIn.isShiftKeyDown()) {
+				GuiType.CABLE.open(playerIn, pos, worldIn);
+				return InteractionResult.SUCCESS;
+			}
 			return super.useWithoutItem(state, worldIn, pos, playerIn, hitResult);
 		}
 

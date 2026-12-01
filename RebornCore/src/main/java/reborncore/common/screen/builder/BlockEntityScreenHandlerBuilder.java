@@ -60,11 +60,8 @@ public class BlockEntityScreenHandlerBuilder {
 	private final Level world;
 
 	BlockEntityScreenHandlerBuilder(final ScreenHandlerBuilder parent, final BlockEntity blockEntity) {
-		if (blockEntity instanceof Container) {
-			this.inventory = (Container) blockEntity;
-		} else {
-			throw new RuntimeException(blockEntity.getClass().getName() + " is not an inventory");
-		}
+		// Block entities without an inventory can still sync values, they just can't have slots
+		this.inventory = blockEntity instanceof Container container ? container : null;
 		this.blockEntity = blockEntity;
 		this.world = blockEntity.getLevel();
 		this.parent = parent;

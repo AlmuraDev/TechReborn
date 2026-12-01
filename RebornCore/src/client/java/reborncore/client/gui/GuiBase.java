@@ -82,11 +82,20 @@ public class GuiBase<T extends AbstractContainerMenu> extends AbstractContainerS
 		super(screenHandler, player.getInventory(), Component.literal(I18n.get(blockEntity.getBlockState().getBlock().getDescriptionId())), imageWidth, imageHeight);
 		this.be = blockEntity;
 		this.builtScreenHandler = (BuiltScreenHandler) screenHandler;
-		tabs = GuiTab.TABS.stream()
+		// The config tabs only work on machines, and only those that want them
+		tabs = blockEntity instanceof MachineBaseBlockEntity && showConfigTabs() ? GuiTab.TABS.stream()
 			.map(factory -> factory.create(this))
 			.filter(GuiTab::enabled)
-			.toList();
+			.toList() : List.of();
 		theme = ThemeManager.getTheme();
+	}
+
+	/**
+	 * Whether the screen shows the machine config tabs (redstone, slot and fluid configuration). Called from the constructor, so
+	 * overrides must not use the subclass's fields.
+	 */
+	protected boolean showConfigTabs() {
+		return true;
 	}
 
 	public int getScreenWidth() {
@@ -306,7 +315,7 @@ public class GuiBase<T extends AbstractContainerMenu> extends AbstractContainerS
 	}
 
 	public MachineBaseBlockEntity getMachine() {
-		return (MachineBaseBlockEntity) be;
+		return be instanceof MachineBaseBlockEntity machine ? machine : null;
 	}
 
 	/**

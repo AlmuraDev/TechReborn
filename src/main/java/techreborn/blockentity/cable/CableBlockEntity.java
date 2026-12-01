@@ -53,6 +53,10 @@ import reborncore.common.powerSystem.PowerSystem;
 import reborncore.common.util.StringUtils;
 import team.reborn.energy.api.EnergyStorage;
 import team.reborn.energy.api.base.SimpleSidedEnergyContainer;
+import reborncore.common.screen.BuiltScreenHandler;
+import reborncore.common.screen.BuiltScreenHandlerProvider;
+import reborncore.common.screen.builder.ScreenHandlerBuilder;
+import reborncore.common.screen.builder.SyncedObjectTypes;
 import techreborn.blocks.cable.CableBlock;
 import techreborn.init.TRBlockEntities;
 import techreborn.init.TRContent;
@@ -61,7 +65,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CableBlockEntity extends BlockEntity
-	implements BlockEntityTicker<CableBlockEntity>, IListInfoProvider, IToolDrop {
+	implements BlockEntityTicker<CableBlockEntity>, IListInfoProvider, IToolDrop, BuiltScreenHandlerProvider {
+	/**
+	 * Number of network ticks the GUI's flow statistics are averaged over.
+	 */
+	private static final int STATS_WINDOW = 20;
+
 	// Can't use SimpleEnergyStorage because the cable type is not available when the BE is constructed.
 	final SimpleSidedEnergyContainer energyContainer = new SimpleSidedEnergyContainer() {
 		@Override
@@ -103,6 +112,25 @@ public class CableBlockEntity extends BlockEntity
 	 */
 	boolean ioBlocked = false;
 
+	// Flow statistics, summed over STATS_WINDOW network ticks on the server
+	private int statsTicks = 0;
+	private long networkInSum = 0;
+	private long networkOutSum = 0;
+	private long busiestConnectionSum = 0;
+	private long localInSum = 0;
+	private long localOutSum = 0;
+	// Published statistics (averages in EU/t), synced to the GUI
+	private long networkIn = 0;
+	private long networkOut = 0;
+	private long busiestConnection = 0;
+	private long localIn = 0;
+	private long localOut = 0;
+	private long networkStored = 0;
+	private long networkCapacity = 0;
+	private int networkCables = 0;
+	private int networkConnections = 0;
+	private int localConnections = 0;
+
 	public CableBlockEntity(BlockPos pos, BlockState state) {
 		super(TRBlockEntities.CABLE, pos, state);
 	}
@@ -112,7 +140,7 @@ public class CableBlockEntity extends BlockEntity
 		this.cableType = type;
 	}
 
-	TRContent.Cables getCableType() {
+	public TRContent.Cables getCableType() {
 		if (cableType != null) {
 			return cableType;
 		}
@@ -260,6 +288,113 @@ public class CableBlockEntity extends BlockEntity
 		}
 
 		CableTickManager.handleCableTick(this);
+	}
+
+	/**
+	 * Called by the network tick for every cable in the network, after the network moved its energy.
+	 */
+	void recordNetworkTick(long pulled, long pushed, long busiest, int cables, int connections, long stored, long capacity) {
+		networkInSum += pulled;
+		networkOutSum += pushed;
+		busiestConnectionSum += busiest;
+		networkStored = stored;
+		networkCapacity = capacity;
+		networkCables = cables;
+		networkConnections = connections;
+		localConnections = targets == null ? 0 : targets.size();
+
+		if (++statsTicks >= STATS_WINDOW) {
+			networkIn = networkInSum / statsTicks;
+			networkOut = networkOutSum / statsTicks;
+			busiestConnection = busiestConnectionSum / statsTicks;
+			localIn = localInSum / statsTicks;
+			localOut = localOutSum / statsTicks;
+			networkInSum = networkOutSum = busiestConnectionSum = localInSum = localOutSum = 0;
+			statsTicks = 0;
+		}
+	}
+
+	/**
+	 * Called by the network tick for energy moved between this cable and the machine next to it.
+	 */
+	void recordConnectionTransfer(long amount, boolean pulled) {
+		if (pulled) {
+			localInSum += amount;
+		} else {
+			localOutSum += amount;
+		}
+	}
+
+	// BuiltScreenHandlerProvider
+	@Override
+	public BuiltScreenHandler createScreenHandler(int syncID, Player player) {
+		return new ScreenHandlerBuilder("cable").blockEntity(this)
+			.sync(SyncedObjectTypes.VAR_LONG, () -> networkIn, value -> networkIn = value)
+			.sync(SyncedObjectTypes.VAR_LONG, () -> networkOut, value -> networkOut = value)
+			.sync(SyncedObjectTypes.VAR_LONG, () -> busiestConnection, value -> busiestConnection = value)
+			.sync(SyncedObjectTypes.VAR_LONG, () -> localIn, value -> localIn = value)
+			.sync(SyncedObjectTypes.VAR_LONG, () -> localOut, value -> localOut = value)
+			.sync(SyncedObjectTypes.VAR_LONG, () -> networkStored, value -> networkStored = value)
+			.sync(SyncedObjectTypes.VAR_LONG, () -> networkCapacity, value -> networkCapacity = value)
+			.sync(SyncedObjectTypes.INT, () -> networkCables, value -> networkCables = value)
+			.sync(SyncedObjectTypes.INT, () -> networkConnections, value -> networkConnections = value)
+			.sync(SyncedObjectTypes.INT, () -> localConnections, value -> localConnections = value)
+			.addInventory().create(this, syncID);
+	}
+
+	/**
+	 * @return average EU/t the whole network pulled from machines over the last second
+	 */
+	public long getNetworkIn() {
+		return networkIn;
+	}
+
+	/**
+	 * @return average EU/t the whole network delivered to machines over the last second
+	 */
+	public long getNetworkOut() {
+		return networkOut;
+	}
+
+	/**
+	 * @return average EU/t through the network's busiest machine connection, limited to the cable's transfer rate
+	 */
+	public long getBusiestConnection() {
+		return busiestConnection;
+	}
+
+	/**
+	 * @return average EU/t this cable pulled from the machines next to it
+	 */
+	public long getLocalIn() {
+		return localIn;
+	}
+
+	/**
+	 * @return average EU/t this cable delivered to the machines next to it
+	 */
+	public long getLocalOut() {
+		return localOut;
+	}
+
+	public long getNetworkStored() {
+		return networkStored;
+	}
+
+	public long getNetworkCapacity() {
+		return networkCapacity;
+	}
+
+	public int getNetworkCables() {
+		return networkCables;
+	}
+
+	public int getNetworkConnections() {
+		return networkConnections;
+	}
+
+	public int getLocalConnections() {
+		return localConnections;
 	}
 
 	// IListInfoProvider

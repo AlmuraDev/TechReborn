@@ -43,6 +43,7 @@ import reborncore.api.ToolManager;
 import reborncore.common.BaseBlockEntityProvider;
 import reborncore.common.blocks.BlockWrenchEventHandler;
 import reborncore.common.util.WrenchUtils;
+import techreborn.blockentity.GuiType;
 import techreborn.init.TRBlockSettings;
 
 /**
@@ -100,6 +101,11 @@ public abstract class BlockTransformer extends BaseBlockEntityProvider {
 			if (WrenchUtils.handleWrench(stack, worldIn, pos, playerIn, hitResult.getDirection())) {
 				return InteractionResult.PASS;
 			}
+		}
+
+		if (!playerIn.isShiftKeyDown()) {
+			GuiType.TRANSFORMER.open(playerIn, pos, worldIn);
+			return InteractionResult.SUCCESS;
 		}
 
 		return super.useWithoutItem(state, worldIn, pos, playerIn, hitResult);

@@ -25,7 +25,6 @@
 package reborncore.common.screen.builder;
 
 import org.apache.commons.lang3.Range;
-import reborncore.common.blockentity.MachineBaseBlockEntity;
 import reborncore.common.screen.BuiltScreenHandler;
 
 import java.util.ArrayList;
@@ -79,12 +78,12 @@ public class ScreenHandlerBuilder {
 		this.blockEntityInventoryRanges.add(range);
 	}
 
-	private Predicate<Player> isUsable(MachineBaseBlockEntity blockEntity) {
+	private Predicate<Player> isUsable(BlockEntity blockEntity) {
 		return playerEntity -> blockEntity.getLevel().getBlockEntity(blockEntity.getBlockPos()) == blockEntity
 				&& playerEntity.position().distanceTo(Vec3.atLowerCornerOf(blockEntity.getBlockPos())) < 16;
 	}
 
-	public BuiltScreenHandler create(final MachineBaseBlockEntity blockEntity, int syncID) {
+	public BuiltScreenHandler create(final BlockEntity blockEntity, int syncID) {
 		final BuiltScreenHandler built = new BuiltScreenHandler(syncID, this.name, isUsable(blockEntity),
 				this.playerInventoryRanges,
 				this.blockEntityInventoryRanges, blockEntity);

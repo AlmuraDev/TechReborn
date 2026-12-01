@@ -39,7 +39,7 @@ public interface GuiFactory<T extends BlockEntity> extends MenuScreens.ScreenCon
 	default AbstractContainerScreen<BuiltScreenHandler> create(BuiltScreenHandler builtScreenHandler, Inventory playerInventory, Component text) {
 		Player playerEntity = playerInventory.player;
 		//noinspection unchecked
-		T blockEntity = (T) builtScreenHandler.getBlockEntity();
+		T blockEntity = (T) builtScreenHandler.getBaseBlockEntity();
 		return create(builtScreenHandler.containerId, playerEntity, blockEntity);
 	}
 }

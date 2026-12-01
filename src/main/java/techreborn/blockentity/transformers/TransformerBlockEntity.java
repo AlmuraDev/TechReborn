@@ -24,13 +24,23 @@
 
 package techreborn.blockentity.transformers;
 
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 import reborncore.api.IListInfoProvider;
 import reborncore.api.IToolDrop;
+import reborncore.common.blockentity.MachineBaseBlockEntity;
 import reborncore.common.powerSystem.PowerAcceptorBlockEntity;
 import reborncore.common.powerSystem.PowerSystem;
 import reborncore.common.powerSystem.RcEnergyTier;
+import reborncore.common.screen.BuiltScreenHandler;
+import reborncore.common.screen.BuiltScreenHandlerProvider;
+import reborncore.common.screen.builder.ScreenHandlerBuilder;
+import reborncore.common.screen.builder.SyncedObjectTypes;
 import reborncore.common.util.StringUtils;
+import team.reborn.energy.api.EnergyStorage;
 import techreborn.blocks.transformers.BlockTransformer;
 import techreborn.config.TechRebornConfig;
 
@@ -48,7 +58,12 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * Created by Rushmead
  */
-public class TransformerBlockEntity extends PowerAcceptorBlockEntity implements IToolDrop, IListInfoProvider {
+public class TransformerBlockEntity extends PowerAcceptorBlockEntity implements IToolDrop, IListInfoProvider, BuiltScreenHandlerProvider {
+
+	/**
+	 * Number of ticks the measured transfer rates are averaged over.
+	 */
+	private static final int FLOW_WINDOW = 20;
 
 	public final String name;
 	public final Block wrenchDrop;
@@ -57,6 +72,17 @@ public class TransformerBlockEntity extends PowerAcceptorBlockEntity implements 
 	public final int maxInput;
 	public final int maxOutput;
 	public final int maxStorage;
+
+	// Energy that went in and out of the transformer, counted on commit so simulations don't show up
+	private final FlowCounter insertedCounter = new FlowCounter();
+	private final FlowCounter extractedCounter = new FlowCounter();
+	private final EnergyStorage[] countingStorages = new EnergyStorage[7];
+	private int flowTicks = 0;
+	// Average EU/t over the last window, synced to the GUI
+	private long inputRate = 0;
+	private long outputRate = 0;
+	// Synced so the GUI shows the right faces, whatever the client's own config says
+	private boolean ic2Style = false;
 
 	public TransformerBlockEntity(BlockEntityType<?> blockEntityType, BlockPos pos, BlockState state, String name, Block wrenchDrop, RcEnergyTier tier) {
 		super(blockEntityType, pos, state);
@@ -75,6 +101,32 @@ public class TransformerBlockEntity extends PowerAcceptorBlockEntity implements 
 	}
 
 	// PowerAcceptorBlockEntity
+	@Override
+	public EnergyStorage getSideEnergyStorage(@Nullable Direction side) {
+		int index = side == null ? 6 : side.get3DDataValue();
+		if (countingStorages[index] == null) {
+			countingStorages[index] = new CountingEnergyStorage(super.getSideEnergyStorage(side));
+		}
+		return countingStorages[index];
+	}
+
+	@Override
+	public void tick(Level level, BlockPos pos, BlockState state, MachineBaseBlockEntity blockEntity) {
+		super.tick(level, pos, state, blockEntity);
+		if (!(level instanceof ServerLevel)) {
+			return;
+		}
+
+		ic2Style = TechRebornConfig.IC2TransformersStyle.get();
+		if (++flowTicks >= FLOW_WINDOW) {
+			inputRate = insertedCounter.amount / flowTicks;
+			outputRate = extractedCounter.amount / flowTicks;
+			insertedCounter.amount = 0;
+			extractedCounter.amount = 0;
+			flowTicks = 0;
+		}
+	}
+
 	@Override
 	protected boolean canAcceptEnergy(@Nullable Direction side) {
 		if (side == null) {
@@ -139,6 +191,121 @@ public class TransformerBlockEntity extends PowerAcceptorBlockEntity implements 
 	@Override
 	public ItemStack getToolDrop(Player playerIn) {
 		return new ItemStack(wrenchDrop);
+	}
+
+	// BuiltScreenHandlerProvider
+	@Override
+	public BuiltScreenHandler createScreenHandler(int syncID, Player player) {
+		return new ScreenHandlerBuilder("transformer").blockEntity(this)
+				.syncEnergyValue()
+				.sync(SyncedObjectTypes.VAR_LONG, this::getInputRate, this::setInputRate)
+				.sync(SyncedObjectTypes.VAR_LONG, this::getOutputRate, this::setOutputRate)
+				.sync(SyncedObjectTypes.BOOL, this::isIc2Style, this::setIc2Style)
+				.addInventory().create(this, syncID);
+	}
+
+	/**
+	 * @return average EU/t that went into the transformer over the last second
+	 */
+	public long getInputRate() {
+		return inputRate;
+	}
+
+	public void setInputRate(long inputRate) {
+		this.inputRate = inputRate;
+	}
+
+	/**
+	 * @return average EU/t that left the transformer over the last second
+	 */
+	public long getOutputRate() {
+		return outputRate;
+	}
+
+	public void setOutputRate(long outputRate) {
+		this.outputRate = outputRate;
+	}
+
+	/**
+	 * @return true when the front face is the input (IC2 style), false when it is the output
+	 */
+	public boolean isIc2Style() {
+		return ic2Style;
+	}
+
+	public void setIc2Style(boolean ic2Style) {
+		this.ic2Style = ic2Style;
+	}
+
+	/**
+	 * Running total of energy moved, rolled back with the transaction that moved it.
+	 */
+	private static final class FlowCounter extends SnapshotJournal<Long> {
+		private long amount = 0;
+
+		void add(long value, TransactionContext transaction) {
+			updateSnapshots(transaction);
+			amount += value;
+		}
+
+		@Override
+		protected Long createSnapshot() {
+			return amount;
+		}
+
+		@Override
+		protected void revertToSnapshot(Long snapshot) {
+			amount = snapshot;
+		}
+	}
+
+	/**
+	 * A side of the transformer's energy storage that counts what goes through it.
+	 */
+	private final class CountingEnergyStorage implements EnergyStorage {
+		private final EnergyStorage delegate;
+
+		private CountingEnergyStorage(EnergyStorage delegate) {
+			this.delegate = delegate;
+		}
+
+		@Override
+		public boolean supportsInsertion() {
+			return delegate.supportsInsertion();
+		}
+
+		@Override
+		public long insert(long maxAmount, TransactionContext transaction) {
+			long inserted = delegate.insert(maxAmount, transaction);
+			if (inserted > 0) {
+				insertedCounter.add(inserted, transaction);
+			}
+			return inserted;
+		}
+
+		@Override
+		public boolean supportsExtraction() {
+			return delegate.supportsExtraction();
+		}
+
+		@Override
+		public long extract(long maxAmount, TransactionContext transaction) {
+			long extracted = delegate.extract(maxAmount, transaction);
+			if (extracted > 0) {
+				extractedCounter.add(extracted, transaction);
+			}
+			return extracted;
+		}
+
+		@Override
+		public long getAmount() {
+			return delegate.getAmount();
+		}
+
+		@Override
+		public long getCapacity() {
+			return delegate.getCapacity();
+		}
 	}
 
 	// IListInfoProvider

@@ -47,6 +47,8 @@ import reborncore.api.blockentity.IMachineGuiHandler;
 import reborncore.common.network.BlockPosPayload;
 import reborncore.common.screen.BuiltScreenHandler;
 import reborncore.common.screen.BuiltScreenHandlerProvider;
+import techreborn.blockentity.transformers.TransformerBlockEntity;
+import techreborn.blockentity.cable.CableBlockEntity;
 import techreborn.blockentity.generator.PlasmaGeneratorBlockEntity;
 import techreborn.blockentity.generator.SolarPanelBlockEntity;
 import techreborn.blockentity.generator.advanced.DieselGeneratorBlockEntity;
@@ -154,6 +156,8 @@ public record GuiType<T extends BlockEntity>(Identifier identifier, MenuType<Bui
 	public static final GuiType<FishingStationBlockEntity> FISHING_STATION = register("fishing_station");
 	public static final GuiType<PumpBlockEntity> PUMP = register("pump");
 	public static final GuiType<NuclearReactorBlockEntity> NUCLEAR_REACTOR = register("nuclear_reactor");
+	public static final GuiType<TransformerBlockEntity> TRANSFORMER = register("transformer");
+	public static final GuiType<CableBlockEntity> CABLE = register("cable");
 
 
 	private static <T extends BlockEntity> GuiType<T> register(String path) {

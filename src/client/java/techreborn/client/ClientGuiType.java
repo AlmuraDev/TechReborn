@@ -28,6 +28,8 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import techreborn.blockentity.transformers.TransformerBlockEntity;
+import techreborn.blockentity.cable.CableBlockEntity;
 import techreborn.blockentity.GuiType;
 import techreborn.blockentity.generator.PlasmaGeneratorBlockEntity;
 import techreborn.blockentity.generator.SolarPanelBlockEntity;
@@ -119,6 +121,8 @@ public record ClientGuiType<T extends BlockEntity>(GuiType<T> guiType, GuiFactor
 	public static final ClientGuiType<FishingStationBlockEntity> FISHING_STATION = register(GuiType.FISHING_STATION, GuiFishingStation::new);
 	public static final ClientGuiType<PumpBlockEntity> PUMP = register(GuiType.PUMP, GuiPump::new);
 	public static final ClientGuiType<NuclearReactorBlockEntity> NUCLEAR_REACTOR = register(GuiType.NUCLEAR_REACTOR, GuiNuclearReactor::new);
+	public static final ClientGuiType<TransformerBlockEntity> TRANSFORMER = register(GuiType.TRANSFORMER, GuiTransformer::new);
+	public static final ClientGuiType<CableBlockEntity> CABLE = register(GuiType.CABLE, GuiCable::new);
 
 	public static <T extends BlockEntity> ClientGuiType<T> register(GuiType<T> type, GuiFactory<T> factory) {
 		return new ClientGuiType<>(type, factory);

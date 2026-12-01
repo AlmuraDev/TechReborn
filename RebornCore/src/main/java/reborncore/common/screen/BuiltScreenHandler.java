@@ -36,6 +36,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import org.apache.commons.lang3.Range;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import reborncore.common.blockentity.MachineBaseBlockEntity;
 import reborncore.common.network.NetworkManager;
 import reborncore.common.network.clientbound.ScreenHandlerUpdatePayload;
@@ -66,11 +67,11 @@ public class BuiltScreenHandler extends AbstractContainerMenu {
 
 	private List<Consumer<TransientCraftingContainer>> craftEvents;
 
-	private final MachineBaseBlockEntity blockEntity;
+	private final BlockEntity blockEntity;
 
 	public BuiltScreenHandler(int syncID, final String name, final Predicate<Player> canInteract,
 							final List<Range<Integer>> playerSlotRange,
-							final List<Range<Integer>> blockEntitySlotRange, MachineBaseBlockEntity blockEntity) {
+							final List<Range<Integer>> blockEntitySlotRange, BlockEntity blockEntity) {
 		super(null, syncID);
 		this.name = name;
 
@@ -261,7 +262,7 @@ public class BuiltScreenHandler extends AbstractContainerMenu {
 	}
 
 	private boolean shiftToBlockEntity(final ItemStack stackToShift) {
-		if (!blockEntity.getOptionalInventory().isPresent()) {
+		if (!(blockEntity instanceof MachineBaseBlockEntity machine) || machine.getOptionalInventory().isEmpty()) {
 			return false;
 		}
 		for (final Range<Integer> range : this.blockEntitySlotRanges) {
@@ -290,12 +291,22 @@ public class BuiltScreenHandler extends AbstractContainerMenu {
 		return super.addSlot(slotIn);
 	}
 
+	/**
+	 * @return the machine this screen handler belongs to, or null when it belongs to a block entity that is not a machine
+	 */
 	public MachineBaseBlockEntity getBlockEntity() {
+		return blockEntity instanceof MachineBaseBlockEntity machine ? machine : null;
+	}
+
+	/**
+	 * @return the block entity this screen handler belongs to, machine or not
+	 */
+	public BlockEntity getBaseBlockEntity() {
 		return blockEntity;
 	}
 
 	public BlockPos getPos() {
-		return getBlockEntity().getBlockPos();
+		return blockEntity.getBlockPos();
 	}
 
 	MenuType<BuiltScreenHandler> type = null;
