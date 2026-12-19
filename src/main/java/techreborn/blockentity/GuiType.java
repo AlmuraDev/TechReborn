@@ -25,7 +25,7 @@
 package techreborn.blockentity;
 
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
-import net.neoforged.neoforge.network.IContainerFactory;
+import net.neoforged.neoforge.network.ExtendedMenuSupplier;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
@@ -166,7 +166,7 @@ public record GuiType<T extends BlockEntity>(Identifier identifier, MenuType<Bui
 		return new GuiType<>(id, screenHandlerType);
 	}
 
-	private static IContainerFactory<BuiltScreenHandler> getScreenHandlerFactory(Identifier identifier) {
+	private static ExtendedMenuSupplier<BuiltScreenHandler> getScreenHandlerFactory(Identifier identifier) {
 		return (syncId, playerInventory, buf) -> {
 			ScreenHandlerData payload = ScreenHandlerData.PACKET_CODEC.decode(buf);
 			if (!payload.isWithinDistance(playerInventory.player, 16)) {
@@ -207,7 +207,13 @@ public record GuiType<T extends BlockEntity>(Identifier identifier, MenuType<Bui
 					screenHandler.setType(screenHandlerType);
 					return screenHandler;
 				}
-			}, buf -> ScreenHandlerData.PACKET_CODEC.encode(buf, new ScreenHandlerData(pos)));
+
+				// The client builds its menu from the block's position
+				@Override
+				public void writeClientSideData(ServerPlayer target, AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+					ScreenHandlerData.PACKET_CODEC.encode(buffer, new ScreenHandlerData(pos));
+				}
+			});
 		}
 	}
 

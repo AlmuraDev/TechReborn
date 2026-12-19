@@ -27,14 +27,16 @@ package reborncore.common;
 import com.google.common.collect.ImmutableList;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.commands.arguments.item.ItemArgument;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -62,17 +64,19 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
-import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
-import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
-import static com.mojang.brigadier.arguments.StringArgumentType.word;
+// 26.4 sends only Minecraft's own argument types to clients, so the Brigadier ones are wrapped
+import static net.minecraft.commands.arguments.IntegerArgument.getInteger;
+import static net.minecraft.commands.arguments.IntegerArgument.integer;
+import static net.minecraft.commands.arguments.StringArgument.word;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 
 public class RebornCoreCommands {
 
 	private final static ExecutorService EXECUTOR_SERVICE = Executors.newSingleThreadExecutor();
-	private final static SuggestionProvider<CommandSourceStack> MOD_SUGGESTIONS = (context, builder) ->
-			SharedSuggestionProvider.suggest(ModList.get().getMods().stream().map(IModInfo::getModId), builder);
+	// Suggested by the server: clients can't run custom suggestion providers since 26.4
+	private final static SuggestionProvider<CommandSourceStack> MOD_SUGGESTIONS = SuggestionProviders.serverOnly((server, context, builder) ->
+			SuggestionContext.suggest(ModList.get().getMods().stream().map(IModInfo::getModId), builder));
 
 	public static void setup() {
 		NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> addCommands(event.getDispatcher(), event.getBuildContext(), event.getCommandSelection()));
@@ -114,7 +118,7 @@ public class RebornCoreCommands {
 							.then(
 								literal("item")
 									.then(
-										argument("item", ItemArgument.item(registryAccess))
+										argument("item", ItemArgument.item())
 										.executes(RebornCoreCommands::itemRenderer)
 									)
 							)
@@ -158,7 +162,7 @@ public class RebornCoreCommands {
 	}
 
 	private static int renderMod(CommandContext<CommandSourceStack> ctx) {
-		String modid = StringArgumentType.getString(ctx, "modid");
+		String modid = StringArgument.getString(ctx, "modid");
 
 		List<ItemStack> list = BuiltInRegistries.ITEM.keySet().stream()
 				.filter(identifier -> identifier.getNamespace().equals(modid))

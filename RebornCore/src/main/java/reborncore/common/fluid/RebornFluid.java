@@ -24,150 +24,31 @@
 
 package reborncore.common.fluid;
 
-import java.util.Optional;
 import java.util.function.Supplier;
-import org.jspecify.annotations.Nullable;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.LiquidBlock;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.level.material.FluidState;
+import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 
-public abstract class RebornFluid extends FlowingFluid {
-
-	private final boolean still;
+/**
+ * A Reborn Core fluid. Since 26.4 one fluid holds both the source and the flowing states (26.3 had a still and a
+ * flowing fluid, see {@link RebornFluidManager} for the old flowing id), and its name, bucket and sounds come from its
+ * {@link Fluid.Properties}.
+ */
+public abstract class RebornFluid extends BaseFlowingFluid {
 
 	private final FluidSettings fluidSettings;
-	private final Supplier<RebornFluidBlock> fluidBlockSupplier;
-	private final Supplier<RebornBucketItem> bucketItemSuppler;
-	private final Supplier<RebornFluid> flowingSuppler;
-	private final Supplier<RebornFluid> stillSuppler;
 
-	public RebornFluid(boolean still, FluidSettings fluidSettings, Supplier<RebornFluidBlock> fluidBlockSupplier, Supplier<RebornBucketItem> bucketItemSuppler, Supplier<RebornFluid> flowingSuppler, Supplier<RebornFluid> stillSuppler) {
-		this.still = still;
+	public RebornFluid(FluidSettings fluidSettings, Fluid.Properties properties, Supplier<RebornFluidBlock> fluidBlockSupplier) {
+		super(properties, fluidBlockSupplier);
 		this.fluidSettings = fluidSettings;
-		this.fluidBlockSupplier = fluidBlockSupplier;
-		this.bucketItemSuppler = bucketItemSuppler;
-		this.flowingSuppler = flowingSuppler;
-		this.stillSuppler = stillSuppler;
 	}
 
 	public FluidSettings getFluidSettings() {
 		return fluidSettings;
 	}
 
-	// NeoForge needs a fluid type for every fluid: the flowing fluid shares its still fluid's (RebornFluidManager)
-	private @Nullable FluidType fluidType;
-
-	@Override
-	public FluidType getFluidType() {
-		FluidType type = getSource().fluidType;
-		if (type == null) {
-			throw new IllegalStateException("The fluid type of " + this + " isn't registered yet");
-		}
-		return type;
-	}
-
-	void setFluidType(FluidType fluidType) {
-		this.fluidType = fluidType;
-	}
-
-	@Override
-	public RebornFluid getFlowing() {
-		return flowingSuppler.get();
-	}
-
-	@Override
-	public RebornFluid getSource() {
-		return stillSuppler.get();
-	}
-
-	@Override
-	protected boolean canConvertToSource(ServerLevel world) {
-		return false;
-	}
-
-	@Override
-	public boolean isSource(FluidState fluidState) {
-		return still;
-	}
-
-	@Override
-	protected void beforeDestroyingBlock(LevelAccessor world, BlockPos pos, BlockState state) {
-		// Should behave same as water
-		BlockEntity blockEntity = state.hasBlockEntity() ? world.getBlockEntity(pos) : null;
-		Block.dropResources(state, world, pos, blockEntity);
-	}
-
-	@Override
-	protected int getSlopeFindDistance(LevelReader world) {
-		return 4;
-	}
-
-	@Override
-	protected int getDropOff(LevelReader world) {
-		return 1;
-	}
-
-	@Override
-	public Item getBucket() {
-		return bucketItemSuppler.get();
-	}
-
-	@Override
-	protected boolean canBeReplacedWith(FluidState fluidState, BlockGetter blockView, BlockPos blockPos, Fluid fluid, Direction direction) {
-		// Same as vanilla water
-		return direction == Direction.DOWN && !this.isSame(fluid);
-	}
-
-	@Override
-	public boolean isSame(Fluid fluid) {
-		return getFlowing() == fluid || getSource() == fluid;
-	}
-
 	@Override
 	public int getTickDelay(LevelReader world) {
 		return 10;
 	}
-
-	@Override
-	protected float getExplosionResistance() {
-		return 100F;
-	}
-
-	@Override
-	protected BlockState createLegacyBlock(FluidState fluidState) {
-		return fluidBlockSupplier.get().defaultBlockState().setValue(LiquidBlock.LEVEL, getLegacyLevel(fluidState));
-	}
-
-	@Override
-	public int getAmount(FluidState fluidState) {
-		return still ? 8 : fluidState.getValue(LEVEL);
-	}
-
-	@Override
-	protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> stateBuilder) {
-		super.createFluidStateDefinition(stateBuilder);
-		if (!still) {
-			stateBuilder.add(LEVEL);
-		}
-	}
-	@Override
-	public Optional<SoundEvent> getPickupSound() {
-		return Optional.of(SoundEvents.BUCKET_FILL);
-	}
-
 }

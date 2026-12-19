@@ -37,13 +37,18 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterItemModelsEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.client.event.RegisterSelectItemModelPropertyEvent;
 import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.registries.RegisterEvent;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import techreborn.entities.EntityNukePrimed;
 import org.jspecify.annotations.Nullable;
 import reborncore.client.ClientJumpEvent;
 import reborncore.client.gui.GuiBase;
@@ -66,11 +71,7 @@ import techreborn.init.TRContent;
 public class TechRebornClient {
 
 	public TechRebornClient(IEventBus modBus) {
-		modBus.addListener((RegisterItemModelsEvent event) -> {
-			event.register(ItemCellModel.ID, ItemCellModel.Unbaked.CODEC);
-			event.register(ItemBucketModel.ID, ItemBucketModel.Unbaked.CODEC);
-		});
-		modBus.addListener((RegisterSelectItemModelPropertyEvent event) -> event.register(ActiveProperty.ID, ActiveProperty.TYPE));
+		modBus.addListener(RegisterEvent.class, TechRebornClient::registerClientRegistries);
 
 		modBus.addListener((RegisterKeyMappingsEvent event) -> KeyBindings.registerKeys(event));
 
@@ -96,31 +97,42 @@ public class TechRebornClient {
 
 		// TODO 26.1: ChunkSectionLayerMap / BlockRenderLayerMap removed — render layers now defined in model JSON files
 
-		modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
-			event.registerBlockEntityRenderer(TRBlockEntities.INDUSTRIAL_GRINDER, MultiblockRenderer::new);
-			event.registerBlockEntityRenderer(TRBlockEntities.FUSION_CONTROL_COMPUTER, MultiblockRenderer::new);
-			event.registerBlockEntityRenderer(TRBlockEntities.INDUSTRIAL_BLAST_FURNACE, MultiblockRenderer::new);
-			event.registerBlockEntityRenderer(TRBlockEntities.VACUUM_FREEZER, MultiblockRenderer::new);
-			event.registerBlockEntityRenderer(TRBlockEntities.FLUID_REPLICATOR, MultiblockRenderer::new);
-			event.registerBlockEntityRenderer(TRBlockEntities.INDUSTRIAL_SAWMILL, MultiblockRenderer::new);
-			event.registerBlockEntityRenderer(TRBlockEntities.DISTILLATION_TOWER, MultiblockRenderer::new);
-			event.registerBlockEntityRenderer(TRBlockEntities.IMPLOSION_COMPRESSOR, MultiblockRenderer::new);
-			event.registerBlockEntityRenderer(TRBlockEntities.GREENHOUSE_CONTROLLER, MultiblockRenderer::new);
-			event.registerBlockEntityRenderer(TRBlockEntities.NUCLEAR_REACTOR, MultiblockRenderer::new);
-			event.registerBlockEntityRenderer(TRBlockEntities.STORAGE_UNIT, StorageUnitRenderer::new);
-			event.registerBlockEntityRenderer(TRBlockEntities.CABLE, CableCoverRenderer::new);
-			event.registerBlockEntityRenderer(TRBlockEntities.WIND_MILL, TurbineRenderer::new);
-
-			event.registerEntityRenderer(TRContent.ENTITY_NUKE, NukeRenderer::new);
-		});
-
-		modBus.addListener((RegisterMenuScreensEvent event) -> ClientGuiType.registerScreens(event));
-
 		ClientJumpEvent.EVENT.register(new ClientJumpHandler());
 
 		// TODO 26.1: MachineFaceElementRenderer.BLACKLIST — check if MachineFaceElementRenderer still exists in RebornCore
 		// MachineFaceElementRenderer.BLACKLIST.add(Identifier.fromNamespaceAndPath("techreborn", "block/machines/tier2_machines/fishing_station_net"));
 		// MachineFaceElementRenderer.BLACKLIST.add(Identifier.fromNamespaceAndPath("techreborn", "block/machines/tier2_machines/fishing_station_net_side"));
+	}
+
+	private static void registerClientRegistries(RegisterEvent event) {
+		event.register(ClientRegistries.ITEM_MODEL_TYPE, helper -> {
+			helper.register(ItemCellModel.ID, ItemCellModel.Unbaked.CODEC);
+			helper.register(ItemBucketModel.ID, ItemBucketModel.Unbaked.CODEC);
+		});
+		event.register(ClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE, helper -> helper.register(ActiveProperty.ID, ActiveProperty.TYPE));
+		event.register(ClientRegistries.BLOCK_ENTITY_RENDERER, helper -> {
+			registerBlockEntityRenderer(helper, TRBlockEntities.INDUSTRIAL_GRINDER, MultiblockRenderer::new);
+			registerBlockEntityRenderer(helper, TRBlockEntities.FUSION_CONTROL_COMPUTER, MultiblockRenderer::new);
+			registerBlockEntityRenderer(helper, TRBlockEntities.INDUSTRIAL_BLAST_FURNACE, MultiblockRenderer::new);
+			registerBlockEntityRenderer(helper, TRBlockEntities.VACUUM_FREEZER, MultiblockRenderer::new);
+			registerBlockEntityRenderer(helper, TRBlockEntities.FLUID_REPLICATOR, MultiblockRenderer::new);
+			registerBlockEntityRenderer(helper, TRBlockEntities.INDUSTRIAL_SAWMILL, MultiblockRenderer::new);
+			registerBlockEntityRenderer(helper, TRBlockEntities.DISTILLATION_TOWER, MultiblockRenderer::new);
+			registerBlockEntityRenderer(helper, TRBlockEntities.IMPLOSION_COMPRESSOR, MultiblockRenderer::new);
+			registerBlockEntityRenderer(helper, TRBlockEntities.GREENHOUSE_CONTROLLER, MultiblockRenderer::new);
+			registerBlockEntityRenderer(helper, TRBlockEntities.NUCLEAR_REACTOR, MultiblockRenderer::new);
+			registerBlockEntityRenderer(helper, TRBlockEntities.STORAGE_UNIT, StorageUnitRenderer::new);
+			registerBlockEntityRenderer(helper, TRBlockEntities.CABLE, CableCoverRenderer::new);
+			registerBlockEntityRenderer(helper, TRBlockEntities.WIND_MILL, TurbineRenderer::new);
+		});
+		event.register(ClientRegistries.ENTITY_RENDERER, helper -> helper.register(
+			BuiltInRegistries.ENTITY_TYPE.getKey(TRContent.ENTITY_NUKE), (EntityRendererProvider<EntityNukePrimed>) NukeRenderer::new));
+		event.register(ClientRegistries.MENU_SCREEN, ClientGuiType::registerScreens);
+	}
+
+	private static <T extends BlockEntity, S extends BlockEntityRenderState> void registerBlockEntityRenderer(
+		RegisterEvent.RegisterHelper<BlockEntityRendererProvider<?, ?>> helper, BlockEntityType<? extends T> type, BlockEntityRendererProvider<T, S> provider) {
+		helper.register(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), provider);
 	}
 
 	//Need the item instance in a few places, this makes it easier

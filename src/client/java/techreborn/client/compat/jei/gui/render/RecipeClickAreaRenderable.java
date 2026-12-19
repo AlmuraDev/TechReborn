@@ -40,7 +40,10 @@ import java.util.function.Predicate;
 
 public record RecipeClickAreaRenderable(GuiBase<?> guiBase, int x, int y) implements Renderable {
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+	public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+		final int mouseX = guiGraphics.mouseX();
+		final int mouseY = guiGraphics.mouseY();
+		final float partialTick = guiGraphics.partialTicks();
 		if(!guiBase.hideGuiElements()) {
 			GuiSprites.drawSpriteStretched(guiGraphics, GuiSprites.JEI_ICON, guiBase.getGuiLeft() + x, guiBase.getGuiTop() + y, 12, 12, 16, 16);
 		}

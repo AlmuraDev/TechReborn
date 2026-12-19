@@ -24,6 +24,7 @@
 
 package techreborn.items;
 
+import techreborn.init.TRDispenserBehavior;
 import reborncore.common.crafting.RecipeUtils;
 import reborncore.common.util.WorldUtils;
 import techreborn.init.ModRecipes;
@@ -42,7 +43,7 @@ import net.minecraft.world.level.Level;
 public class ScrapBoxItem extends Item {
 
 	public ScrapBoxItem(String name) {
-		super(TRItemSettings.item(name));
+		super(TRItemSettings.item(name).dispensed(TRDispenserBehavior.SCRAP_BOX));
 	}
 
 	@Override

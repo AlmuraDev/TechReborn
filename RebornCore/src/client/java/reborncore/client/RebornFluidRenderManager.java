@@ -45,7 +45,7 @@ public class RebornFluidRenderManager {
 	private static Map<Fluid, FluidModel.Unbaked> unbakedModels;
 
 	public static void setupClient(RegisterFluidModelsEvent event) {
-		getUnbakedModels().forEach((fluid, model) -> event.register(model, fluid));
+		getUnbakedModels().forEach((fluid, model) -> event.register(fluid, model));
 	}
 
 	/**

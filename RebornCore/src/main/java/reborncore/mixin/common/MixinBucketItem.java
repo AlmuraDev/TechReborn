@@ -24,7 +24,9 @@
 
 package reborncore.mixin.common;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluid;
@@ -38,7 +40,7 @@ public class MixinBucketItem implements ItemFluidInfo {
 
 	@Shadow
 	@Final
-	private Fluid content;
+	protected Fluid content;
 
 	@Override
 	public ItemStack getEmpty() {
@@ -47,7 +49,9 @@ public class MixinBucketItem implements ItemFluidInfo {
 
 	@Override
 	public ItemStack getFull(Fluid fluid) {
-		return new ItemStack(fluid.getBucket());
+		// Fluids name their bucket by its id since 26.4
+		Item bucket = BuiltInRegistries.ITEM.getValue(fluid.getBucket());
+		return bucket == null ? ItemStack.EMPTY : new ItemStack(bucket);
 	}
 
 	@Override

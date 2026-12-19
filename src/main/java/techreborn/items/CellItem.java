@@ -24,7 +24,8 @@
 
 package techreborn.items;
 
-import net.neoforged.neoforge.fluids.FluidType;
+import techreborn.init.TRDispenserBehavior;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.transfer.ItemAccessResourceHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
@@ -68,7 +69,7 @@ public class CellItem extends Item implements ItemFluidInfo {
 	private final Fluid fluid;
 
 	public CellItem(String name, Fluid fluid) {
-		super(TRItemSettings.item(name).stacksTo(16));
+		super(TRItemSettings.item(name).stacksTo(16).dispensed(TRDispenserBehavior.CELL));
 		this.fluid = fluid;
 	}
 
@@ -82,7 +83,7 @@ public class CellItem extends Item implements ItemFluidInfo {
 
 	@SuppressWarnings("deprecation")
 	private void playEmptyingSound(@Nullable Player playerEntity, LevelAccessor world, BlockPos blockPos, Fluid fluid) {
-		SoundEvent soundEvent = fluid.is(FluidTags.LAVA) ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY;
+		SoundEvent soundEvent = fluid.defaultFluidState().is(FluidTags.LAVA) ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY;
 		world.playSound(playerEntity, blockPos, soundEvent, SoundSource.BLOCKS, 1.0F, 1.0F);
 	}
 
@@ -100,11 +101,11 @@ public class CellItem extends Item implements ItemFluidInfo {
 		BlockState blockState = world.getBlockState(pos);
 		boolean canPlace = blockState.canBeReplaced(fluid);
 
-		if (!blockState.isAir() && !canPlace && (!(blockState.getBlock() instanceof LiquidBlockContainer) || !((LiquidBlockContainer) blockState.getBlock()).canPlaceLiquid(player, world, pos, blockState, fluid))) {
+		if (!blockState.isAir() && !canPlace && (!(blockState.getBlock() instanceof LiquidBlockContainer) || !((LiquidBlockContainer) blockState.getBlock()).canPlaceLiquid(player, world, pos, blockState, fluid.defaultFluidState()))) {
 			return hitResult != null && this.placeFluid(player, world, hitResult.getBlockPos().relative(hitResult.getDirection()), null, filledCell);
 		} else {
 			@SuppressWarnings("deprecation")
-			boolean evaporates = world.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, pos) && fluid.is(FluidTags.WATER);
+			boolean evaporates = world.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, pos) && fluid.defaultFluidState().is(FluidTags.WATER);
 			if (evaporates) {
 				int i = pos.getX();
 				int j = pos.getY();
@@ -115,7 +116,7 @@ public class CellItem extends Item implements ItemFluidInfo {
 					world.addParticle(ParticleTypes.LARGE_SMOKE, (double) i + Math.random(), (double) j + Math.random(), (double) k + Math.random(), 0.0D, 0.0D, 0.0D);
 				}
 			} else if (blockState.getBlock() instanceof LiquidBlockContainer && fluid == Fluids.WATER) {
-				if (((LiquidBlockContainer) blockState.getBlock()).placeLiquid(world, pos, blockState, ((FlowingFluid) fluid).getSource(false))) {
+				if (((LiquidBlockContainer) blockState.getBlock()).placeLiquid(world, pos, blockState, ((FlowingFluid) fluid).getSource())) {
 					this.playEmptyingSound(player, world, pos, fluid);
 				}
 			} else {
@@ -242,7 +243,7 @@ public class CellItem extends Item implements ItemFluidInfo {
 
 		@Override
 		protected int getAmountFrom(ItemResource accessResource, int index) {
-			return getResourceFrom(accessResource, index).isEmpty() ? 0 : FluidType.BUCKET_VOLUME;
+			return getResourceFrom(accessResource, index).isEmpty() ? 0 : FluidInstance.BUCKET_VOLUME;
 		}
 
 		@Override
@@ -255,7 +256,7 @@ public class CellItem extends Item implements ItemFluidInfo {
 			// Only amounts of 0 and 1 bucket are supported: anything else can't be done
 			if (newAmount == 0) {
 				return ItemResource.of(TRContent.Cells.EMPTY.asItem());
-			} else if (newAmount == FluidType.BUCKET_VOLUME && isValid(index, newResource)) {
+			} else if (newAmount == FluidInstance.BUCKET_VOLUME && isValid(index, newResource)) {
 				return ItemResource.of(TRContent.Cells.getCellByFluid(newResource.getFluid()).asItem());
 			}
 			return ItemResource.EMPTY;
@@ -263,7 +264,7 @@ public class CellItem extends Item implements ItemFluidInfo {
 
 		@Override
 		protected int getCapacity(int index, FluidResource resource) {
-			return FluidType.BUCKET_VOLUME;
+			return FluidInstance.BUCKET_VOLUME;
 		}
 	}
 }

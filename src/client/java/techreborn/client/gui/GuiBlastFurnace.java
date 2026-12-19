@@ -49,8 +49,11 @@ public class GuiBlastFurnace extends GuiBase<BuiltScreenHandler> {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor drawContext, final int mouseX, final int mouseY, final float f) {
-		super.extractBackground(drawContext, mouseX, mouseY, f);
+	public void extractBackground(GuiGraphicsExtractor drawContext) {
+		final int mouseX = drawContext.mouseX();
+		final int mouseY = drawContext.mouseY();
+		final float f = drawContext.partialTicks();
+		super.extractBackground(drawContext);
 		this.hasMultiBlock = this.blockEntity.getCachedHeat() != 0;
 
 		final GuiBase.Layer layer = Layer.BACKGROUND;
@@ -67,8 +70,10 @@ public class GuiBlastFurnace extends GuiBase<BuiltScreenHandler> {
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor drawContext, final int mouseX, final int mouseY) {
-		super.extractLabels(drawContext, mouseX, mouseY);
+	protected void extractLabels(GuiGraphicsExtractor drawContext) {
+		final int mouseX = drawContext.mouseX();
+		final int mouseY = drawContext.mouseY();
+		super.extractLabels(drawContext);
 		this.hasMultiBlock = blockEntity.getCachedHeat() != 0;
 		final GuiBase.Layer layer = GuiBase.Layer.FOREGROUND;
 

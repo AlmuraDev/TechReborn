@@ -72,7 +72,10 @@ public class GuiIronFurnace extends GuiBase<BuiltScreenHandler> {
 		}
 
 		@Override
-		public void extractContents(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+		public void extractContents(GuiGraphicsExtractor context) {
+			final int mouseX = context.mouseX();
+			final int mouseY = context.mouseY();
+			final float delta = context.partialTicks();
 			context.item(EXP_BUTTON_STACK, getX(), getY());
 
 			if (isHovered) {
@@ -112,8 +115,11 @@ public class GuiIronFurnace extends GuiBase<BuiltScreenHandler> {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor drawContext, final int mouseX, final int mouseY, final float lastFrameDuration) {
-		super.extractBackground(drawContext, mouseX, mouseY, lastFrameDuration);
+	public void extractBackground(GuiGraphicsExtractor drawContext) {
+		final int mouseX = drawContext.mouseX();
+		final int mouseY = drawContext.mouseY();
+		final float lastFrameDuration = drawContext.partialTicks();
+		super.extractBackground(drawContext);
 		final GuiBase.Layer layer = GuiBase.Layer.BACKGROUND;
 
 		// Input slot
@@ -125,8 +131,10 @@ public class GuiIronFurnace extends GuiBase<BuiltScreenHandler> {
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor drawContext, int mouseX, int mouseY) {
-		super.extractLabels(drawContext, mouseX, mouseY);
+	protected void extractLabels(GuiGraphicsExtractor drawContext) {
+		final int mouseX = drawContext.mouseX();
+		final int mouseY = drawContext.mouseY();
+		super.extractLabels(drawContext);
 		final GuiBase.Layer layer = GuiBase.Layer.FOREGROUND;
 
 		builder.drawProgressBar(drawContext, this, blockEntity.getProgressScaled(100), 100, 85, 36, mouseX, mouseY, GuiBuilder.ProgressDirection.RIGHT, layer);

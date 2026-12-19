@@ -70,7 +70,6 @@ public class TechReborn {
 		modBus.addListener(ModRegistry::registerCapabilities);
 		modBus.addListener(TRItemGroup::buildContents);
 		modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(() -> {
-			TRDispenserBehavior.init();
 			TRCauldronBehavior.init();
 			// Builds its loot pools from Tech Reborn's items
 			ModLoot.init();
@@ -98,6 +97,7 @@ public class TechReborn {
 		}
 
 		TRContent.register();
+		TRDispenserBehavior.register();
 
 		// Done to force the class to load
 		//noinspection ResultOfMethodCallIgnored

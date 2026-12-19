@@ -50,8 +50,10 @@ public class GuiCable extends GuiBase<BuiltScreenHandler> {
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor drawContext, final int mouseX, final int mouseY) {
-		super.extractLabels(drawContext, mouseX, mouseY);
+	protected void extractLabels(GuiGraphicsExtractor drawContext) {
+		final int mouseX = drawContext.mouseX();
+		final int mouseY = drawContext.mouseY();
+		super.extractLabels(drawContext);
 		final Layer layer = Layer.FOREGROUND;
 
 		if (hideGuiElements()) {

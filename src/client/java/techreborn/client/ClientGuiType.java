@@ -24,7 +24,9 @@
 
 package techreborn.client;
 
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -135,10 +137,10 @@ public record ClientGuiType<T extends BlockEntity>(GuiType<T> guiType, GuiFactor
 		TYPES.add(this);
 	}
 
-	// NeoForge's menu screen event (MenuScreens.register upstream, which is private on NeoForge)
-	public static void registerScreens(RegisterMenuScreensEvent event) {
+	// Menu screens are a client registry keyed by the menu type's id (MenuScreens.register upstream)
+	public static void registerScreens(RegisterEvent.RegisterHelper<MenuScreens.ScreenConstructor<?, ?>> helper) {
 		for (ClientGuiType<?> type : TYPES) {
-			event.register(type.guiType().getScreenHandlerType(), type.guiFactory());
+			helper.register(BuiltInRegistries.MENU.getKey(type.guiType().getScreenHandlerType()), type.guiFactory());
 		}
 	}
 }

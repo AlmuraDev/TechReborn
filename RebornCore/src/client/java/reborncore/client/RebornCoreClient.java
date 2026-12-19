@@ -38,7 +38,7 @@ import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ExtractBlockOutlineRenderStateEvent;
 import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent;
 import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -57,7 +57,7 @@ public class RebornCoreClient {
 	public RebornCoreClient(IEventBus modBus) {
 		modBus.addListener((RegisterFluidModelsEvent event) -> RebornFluidRenderManager.setupClient(event));
 		modBus.addListener((RegisterClientPayloadHandlersEvent event) -> ClientBoundPacketHandlers.init(event));
-		modBus.addListener((RegisterGuiLayersEvent event) ->
+		modBus.addListener((RegisterHudLayersEvent event) ->
 			event.registerAboveAll(Identifier.fromNamespaceAndPath("reborncore", "item_stack_renderer"), new ItemStackRenderer()));
 		StackToolTipHandler tooltipHandler = new StackToolTipHandler();
 		NeoForge.EVENT_BUS.addListener((ItemTooltipEvent event) ->

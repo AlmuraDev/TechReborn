@@ -62,7 +62,10 @@ public class GuiNuclearReactor extends GuiBase<BuiltScreenHandler> {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor drawContext, int mouseX, int mouseY, float lastFrameDuration) {
+	public void extractBackground(GuiGraphicsExtractor drawContext) {
+		final int mouseX = drawContext.mouseX();
+		final int mouseY = drawContext.mouseY();
+		final float lastFrameDuration = drawContext.partialTicks();
 		// Note: we override the entire background drawing to fit the custom layout
 		// of the reactor. Draw background for the side where we generally have
 		// upgrades, but in this case we will have the energy bar and the multiblock
@@ -131,7 +134,9 @@ public class GuiNuclearReactor extends GuiBase<BuiltScreenHandler> {
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor drawContext, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor drawContext) {
+		final int mouseX = drawContext.mouseX();
+		final int mouseY = drawContext.mouseY();
 		// Draw title
 		drawTitle(drawContext);
 

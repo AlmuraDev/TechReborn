@@ -124,8 +124,9 @@ import net.minecraft.world.level.material.Fluids;
 public class TRContent {
 	public static final Marker DATAGEN = MarkerFactory.getMarker("datagen");
 	// Same settings as oak (Fabric's BlockSetTypeBuilder/WoodTypeBuilder.copyOf(OAK) upstream)
-	public static final BlockSetType RUBBER_WOOD_SET_TYPE = BlockSetType.register(new BlockSetType(TechReborn.MOD_ID + ":rubber_wood"));
-	public static final WoodType RUBBER_WOOD_TYPE = WoodType.register(new WoodType(TechReborn.MOD_ID + ":rubber_wood", RUBBER_WOOD_SET_TYPE));
+	// 26.4 has no block set type registry and no names on them: oak's is the same
+	public static final BlockSetType RUBBER_WOOD_SET_TYPE = BlockSetType.DEFAULT_WOOD;
+	public static final WoodType RUBBER_WOOD_TYPE = new WoodType(TechReborn.MOD_ID + ":rubber_wood", RUBBER_WOOD_SET_TYPE);
 
 	// Misc Blocks
 	public static Block COMPUTER_CUBE;

@@ -35,17 +35,17 @@ import net.minecraft.util.ParticleUtils;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.FallingParticlesLeavesBlock;
-import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
+import java.util.Optional;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import techreborn.init.TRBlockSettings;
 
 public class BlockRubberLeaves extends FallingParticlesLeavesBlock {
 	public BlockRubberLeaves(String name) {
-		super(0.01F, AmbientLeavesBlockSoundPlayer.noAmbientSound(), TRBlockSettings.rubberLeaves(name));
+		super(0.01F, Optional.empty(), TRBlockSettings.rubberLeaves(name));
 	}
 
 	public BlockRubberLeaves(BlockBehaviour.Properties settings) {
-		super(0.01F, AmbientLeavesBlockSoundPlayer.noAmbientSound(), settings);
+		super(0.01F, Optional.empty(), settings);
 	}
 
 	@Override
@@ -56,12 +56,12 @@ public class BlockRubberLeaves extends FallingParticlesLeavesBlock {
 
 	// Burns like vanilla wood (Fabric's FlammableBlockRegistry upstream)
 	@Override
-	public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+	public int getBurnOdds(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
 		return 60;
 	}
 
 	@Override
-	public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+	public int getIgniteOdds(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
 		return 30;
 	}
 }

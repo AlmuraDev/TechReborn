@@ -25,12 +25,18 @@
 package techreborn.init;
 
 
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import reborncore.common.fluid.*;
 import techreborn.TechReborn;
 import techreborn.init.TRContent.BlockInfo;
 
 import java.util.Locale;
 import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Util;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
@@ -77,8 +83,7 @@ public enum ModFluids implements BlockInfo {
 	URANIUM_HEXAFLUORIDE;
 
 	public final String name;
-	private RebornFluid stillFluid;
-	private RebornFluid flowingFluid;
+	private RebornFluid fluid;
 
 	private RebornFluidBlock block;
 	private RebornBucketItem bucket;
@@ -96,18 +101,22 @@ public enum ModFluids implements BlockInfo {
 		fluidSettings.setStillTexture(texture_still);
 		fluidSettings.setFlowingTexture(texture_flowing);
 
-		stillFluid = new RebornFluid(true, fluidSettings, () -> block, () -> bucket, () -> flowingFluid, () -> stillFluid) {
-		};
-		flowingFluid = new RebornFluid(false, fluidSettings, () -> block, () -> bucket, () -> flowingFluid, () -> stillFluid) {
+		// Named like its block (which names the fluid in Reborn Core's screens)
+		Fluid.Properties properties = Fluid.Properties.of()
+			.bucketItem(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(TechReborn.MOD_ID, name + "_bucket")))
+			.soundEvent(SoundEvents.BUCKET_FILL)
+			.explosionResistance(100F)
+			.descriptionId(Util.makeDescriptionId("block", identifier));
+		fluid = new RebornFluid(fluidSettings, properties, () -> block) {
 		};
 
-		block = new RebornFluidBlock(stillFluid, TRBlockSettings.fluid(identifier.getPath()));
-		bucket = new RebornBucketItem(stillFluid, TRItemSettings.item(identifier.getPath() + "_bucket").craftRemainder(Items.BUCKET).stacksTo(1));
+		block = new RebornFluidBlock(fluid, TRBlockSettings.fluid(identifier.getPath()));
+		bucket = new RebornBucketItem(fluid, TRItemSettings.item(identifier.getPath() + "_bucket").craftRemainder(Items.BUCKET).stacksTo(1)
+			.dispensed(DispenseBehaviorIds.FILLED_BUCKET));
 	}
 
 	public void register() {
-		RebornFluidManager.register(stillFluid, identifier);
-		RebornFluidManager.register(flowingFluid, Identifier.fromNamespaceAndPath(TechReborn.MOD_ID, identifier.getPath() + "_flowing"));
+		RebornFluidManager.register(fluid, identifier);
 
 		Registry.register(BuiltInRegistries.BLOCK, identifier, block);
 		Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TechReborn.MOD_ID, identifier.getPath() + "_bucket"), bucket);
@@ -119,11 +128,14 @@ public enum ModFluids implements BlockInfo {
 	}
 
 	public RebornFluid getFluid() {
-		return stillFluid;
+		return fluid;
 	}
 
+	/**
+	 * @return The fluid: since 26.4 it holds the flowing states too
+	 */
 	public RebornFluid getFlowingFluid() {
-		return flowingFluid;
+		return fluid;
 	}
 
 	@Override

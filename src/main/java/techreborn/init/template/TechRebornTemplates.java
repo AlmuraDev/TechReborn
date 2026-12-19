@@ -25,7 +25,7 @@
 package techreborn.init.template;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.context.CommandContext;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
@@ -42,7 +42,7 @@ import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
-import static com.mojang.brigadier.arguments.StringArgumentType.greedyString;
+import static net.minecraft.commands.arguments.StringArgument.greedyString;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 
@@ -65,7 +65,7 @@ public class TechRebornTemplates {
 	}
 
 	private static int process(CommandContext<CommandSourceStack> ctx) {
-		Path path = Paths.get(StringArgumentType.getString(ctx, "path"));
+		Path path = Paths.get(StringArgument.getString(ctx, "path"));
 		TemplateProcessor processor = new TemplateProcessor(path);
 
 		try {

@@ -45,7 +45,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
@@ -146,8 +146,12 @@ public class GuiBase<T extends AbstractContainerMenu> extends AbstractContainerS
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor drawContext, int mouseX, int mouseY, float lastFrameDuration) {
-		drawContext.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_LOCATION, leftPos, topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+	public void extractBackground(GuiGraphicsExtractor drawContext) {
+		super.extractBackground(drawContext);
+		// 26.4 no longer passes the mouse position to screens
+		final int mouseX = drawContext.mouseX();
+		final int mouseY = drawContext.mouseY();
+		drawContext.blit(GuiPipeline.TEXTURED, INVENTORY_LOCATION, leftPos, topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 		boolean drawPlayerSlots = selectedTab == null && drawPlayerSlots();
 		updateSlotDraw(drawPlayerSlots);
 		builder.drawDefaultBackground(drawContext, leftPos, topPos, xSize, ySize);
@@ -193,14 +197,16 @@ public class GuiBase<T extends AbstractContainerMenu> extends AbstractContainerS
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor drawContext, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor drawContext) {
 		drawTitle(drawContext);
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor drawContext, int mouseX, int mouseY, float partialTicks) {
-		super.extractRenderState(drawContext, mouseX, mouseY, partialTicks);
-		this.extractTooltip(drawContext, mouseX, mouseY);
+	public void extractRenderState(GuiGraphicsExtractor drawContext) {
+		super.extractRenderState(drawContext);
+		final int mouseX = drawContext.mouseX();
+		final int mouseY = drawContext.mouseY();
+		this.extractTabTooltips(drawContext, mouseX, mouseY);
 
 		drawContext.pose().pushMatrix();
 		drawContext.pose().translate(this.leftPos, this.topPos);
@@ -208,10 +214,11 @@ public class GuiBase<T extends AbstractContainerMenu> extends AbstractContainerS
 		drawContext.pose().popMatrix();
 	}
 
-	@Override
-	protected void extractTooltip(GuiGraphicsExtractor drawContext, int mouseX, int mouseY) {
+	// The slot widgets draw the slot tooltips since 26.4: these are the upgrade and tab ones
+	protected void extractTabTooltips(GuiGraphicsExtractor drawContext, int mouseX, int mouseY) {
+		Slot hoveredSlot = getRawHoveredSlot();
 		if (isHovering(-25, 6, 24, 80, mouseX, mouseY) && upgrades
-				&& this.hoveredSlot != null && !this.hoveredSlot.hasItem()) {
+				&& hoveredSlot != null && !hoveredSlot.hasItem()) {
 			List<Component> list = new ArrayList<>();
 			list.add(Component.translatable("reborncore.gui.tooltip.upgrades"));
 			drawContext.setComponentTooltipForNextFrame(Minecraft.getInstance().font, list, mouseX, mouseY);
@@ -234,7 +241,6 @@ public class GuiBase<T extends AbstractContainerMenu> extends AbstractContainerS
 			}
 
 		}
-		super.extractTooltip(drawContext, mouseX, mouseY);
 	}
 
 	protected void drawTitle(GuiGraphicsExtractor drawContext) {
@@ -402,9 +408,9 @@ public class GuiBase<T extends AbstractContainerMenu> extends AbstractContainerS
 	}
 
 	@Override
-	protected boolean hasClickedOutside(double mouseX, double mouseY, int left, int top) {
+	protected boolean hasClickedOutside(double mouseX, double mouseY) {
 		// Upgrades are normally outside the bounds, so let's pretend we are within the bounds if there is a slot here.
-		return getHoveredSlot(mouseX, mouseY) == null && super.hasClickedOutside(mouseX, mouseY, left, top);
+		return getHoveredSlot() == null && super.hasClickedOutside(mouseX, mouseY);
 	}
 
 	public List<GuiTab> getTabs() {
@@ -415,8 +421,9 @@ public class GuiBase<T extends AbstractContainerMenu> extends AbstractContainerS
 		return Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(spriteIdentifier.atlasLocation()).getSprite(spriteIdentifier.texture());
 	}
 
-	@Override
+	// 26.4 dropped Screen.addRenderableOnly: renderables are drawn from the public list
 	public <T extends Renderable> T addRenderableOnly(T renderable) {
-		return super.addRenderableOnly(renderable);
+		this.renderables.add(renderable);
+		return renderable;
 	}
 }

@@ -24,6 +24,7 @@
 
 package reborncore.client.multiblock;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.renderer.block.BlockModelResolver;
 import net.minecraft.client.renderer.block.model.BlockDisplayContext;
 import net.minecraft.client.renderer.item.ItemModelResolver;
@@ -52,7 +53,7 @@ public record HologramRenderer(BlockModelResolver blockModelResolver, ItemModelR
 		if (state.getBlock() instanceof LiquidBlock) {
 			FluidState fluidState = state.getFluidState();
 			ItemStackRenderState item = renderState.nextItemStackRenderState();
-			itemModelResolver.updateForTopItem(item, new ItemStack(fluidState.getType().getBucket()), ItemDisplayContext.FIXED, view, null, 0);
+			itemModelResolver.updateForTopItem(item, new ItemStack(BuiltInRegistries.ITEM.getValue(fluidState.getType().getBucket())), ItemDisplayContext.FIXED, view, null, 0);
 			renderState.states.add(new HologramRenderState.FluidItem(x, y, z, item));
 		} else {
 			var blockModelRenderState = renderState.nextBlockModelRenderState();

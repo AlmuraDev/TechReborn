@@ -24,8 +24,8 @@
 
 package techreborn.init;
 
+import com.mojang.serialization.MapCodec;
 import reborncore.common.crafting.RecipeUtils;
-import reborncore.common.fluid.RebornBucketItem;
 import reborncore.common.fluid.container.ItemFluidInfo;
 import techreborn.TechReborn;
 import techreborn.config.TechRebornConfig;
@@ -34,15 +34,17 @@ import techreborn.recipe.recipes.ScrapBoxRecipe;
 
 import java.util.List;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.Position;
+import net.minecraft.core.Registry;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.core.dispenser.DropItemDispenseBehavior;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BucketPickup;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -52,102 +54,110 @@ import net.minecraft.world.level.material.Fluids;
 
 /**
  * Created by drcrazy on 10-Jan-20 for TechReborn-1.15.
+ * <p>
+ * Since 26.4 dispensers are data driven: items name a behavior list (data/techreborn/dispense_behavior) in their
+ * properties, and the lists use the behavior types registered here. Tech Reborn's fluid buckets use vanilla's
+ * {@code minecraft:filled_bucket}.
  */
 public class TRDispenserBehavior {
 
-	public static void init() {
-		if (TechRebornConfig.dispenseScrapboxes.get()) {
-			DispenserBlock.registerBehavior(TRContent.SCRAP_BOX, new DefaultDispenseItemBehavior() {
-				public ItemStack execute(BlockSource pointer, ItemStack stack) {
-					List<ScrapBoxRecipe> scrapboxRecipeList = RecipeUtils.getRecipes(pointer.level(), ModRecipes.SCRAPBOX);
-					int random = RandomSource.create().nextInt(scrapboxRecipeList.size());
-					ItemStack out = scrapboxRecipeList.get(random).outputs().getFirst().create();
-					stack.split(1);
+	public static final ResourceKey<List<DispenseBehavior>> SCRAP_BOX = key("scrap_box");
+	public static final ResourceKey<List<DispenseBehavior>> CELL = key("cell");
 
-					Direction facing = pointer.state().getValue(DispenserBlock.FACING);
-					Position position = DispenserBlock.getDispensePosition(pointer);
-					spawnItem(pointer.level(), out, 6, facing, position);
-					return stack;
-				}
-			});
+	/**
+	 * Registers the behavior types (from the block register event, when every registry is open).
+	 */
+	public static void register() {
+		Registry.register(BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE, id("scrap_box"), ScrapBoxBehavior.MAP_CODEC);
+		Registry.register(BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE, id("cell"), CellBehavior.MAP_CODEC);
+	}
+
+	private static ResourceKey<List<DispenseBehavior>> key(String name) {
+		return ResourceKey.create(Registries.DISPENSE_BEHAVIOR, id(name));
+	}
+
+	private static Identifier id(String name) {
+		return Identifier.fromNamespaceAndPath(TechReborn.MOD_ID, name);
+	}
+
+	/**
+	 * Opens a scrap box and drops what came out (when the config allows it; otherwise the box is dropped as is).
+	 */
+	public static final class ScrapBoxBehavior implements DispenseBehavior {
+		public static final ScrapBoxBehavior INSTANCE = new ScrapBoxBehavior();
+		public static final MapCodec<ScrapBoxBehavior> MAP_CODEC = MapCodec.unit(INSTANCE);
+
+		private ScrapBoxBehavior() {
 		}
 
-		DefaultDispenseItemBehavior cellBehavior = new DefaultDispenseItemBehavior() {
-			public ItemStack execute(BlockSource pointer, ItemStack stack) {
-				CellItem cell = (CellItem) stack.getItem();
-				LevelAccessor iWorld = pointer.level();
-				BlockPos blockPos = pointer.pos().relative(pointer.state().getValue(DispenserBlock.FACING));
-				BlockState blockState = iWorld.getBlockState(blockPos);
-				Block block = blockState.getBlock();
-				if (cell.getCellFluid() == Fluids.EMPTY) {
-					// fill cell
-					if (block instanceof BucketPickup) {
-						ItemStack fluidContainer = ((BucketPickup) block).pickupBlock(null, iWorld, blockPos, blockState);
-						Fluid fluid = null;
-						if (fluidContainer.getItem() instanceof ItemFluidInfo) {
-							fluid = ((ItemFluidInfo) fluidContainer.getItem()).getFluid(fluidContainer);
-						} else {
-							TechReborn.LOGGER.debug("Could not get Fluid from ItemStack " + fluidContainer.getItem());
-						}
-						if (!(fluid instanceof FlowingFluid)) {
-							return super.execute(pointer, stack);
-						} else {
-							ItemStack filledCell = TRContent.Cells.getCellByFluid(fluid).getStack();
-							if (stack.getCount() == 1) {
-								stack = filledCell;
-							} else {
-								stack.shrink(1);
-								if (pointer.blockEntity().insertItem(filledCell).getCount() < 0) {
-									this.dispense(pointer, filledCell);
-								}
-							}
-							return stack;
-						}
-					} else {
-						return super.execute(pointer, stack);
-					}
-				} else {
-					// drain cell
-					if (cell.placeFluid(null, pointer.level(), blockPos, null, stack)) {
-						ItemStack emptyCell = cell.getEmpty();
-						if (stack.getCount() == 1) {
-							stack = emptyCell;
-						} else {
-							stack.shrink(1);
-							if (pointer.blockEntity().insertItem(emptyCell).getCount() < 0) {
-								this.dispense(pointer, emptyCell);
-							}
-						}
-					}
-					return stack;
-				}
+		@Override
+		public DispenseResult execute(BlockSource pointer, ItemStack stack) {
+			if (!TechRebornConfig.dispenseScrapboxes.get()) {
+				return DispenseResult.failure();
 			}
-		};
+			List<ScrapBoxRecipe> scrapboxRecipeList = RecipeUtils.getRecipes(pointer.level(), ModRecipes.SCRAPBOX);
+			if (scrapboxRecipeList.isEmpty()) {
+				return DispenseResult.failure();
+			}
+			int random = RandomSource.create().nextInt(scrapboxRecipeList.size());
+			ItemStack out = scrapboxRecipeList.get(random).outputs().getFirst().create();
+			stack.split(1);
 
-		for (TRContent.Cells cell : TRContent.Cells.values()) {
-			DispenserBlock.registerBehavior(cell.asItem(), cellBehavior);
+			DropItemDispenseBehavior.spawnItem(pointer, out);
+			return DispenseResult.success(stack);
 		}
 
-		for (ModFluids fluid : ModFluids.values()) {
-			DispenserBlock.registerBehavior(fluid, new DefaultDispenseItemBehavior() {
-				public ItemStack execute(BlockSource pointer, ItemStack stack) {
-					RebornBucketItem bucket = (RebornBucketItem) stack.getItem();
-					BlockPos blockPos = pointer.pos().relative(pointer.state().getValue(DispenserBlock.FACING));
+		@Override
+		public MapCodec<ScrapBoxBehavior> codec() {
+			return MAP_CODEC;
+		}
+	}
 
-					if (bucket.emptyContents(null, pointer.level(), blockPos, null)) {
-						ItemStack emptyBucket = new ItemStack(Items.BUCKET);
-						if (stack.getCount() == 1) {
-							stack = emptyBucket;
-						} else {
-							stack.shrink(1);
-							if (pointer.blockEntity().insertItem(emptyBucket).getCount() < 0) {
-								this.dispense(pointer, emptyBucket);
-							}
-						}
-					}
-					return stack;
+	/**
+	 * Fills an empty cell from the fluid in front of the dispenser, or places a full cell's fluid there.
+	 */
+	public static final class CellBehavior implements DispenseBehavior {
+		public static final CellBehavior INSTANCE = new CellBehavior();
+		public static final MapCodec<CellBehavior> MAP_CODEC = MapCodec.unit(INSTANCE);
+
+		private CellBehavior() {
+		}
+
+		@Override
+		public DispenseResult execute(BlockSource pointer, ItemStack stack) {
+			if (!(stack.getItem() instanceof CellItem cell)) {
+				return DispenseResult.failure();
+			}
+			ServerLevel level = pointer.level();
+			BlockPos blockPos = pointer.pos().relative(pointer.state().getValue(DispenserBlock.FACING));
+			BlockState blockState = level.getBlockState(blockPos);
+			if (cell.getCellFluid() == Fluids.EMPTY) {
+				// fill cell
+				if (!(blockState.getBlock() instanceof BucketPickup pickup)) {
+					return DispenseResult.failure();
 				}
-			});
+				ItemStack fluidContainer = pickup.pickupBlock(null, level, blockPos, blockState);
+				Fluid fluid = null;
+				if (fluidContainer.getItem() instanceof ItemFluidInfo) {
+					fluid = ((ItemFluidInfo) fluidContainer.getItem()).getFluid(fluidContainer);
+				} else {
+					TechReborn.LOGGER.debug("Could not get Fluid from ItemStack " + fluidContainer.getItem());
+				}
+				if (!(fluid instanceof FlowingFluid)) {
+					return DispenseResult.failure();
+				}
+				return DispenseBehavior.consumeWithRemainder(pointer, stack, TRContent.Cells.getCellByFluid(fluid).getStack());
+			}
+			// drain cell
+			if (cell.placeFluid(null, level, blockPos, null, stack)) {
+				return DispenseBehavior.consumeWithRemainder(pointer, stack, cell.getEmpty());
+			}
+			return DispenseResult.success(stack);
+		}
+
+		@Override
+		public MapCodec<CellBehavior> codec() {
+			return MAP_CODEC;
 		}
 	}
 }

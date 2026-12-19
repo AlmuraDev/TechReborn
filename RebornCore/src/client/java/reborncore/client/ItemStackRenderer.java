@@ -25,26 +25,26 @@
 package reborncore.client;
 
 import net.neoforged.fml.loading.FMLPaths;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.gui.HudLayer;
 import com.mojang.blaze3d.ProjectionType;
-import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.platform.NativeImage;
-import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.renderpearl.api.GpuFormat;
 import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
-import com.mojang.renderpearl.api.commands.CommandEncoder;
 import com.mojang.renderpearl.api.commands.RenderPass;
+import com.mojang.renderpearl.api.device.GpuDevice;
 import com.mojang.renderpearl.api.textures.GpuTexture;
-import net.minecraft.client.DeltaTracker;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.render.GuiRenderer;
 import net.minecraft.client.renderer.Projection;
 import net.minecraft.client.renderer.ProjectionMatrixBuffer;
 import net.minecraft.client.renderer.RenderBuffers;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.SubmitNodeStorage;
 import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
@@ -59,63 +59,57 @@ import org.joml.Matrix4fStack;
 import java.nio.ByteBuffer;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Optional;
-import java.util.OptionalDouble;
 
-public class ItemStackRenderer implements GuiLayer {
+/**
+ * Renders queued item stacks into an offscreen texture and writes each one to item_renderer/&lt;namespace&gt;/&lt;path&gt;.png.
+ */
+public class ItemStackRenderer implements HudLayer {
 	private static final int SIZE = 512;
 
-	private static ProjectionMatrixBuffer guiProjectionMatrix;
-	private static Projection guiProjection;
+	private static ProjectionMatrixBuffer projectionMatrix;
+	private static Projection projection;
 
 	@Override
-	public void render(GuiGraphicsExtractor drawContext, DeltaTracker tickCounter) {
+	public void render(GuiGraphicsExtractor drawContext) {
 		ItemStack itemStack = ItemStackRenderManager.RENDER_QUEUE.poll();
 		if (itemStack != null) {
-			if (guiProjectionMatrix == null) {
-				guiProjectionMatrix = new ProjectionMatrixBuffer("reborncore_item_export");
-				guiProjection = new Projection();
+			if (projectionMatrix == null) {
+				projectionMatrix = new ProjectionMatrixBuffer("reborncore_item_export");
+				projection = new Projection();
 			}
 
-			export(drawContext, itemStack, ItemStackRenderManager.RENDER_QUEUE.size());
+			Minecraft client = Minecraft.getInstance();
+			Identifier identifier = BuiltInRegistries.ITEM.getKey(itemStack.getItem());
+			drawContext.text(client.font, "Rendering " + identifier, 5, 5, -1, false);
+			drawContext.text(client.font, ItemStackRenderManager.RENDER_QUEUE.size() + " items left", 5, 15, -1, false);
+
+			export(client, itemStack, identifier);
 		}
 	}
 
-	private void export(GuiGraphicsExtractor drawContext, ItemStack stack, int queue) {
-		Minecraft client = Minecraft.getInstance();
-		RenderTarget framebuffer = client.gameRenderer.mainRenderTarget();
-		GpuTexture gpuTexture = framebuffer.getColorTexture();
-		GpuTexture depthTexture = framebuffer.getDepthTexture();
-		if (gpuTexture == null || depthTexture == null) {
-			return;
-		}
-
-		RenderSystem.getDevice().createCommandEncoder().clearColorAndDepthTextures(gpuTexture, GuiRenderer.CLEAR_COLOR, depthTexture, 0.0);
-
-		Window window = client.getWindow();
-		float scaleFactor = window.getGuiScale();
-		int drawSize = Math.min(framebuffer.height, SIZE);
-		int left = (int) (drawSize / scaleFactor) + 5;
-		Identifier identifier = BuiltInRegistries.ITEM.getKey(stack.getItem());
-		drawContext.text(client.font, "Rendering " + identifier, left, 5, -1, false);
-		drawContext.text(client.font, queue + " items left", left, 15, -1, false);
+	private void export(Minecraft client, ItemStack stack, Identifier identifier) {
+		GpuDevice device = RenderSystem.getDevice();
+		GpuFormat depthFormat = client.gameRenderer.mainRenderTarget().getDepthTexture().getFormat();
+		GpuTexture colorTexture = device.createTexture(() -> "RebornCore item export",
+			GpuTexture.USAGE_COPY_SRC | GpuTexture.USAGE_RENDER_ATTACHMENT, GpuFormat.RGBA8_UNORM, SIZE, SIZE, 1, 1);
+		GpuTextureView colorView = device.createTextureView(colorTexture);
+		GpuTexture depthTexture = device.createTexture(() -> "RebornCore item export depth",
+			GpuTexture.USAGE_RENDER_ATTACHMENT, depthFormat, SIZE, SIZE, 1, 1);
+		GpuTextureView depthView = device.createTextureView(depthTexture);
 
 		RenderSystem.backupProjectionMatrix();
 		Matrix4fStack modelViewStack = RenderSystem.getModelViewStack();
 		modelViewStack.pushMatrix();
 
 		try {
-			guiProjection.setupOrtho(1000.0F, 11000.0F, window.getWidth() / scaleFactor, window.getHeight() / scaleFactor, true);
-			RenderSystem.setProjectionMatrix(guiProjectionMatrix.getBuffer(guiProjection), ProjectionType.ORTHOGRAPHIC);
-			modelViewStack.translate(0, 0, -11000);
-			RenderSystem.enableScissorForRenderTypeDraws(0, framebuffer.height - drawSize, drawSize, drawSize);
+			device.createCommandEncoder().clearColorAndDepthTextures(colorTexture, GuiRenderer.CLEAR_COLOR, depthTexture, 0.0);
+			projection.setupOrtho(-1000.0F, 1000.0F, SIZE, SIZE, true);
+			RenderSystem.setProjectionMatrix(projectionMatrix.getBuffer(projection), ProjectionType.ORTHOGRAPHIC);
 
 			PoseStack poseStack = new PoseStack();
-			poseStack.pushPose();
-			float drawScale = drawSize / (16 * scaleFactor);
-			poseStack.scale(drawScale, drawScale, drawScale);
-			poseStack.translate(8, 8, 150);
-			poseStack.scale(16.0F, -16.0F, 16.0F);
+			poseStack.translate(SIZE / 2.0F, SIZE / 2.0F, 0.0F);
+			poseStack.scale(SIZE, SIZE, -SIZE);
+			poseStack.scale(1.0F, -1.0F, -1.0F);
 
 			ItemStackRenderState itemRenderState = new ItemStackRenderState();
 			client.getItemModelResolver().updateForTopItem(itemRenderState, stack, ItemDisplayContext.GUI, client.level, client.player, 0);
@@ -132,57 +126,41 @@ public class ItemStackRenderer implements GuiLayer {
 					client.getAtlasManager(),
 					client.font,
 					client.gameRenderer.gameRenderState()
-				)
+				);
+				FeatureRenderDispatcher.PreparedFrame frame = renderDispatcher.prepareFrame(submitNodeStorage);
+				RenderPass renderPass = device.createCommandEncoder()
+					.createRenderPass(() -> "RebornCore item export", RenderPassLayouts.COLOR_DEPTH, colorView, depthView)
 			) {
-				try (
-					FeatureRenderDispatcher.PreparedFrame frame = renderDispatcher.prepareFrame(submitNodeStorage);
-					RenderPass renderPass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(
-						() -> "RebornCore item export",
-						framebuffer.getColorTextureView(),
-						Optional.empty(),
-						framebuffer.getDepthTextureView(),
-						OptionalDouble.empty()
-					)
-				) {
-					RenderSystem.bindDefaultUniforms(renderPass);
-					FeatureRenderDispatcher.renderAllFeatures(renderPass, frame);
-				}
+				RenderSystem.bindDefaultUniforms(renderPass);
+				FeatureRenderDispatcher.renderAllFeatures(renderPass, frame);
 			}
-			poseStack.popPose();
 		} finally {
-			RenderSystem.disableScissorForRenderTypeDraws();
 			modelViewStack.popMatrix();
 			RenderSystem.restoreProjectionMatrix();
 		}
 
-		copyExportToFile(framebuffer, gpuTexture, drawSize, identifier);
+		depthView.close();
+		depthTexture.close();
+		colorView.close();
+		copyExportToFile(device, colorTexture, identifier);
 	}
 
-	private static void copyExportToFile(RenderTarget framebuffer, GpuTexture gpuTexture, int drawSize, Identifier identifier) {
-		int pixelSize = gpuTexture.getFormat().blockSize();
-		GpuBuffer gpuBuffer = RenderSystem.getDevice().createBuffer(
+	private static void copyExportToFile(GpuDevice device, GpuTexture colorTexture, Identifier identifier) {
+		int pixelSize = colorTexture.getFormat().blockSize();
+		GpuBuffer gpuBuffer = device.createBuffer(
 			() -> "RebornCore item export buffer",
 			GpuBuffer.USAGE_MAP_READ | GpuBuffer.USAGE_COPY_DST,
-			(long) drawSize * drawSize * pixelSize
+			(long) SIZE * SIZE * pixelSize
 		);
-		CommandEncoder commandEncoder = RenderSystem.getDevice().createCommandEncoder();
-		commandEncoder.copyTextureToBuffer(
-			gpuTexture,
-			gpuBuffer,
-			0,
-			() -> {
-				try (GpuBufferSlice.MappedView readView = gpuBuffer.map(true, false)) {
-					writeImage(readView.data(), pixelSize, drawSize, identifier);
-				} finally {
-					gpuBuffer.close();
-				}
-			},
-			0,
-			0,
-			framebuffer.height - drawSize,
-			drawSize,
-			drawSize
-		);
+		device.createCommandEncoder().copyTextureToBuffer(colorTexture, gpuBuffer, 0L, 0);
+		RenderSystem.queueFencedTask(() -> {
+			try (GpuBufferSlice.MappedView readView = gpuBuffer.map(true, false)) {
+				writeImage(readView.data(), pixelSize, SIZE, identifier);
+			} finally {
+				gpuBuffer.close();
+				colorTexture.close();
+			}
+		});
 	}
 
 	private static void writeImage(ByteBuffer imageData, int pixelSize, int drawSize, Identifier identifier) {

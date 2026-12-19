@@ -35,7 +35,8 @@ public class PlayerInventorySlot extends Slot {
 	public boolean doDraw;
 
 	public PlayerInventorySlot(Container inventory, int index, int xPosition, int yPosition) {
-		super(inventory, index, xPosition, yPosition);
+		// Player inventory indexes 0-8 are the hotbar
+		super(inventory, index, xPosition, yPosition, index < 9 ? Slot.Section.HOTBAR : Slot.Section.INVENTORY);
 		this.doDraw = true;
 	}
 
