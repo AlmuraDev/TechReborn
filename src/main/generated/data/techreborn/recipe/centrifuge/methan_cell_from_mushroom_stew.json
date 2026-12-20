@@ -2,7 +2,6 @@
   "type": "techreborn:centrifuge",
   "ingredients": [
     {
-      "count": 16,
       "ingredient": "minecraft:mushroom_stew"
     },
     {

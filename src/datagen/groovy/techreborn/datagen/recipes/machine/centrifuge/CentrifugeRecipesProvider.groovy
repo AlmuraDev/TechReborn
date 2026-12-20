@@ -61,7 +61,7 @@ class CentrifugeRecipesProvider extends TechRebornRecipesProvider {
 			(Items.COOKIE)              : 64,
 			(Items.KELP)                : 16,
 			(Items.MELON_SLICE)         : 64,
-			(Items.MUSHROOM_STEW)       : 16,
+			(Items.MUSHROOM_STEW)       : 1, // stew doesn't stack
 			(Items.NETHER_WART)         : 32,
 			(Items.NETHER_WART_BLOCK)   : 12,
 			(Items.POTATO)              : 16,
